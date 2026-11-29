@@ -162,6 +162,7 @@ section.card{scroll-margin-top:16px}
 <div class="toc-group"><span class="toc-label">工业软件面试完整准备</span><div class="toc-links"><a href="#prep-0">0 先定调：这场面试在考什么</a><a href="#prep-1">1 怎么思考：五套框架，全部题目都套它们</a><a href="#prep-2">2 自我介绍：两分钟版</a><a href="#prep-3">3 项目深挖：Shop Deco 怎么讲才经得起追问</a><a href="#prep-4">4 计算机基础：JD 第 2 条，手写是第一关</a><a href="#prep-5">5 JavaScript / TypeScript：基础原理深度</a><a href="#prep-6">6 框架：Vue 是基本盘，React 是标签</a><a href="#prep-7">7 Web 基础：重构、性能监控、浏览器兼容、跨端适配</a><a href="#prep-8">8 后端 / SSR / Next-Nuxt：讲边界，不冒充</a><a href="#prep-9">9 构建与工程化：Webpack / Vite / Monorepo / Git</a><a href="#prep-10">10 2D 渲染：工艺设计自动化的主战场</a><a href="#prep-11">11 3D 渲染：加分项，只按理解层讲</a><a href="#prep-12">12 生产管理系统：列表、竞态、大数据、版本冲突</a><a href="#prep-13">13 Coding：四道必练题，带思考过程 + 验收</a><a href="#prep-14">14 开放设计题：五道现场题，怎么想</a><a href="#prep-15">15 AI Coding：如果允许用 AI，怎么做</a><a href="#prep-16">16 HR 题 + 反问</a><a href="#prep-17">17 周末三天倒排 + 周一早上清单</a><a href="#prep-18">18 红线总表</a><a href="#prep-19">19 SSR 取舍、TTI 与商品详情页链路</a></div></div>
 <div class="toc-group"><span class="toc-label">样式适配与移动端坑</span><div class="toc-links"><a href="#h5-style">H5 样式适配 ★</a><a href="#rn-style">RN 样式适配 ★</a><a href="#multi-style">H5 多端样式适配 ★</a><a href="#mobile-pitfalls">移动端常见坑 ★</a><a href="#rn-pitfalls">RN 常见坑 ★</a></div></div>
 <div class="toc-group"><span class="toc-label">DSL 表达式与 AST</span><div class="toc-links"><a href="#ast">AST 原理完整版 ★</a></div></div>
+<div class="toc-group"><span class="toc-label">响应式与自适应</span><div class="toc-links"><a href="#responsive">响应式与自适应架构 ★</a></div></div>
 <div class="toc-group"><span class="toc-label">另两页</span><div class="toc-links"><a href="#/fullstack">全栈专页 → 后端 / 接口 / 数据库 / Node SSR</a><a href="#/agent">Agent 专页 → RAG / 工具 / 记忆 / AIDOD</a></div></div>
 </nav>
 </aside>
@@ -3786,7 +3787,53 @@ AST：
 <div class="say"><b>两分钟讲法：</b><p>「AST 是把字符串变成一棵有结构的数据，分三段。第一段词法分析，从左到右扫描，按字符长相切成 Token，数字、字符串、标识符、运算符、括号各记类型和位置，多字符运算符先认长的，遇到不认识的字符直接在词法段抛错。第二段语法分析，先定文法，优先级是乘除高于加减、加减高于比较、比较高于与或、三元最低，递归下降就是把文法每一层写成一个函数，高优先级的在调用链更深处，每个函数先调下一层拿左操作数，再循环吃自己层的运算符拼成节点，树就是这样一层层包出来的，括号不进树，优先级写在树的形状里。第三段求值，两种走法，树遍历求值是递归按节点类型分发，编译成闭包是把 AST 编成一个函数只编一次、多次调用，配表达式缓存和 WeakMap 元素缓存。安全靠树来做：作用域只给数据加一个 Math，危险属性在成员访问节点上拦截，文法里没给赋值和 new，写不出的就执行不了。这就是为什么不用 new Function：CSP 会禁，RN 的 Hermes 根本不支持，模板又是半可信输入。」</p></div>
 </section>
 
-<footer>本图册已拆成三页：左侧边栏切换「前端图册 / 全栈面试 / Agent 面试」，每页有自己的目录和讲法，链接用 #/fullstack 与 #/agent 直达，旧的 #章节 链接会自动跳到所属页面。用法：面试前一晚只翻 ★（Vue3、图表、LCP、Company SSR、Node 手写 SSR、微前端原理、Element UI 表格性能、DSL 联动、表达式引擎、Figma 转 DSL、设计模式实例、AIDOD、SSE、React、后端全链路、Next、Nuxt、SSR 三方对照、国际化、跨端总论·RN、引擎与 CPU/GPU、图形渲染总览·Canvas/WebGL·渲染性能优化）；候场时按目录从头滑一遍，每节只读加粗的一分钟讲法。复习顺序：DSL 簇按 架构（08）→ 联动（09）→ 表达式引擎（09B，联动的底层实现，按这份代码讲）→ Figma 转 DSL（10）连着练；设计模式按 深拷贝·速记（15）→ 实例图鉴（15B）练，每个模式先说问题再报名字；AI 簇按 Agent（11）→ AIDOD 定位链路（12）→ SSE 流式（13）→ RAG（14）；SSR 复习顺序：通用八步（03）→ Company 那套（03B，你参与的真项目）→ Node 手写 SSR（03C，按设计文档原件拆 Express / ALS 隔离 / 流式拼串 / 脱水白名单 / 失败保协议）→ 微前端原理（03D，五路线对照 / 沙箱 / 通信 / 共享依赖 / Manifest 灰度 / 自家选型与 Hybrid 对比）→ Next（26）与 Nuxt（27）→ SSR 三方对照（27B）收尾选型（Next 理解/演示层、Nuxt 没在生产用过）→ 国际化（28）补 SSR 语言隔离与缓存键 → 跨端总论 + RN（29）：先三层模型与四种渲染路线、Node 跨平台 vs 跨端，再 RN 新旧架构、三线程、冷启动五段与首屏预取、长列表、选型与发版，且 RN 没有传统 SSR → 引擎与硬件（30）：JS 引擎分层编译、渲染引擎四步、CPU/GPU 分工与 16.6ms 帧预算，和第 17 节浏览器链路、第 06 节 LCP 互相印证。图形渲染按 总览（52）→ Canvas/WebGL 深挖（53）→ 渲染性能优化（54）练，52 先立保留/即时与三条管线，53 再拆 Canvas 缩放与 WebGL 管线/合批，54 用定位→优化→选型→场景映射收尾，3D 按理解层讲、实证只讲 Canvas 2D 大数据与 DOM 编辑器。55–58 按 Web Vitals 指标（55）→ SSR 从 0 接入（56）→ SSR 机器链路（57）→ 页面性能分析框架（58）练，55 先分清 Core 3 个和诊断指标、INP 与 RUM 怎么采、FID 与 FMP 为什么被替代，56 再按目标→形态→数据→渲染→注水→缓存→上线验证讲从 0 接入，57 补机器链路与渲染机无状态降级，58 用印尼站实证锚点收尾，先定指标分群、再归因、再按收益动手、最后同分组 P75 验证。再加 59 节网关分流与服务端指标：网关按路径 + 爬虫 + 登录态 + 设备语言 + 灰度分流 SSR 还是 CSR，SSR 耗时、缓存命中率、注水失败率三个服务端指标怎么统计，CLS 的影响比例 × 距离比例算法，匿名共享页为什么才能整页 CDN 缓存。再整本并入 76–95 节某工业软件公司高级前端一面完整准备（五套思考框架、自我介绍、Shop Deco 深挖 12 问加框架 A 三段完整版、基础 / 框架 / 性能 / 后端 / 构建、2D 与 3D 渲染、生产管理系统、Coding 四道题、开放设计五道题、AI Coding、HR 与反问、SSR 追问合集），公司名称已全部去掉，只留讲法与口径。再加 96–100 节样式适配簇：96 节 H5 样式适配（视口、DPR、rem / vw、1px、安全区），97 节 RN 样式适配（Yoga、dp、hairlineWidth、平台差异），98 节 H5 多端样式适配（DSL 样式 + Style Adapter、取交集、白名单、截图回归），99 节移动端常见坑（300ms、键盘、滚动穿透、1px、长按），100 节 RN 常见坑（三线程、FlatList、Cell 复用、过桥、Hermes）。再加 101 节 AST 原理完整版：词法分析怎么切 Token、语法分析的文法与递归下降、树怎么长出来、求值与编译成闭包、安全拦截与报错分段。后端四节（22–25）按理解层讲，不冒充落地经验；Next / Nuxt 没在生产落地过就明说；RN 与引擎两节没做过原生层、没读过源码，只讲原理、瓶颈位置与取舍。<br>所有涉及你项目的说法都按已确认口径：MCP 只讲设计、LCP 不报未核实数字、Company SSR 只说参与且 SSG 接管是设计方案、RN 不冒充落地经历、RN 无传统 SSR 且 H5 SSR 只说参与未写 render.tsx、AIDOD 不报无证据的定位时长与误判率数字且指纹是精确匹配不是向量检索、国际化只是多市场背景且货币包是平台团队的（你是使用者）。</footer>
+
+<!-- RESPONSIVE 102 -->
+<section class="card" id="responsive">
+<div class="kicker">样式适配 · 102 · 响应式与自适应架构 ★</div><h2>响应式与自适应架构设计：先分清，再定分层</h2>
+<p class="sub">一句话：<strong>响应式是一套代码连续地变，自适应是多套布局离散地切。</strong>面试官问架构设计，不是问你会不会写媒体查询，是问你怎么在“设备越来越多、改动越来越贵”这个约束下做取舍。</p>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 A · 先分清：响应式 vs 自适应 vs 混合</p>
+<table>
+<tr><th style="width:16%">方案</th><th>怎么做</th><th>优点</th><th>代价</th><th>适合什么时候</th></tr>
+<tr><td><strong>响应式 Responsive</strong></td><td>一套 HTML + CSS，流式布局 + 弹性图片 + 媒体查询，随视口宽度连续变化</td><td>一套代码，维护成本低；新尺寸出来不用重写</td><td>移动端也会下载桌面端才用的资源；复杂布局在小屏上要靠隐藏 / 重排，体验打折</td><td>内容型页面、官网、活动页、店铺首页这种“同一内容、不同宽度”</td></tr>
+<tr><td><strong>自适应 Adaptive</strong></td><td>按设备 / 视口分档，每档一套固定布局；服务端按 UA 分流（m 站 / PC 站），或客户端按断点切模板</td><td>每档体验可以做到最好；移动端只下移动端的资源，首屏轻</td><td>多套代码，改一处要改多处；新设备尺寸出来要补一档；服务端分流要管缓存键和跳转</td><td>两端体验差很大的场景：PC 是重操作的管理后台、移动是轻操作的浏览页；App 内 Web 与浏览器 Web 差异大</td></tr>
+<tr><td><strong>混合 RESS</strong></td><td>响应式布局 + 服务端辅助：服务端按设备能力决定下发什么（图片尺寸、是否下发某模块），客户端再按宽度排</td><td>既有一套布局的维护成本，又有按设备裁资源的首屏收益</td><td>服务端要认设备，缓存键要按设备分，复杂度最高</td><td>流量大、首屏敏感、两端资源差异大的页面</td></tr>
+</table>
+<p style="font-size:14px;color:var(--muted)">判断题口径：问“移动端和 PC 端共用一套页面吗”，先答“看内容和体验差多远”，再报这张表；只答“用响应式”或“用自适应”都是不及格。</p>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 B · 架构分层：从 0 设计按这五层拆，别一上来写媒体查询</p>
+<div class="flow">
+<div class="node plain"><b>① 目标与约束</b><small>谁用、哪些设备、<br>首屏指标、SEO 要不要</small></div><div class="arrow">→</div>
+<div class="node blue"><b>② 断点策略</b><small>按内容定断点<br>不是按设备型号定</small></div><div class="arrow">→</div>
+<div class="node amber"><b>③ 布局系统</b><small>栅格 / Flex / Grid<br>流式 + 弹性图片</small></div><div class="arrow">→</div>
+<div class="node teal"><b>④ 组件与 Token</b><small>设计 Token、布局原语<br>组件按断点变形态</small></div><div class="arrow">→</div>
+<div class="node green"><b>⑤ 资源与验证</b><small>按端裁资源<br>截图回归分档做</small></div>
+</div>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 C · 每一层讲什么（面试按这个顺序展开）</p>
+<table>
+<tr><th style="width:16%">层</th><th>要定什么</th><th>翻车点</th></tr>
+<tr><td><strong>① 目标与约束</strong></td><td>先问清：用户是谁、设备分布（移动占比、PC 占比）、首屏指标（LCP 按设备分群看）、SEO 要不要（要就走 SSR，见 56 节）、是内容页还是操作页</td><td>没问清就动手，是最常见的扣分；操作页和内容页的适配策略完全不同</td></tr>
+<tr><td><strong>② 断点策略</strong></td><td>断点按内容定：布局在哪个宽度开始挤坏，就在那设断点，不是按 iPhone / iPad 的型号设。常用 3–4 档就够了（小屏 / 中屏 / 大屏 / 超大屏），档越多维护成本越高；断点值收进设计 Token，别散落在各组件里</td><td>断点按设备型号定，新机一出就失效；断点散落各处，改一个数要改十个文件</td></tr>
+<tr><td><strong>③ 布局系统</strong></td><td>栅格定列数和间距（12 列最常用）；流式布局用百分比 / fr / flex-grow，别写死 px；Flex 管一维排布，Grid 管二维排布；图片弹性化（<code>max-width: 100%</code> + <code>srcset</code> 按 DPR 和宽度分发）</td><td>写死 px 宽度，小屏直接溢出；图片不定宽高，CLS 直接跳（见 59 节）</td></tr>
+<tr><td><strong>④ 组件与 Token</strong></td><td>设计 Token 管颜色、字号、间距、断点、圆角，换主题、换断点只改 Token；组件按断点变形态（导航栏大屏横排、小屏收进抽屉；表格大屏全列、小屏卡片化），形态变化写在组件里，不写在页面里；字体用 <code>clamp()</code> 锁上下限，别跟着视口无上限缩放</td><td>组件里写死断点，复用到别处就错；字体跟着 vw 无上限放大，大屏上字大得离谱</td></tr>
+<tr><td><strong>⑤ 资源与验证</strong></td><td>移动端别下桌面端的资源：图片按宽度和 DPR 分发（<code>srcset / sizes</code>），非首屏模块按需加载；验证按档做：每档截一张图做截图回归，真机抽查比模拟器靠谱；CLS、LCP 按设备分群看 P75，别看平均值</td><td>一套代码下发全部资源，移动端首屏被大图拖垮；只在桌面端测完就上线，小屏直接错位</td></tr>
+</table>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 D · 技术选型：媒体查询、容器查询、服务端检测各管什么</p>
+<table>
+<tr><th style="width:20%">技术</th><th>管什么</th><th>什么时候用</th></tr>
+<tr><td><strong>媒体查询 @media</strong></td><td>按视口宽度 / 高度、横竖屏、深色模式切样式</td><td>页面级适配的主力；断点就写在这里，值从 Token 里取</td></tr>
+<tr><td><strong>容器查询 @container</strong></td><td>按组件所在容器的宽度切样式，不看视口</td><td>组件要复用到不同宽度的容器里（侧边栏卡片 vs 全宽卡片）；比媒体查询更适合组件库</td></tr>
+<tr><td><strong>流式单位 vw / % / fr</strong></td><td>布局随视口连续变化，不用等断点</td><td>断点之间的过渡地带；<code>clamp()</code> 锁上下限防失控</td></tr>
+<tr><td><strong>服务端检测 UA / Client Hints</strong></td><td>服务端认设备，决定下发哪套布局、哪档图片</td><td>自适应和 RESS 方案；缓存键要按设备分，不然会串（见 57、59 节）</td></tr>
+<tr><td><strong>JS 检测 matchMedia</strong></td><td>JS 里判断当前断点，决定渲染逻辑（不只是样式）</td><td>小屏和大屏行为不一样时（比如小屏点开抽屉、大屏直接展开）；别用它干样式的活</td></tr>
+</table>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 E · 落回你的项目：Shop Deco 是“平台级自适应 + 页内响应式”</p>
+<p>这句话面试可以直接讲：<strong>平台级是自适应，页内是响应式。</strong>Web、RN、SSR 是三个平台，各有一套渲染器，同一份 DSL 进三端，这是自适应（按平台切）；同一个 H5 页面在不同宽度的手机上，靠流式布局、vw / rem、弹性图片连续变化，这是响应式。样式能力取两端交集、白名单拦截、截图回归分平台做基线，见 98 节。千万别说“我们全站响应式”，也别说“我们全站自适应”，分层说才对。</p>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 F · 常见追问，先准备好答案</p>
+<ul><li><strong>“断点定多少档？”</strong>——3–4 档，按内容定，不断按设备型号定；档越多维护成本越高，改一个数要改的地方越多。</li><li><strong>“响应式会不会拖慢移动端首屏？”</strong>——会，一套代码会下发桌面端才用的资源；解法是图片按宽度和 DPR 分发、非首屏模块按需加载，流量大就上 RESS 让服务端按设备裁资源。</li><li><strong>“移动端和 PC 端体验差很大怎么办？”</strong>——差到布局、交互、信息架构都不一样，就别硬套响应式，改自适应：两套布局，服务端按 UA 分流，缓存键按设备分。</li><li><strong>“怎么证明适配没坏？”</strong>——每档截图回归 + 真机抽查 + 按设备分群看 LCP / CLS 的 P75；只在桌面端测完就上线，小屏错位是迟早的事。</li></ul>
+<div class="say"><b>两分钟讲法：</b><p>「响应式是一套代码连续地变，自适应是多套布局离散地切，选哪个先看内容和体验差多远。架构分五层：先定目标约束，问清用户、设备分布、首屏指标、SEO 要不要；再定断点，按内容定，不断按设备型号定，3 到 4 档就够了，断点值收进设计 Token；再定布局系统，栅格加 Flex 加 Grid，流式布局别写死 px，图片弹性化；再定组件与 Token，组件按断点变形态，形态变化写在组件里，字体用 clamp 锁上下限；最后定资源与验证，移动端别下桌面端的资源，图片按宽度和 DPR 分发，每档截图回归加真机抽查。落到我做过的项目，Shop Deco 是平台级自适应加页内响应式：Web、RN、SSR 三个平台各一套渲染器，这是自适应，同一个 H5 在不同宽度的手机上连续变，这是响应式。」</p></div>
+</section>
+
+<footer>本图册已拆成三页：左侧边栏切换「前端图册 / 全栈面试 / Agent 面试」，每页有自己的目录和讲法，链接用 #/fullstack 与 #/agent 直达，旧的 #章节 链接会自动跳到所属页面。用法：面试前一晚只翻 ★（Vue3、图表、LCP、Company SSR、Node 手写 SSR、微前端原理、Element UI 表格性能、DSL 联动、表达式引擎、Figma 转 DSL、设计模式实例、AIDOD、SSE、React、后端全链路、Next、Nuxt、SSR 三方对照、国际化、跨端总论·RN、引擎与 CPU/GPU、图形渲染总览·Canvas/WebGL·渲染性能优化）；候场时按目录从头滑一遍，每节只读加粗的一分钟讲法。复习顺序：DSL 簇按 架构（08）→ 联动（09）→ 表达式引擎（09B，联动的底层实现，按这份代码讲）→ Figma 转 DSL（10）连着练；设计模式按 深拷贝·速记（15）→ 实例图鉴（15B）练，每个模式先说问题再报名字；AI 簇按 Agent（11）→ AIDOD 定位链路（12）→ SSE 流式（13）→ RAG（14）；SSR 复习顺序：通用八步（03）→ Company 那套（03B，你参与的真项目）→ Node 手写 SSR（03C，按设计文档原件拆 Express / ALS 隔离 / 流式拼串 / 脱水白名单 / 失败保协议）→ 微前端原理（03D，五路线对照 / 沙箱 / 通信 / 共享依赖 / Manifest 灰度 / 自家选型与 Hybrid 对比）→ Next（26）与 Nuxt（27）→ SSR 三方对照（27B）收尾选型（Next 理解/演示层、Nuxt 没在生产用过）→ 国际化（28）补 SSR 语言隔离与缓存键 → 跨端总论 + RN（29）：先三层模型与四种渲染路线、Node 跨平台 vs 跨端，再 RN 新旧架构、三线程、冷启动五段与首屏预取、长列表、选型与发版，且 RN 没有传统 SSR → 引擎与硬件（30）：JS 引擎分层编译、渲染引擎四步、CPU/GPU 分工与 16.6ms 帧预算，和第 17 节浏览器链路、第 06 节 LCP 互相印证。图形渲染按 总览（52）→ Canvas/WebGL 深挖（53）→ 渲染性能优化（54）练，52 先立保留/即时与三条管线，53 再拆 Canvas 缩放与 WebGL 管线/合批，54 用定位→优化→选型→场景映射收尾，3D 按理解层讲、实证只讲 Canvas 2D 大数据与 DOM 编辑器。55–58 按 Web Vitals 指标（55）→ SSR 从 0 接入（56）→ SSR 机器链路（57）→ 页面性能分析框架（58）练，55 先分清 Core 3 个和诊断指标、INP 与 RUM 怎么采、FID 与 FMP 为什么被替代，56 再按目标→形态→数据→渲染→注水→缓存→上线验证讲从 0 接入，57 补机器链路与渲染机无状态降级，58 用印尼站实证锚点收尾，先定指标分群、再归因、再按收益动手、最后同分组 P75 验证。再加 59 节网关分流与服务端指标：网关按路径 + 爬虫 + 登录态 + 设备语言 + 灰度分流 SSR 还是 CSR，SSR 耗时、缓存命中率、注水失败率三个服务端指标怎么统计，CLS 的影响比例 × 距离比例算法，匿名共享页为什么才能整页 CDN 缓存。再整本并入 76–95 节某工业软件公司高级前端一面完整准备（五套思考框架、自我介绍、Shop Deco 深挖 12 问加框架 A 三段完整版、基础 / 框架 / 性能 / 后端 / 构建、2D 与 3D 渲染、生产管理系统、Coding 四道题、开放设计五道题、AI Coding、HR 与反问、SSR 追问合集），公司名称已全部去掉，只留讲法与口径。再加 96–100 节样式适配簇：96 节 H5 样式适配（视口、DPR、rem / vw、1px、安全区），97 节 RN 样式适配（Yoga、dp、hairlineWidth、平台差异），98 节 H5 多端样式适配（DSL 样式 + Style Adapter、取交集、白名单、截图回归），99 节移动端常见坑（300ms、键盘、滚动穿透、1px、长按），100 节 RN 常见坑（三线程、FlatList、Cell 复用、过桥、Hermes）。再加 101 节 AST 原理完整版：词法分析怎么切 Token、语法分析的文法与递归下降、树怎么长出来、求值与编译成闭包、安全拦截与报错分段。再加 102 节响应式与自适应架构设计：响应式、自适应、RESS 三方案对照，五层架构（目标约束、断点、布局、组件 Token、资源验证），媒体查询与容器查询、服务端检测的分工，落回 Shop Deco 的平台级自适应加页内响应式。后端四节（22–25）按理解层讲，不冒充落地经验；Next / Nuxt 没在生产落地过就明说；RN 与引擎两节没做过原生层、没读过源码，只讲原理、瓶颈位置与取舍。<br>所有涉及你项目的说法都按已确认口径：MCP 只讲设计、LCP 不报未核实数字、Company SSR 只说参与且 SSG 接管是设计方案、RN 不冒充落地经历、RN 无传统 SSR 且 H5 SSR 只说参与未写 render.tsx、AIDOD 不报无证据的定位时长与误判率数字且指纹是精确匹配不是向量检索、国际化只是多市场背景且货币包是平台团队的（你是使用者）。</footer>
 </main>
 </div>
 </div>
