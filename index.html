@@ -160,6 +160,7 @@ section.card{scroll-margin-top:16px}
 <div class="toc-group"><span class="toc-label">性能深挖</span><div class="toc-links"><a href="#perf-measure">H5 采集与 P75 ★</a><a href="#rn-perf">RN 测量 ★</a><a href="#resume-defense">简历防守 ★</a><a href="#ssr-from-zero">SSR 从 0 接入 ★</a><a href="#ssr-machines">SSR 机器链路 ★</a></div></div>
 <div class="toc-group"><span class="toc-label">决策与面经</span><div class="toc-links"><a href="#company-mall">某互联网公司复盘 ★</a><a href="#industrial">某工业软件公司 ★</a></div></div>
 <div class="toc-group"><span class="toc-label">工业软件面试完整准备</span><div class="toc-links"><a href="#prep-0">0 先定调：这场面试在考什么</a><a href="#prep-1">1 怎么思考：五套框架，全部题目都套它们</a><a href="#prep-2">2 自我介绍：两分钟版</a><a href="#prep-3">3 项目深挖：Shop Deco 怎么讲才经得起追问</a><a href="#prep-4">4 计算机基础：JD 第 2 条，手写是第一关</a><a href="#prep-5">5 JavaScript / TypeScript：基础原理深度</a><a href="#prep-6">6 框架：Vue 是基本盘，React 是标签</a><a href="#prep-7">7 Web 基础：重构、性能监控、浏览器兼容、跨端适配</a><a href="#prep-8">8 后端 / SSR / Next-Nuxt：讲边界，不冒充</a><a href="#prep-9">9 构建与工程化：Webpack / Vite / Monorepo / Git</a><a href="#prep-10">10 2D 渲染：工艺设计自动化的主战场</a><a href="#prep-11">11 3D 渲染：加分项，只按理解层讲</a><a href="#prep-12">12 生产管理系统：列表、竞态、大数据、版本冲突</a><a href="#prep-13">13 Coding：四道必练题，带思考过程 + 验收</a><a href="#prep-14">14 开放设计题：五道现场题，怎么想</a><a href="#prep-15">15 AI Coding：如果允许用 AI，怎么做</a><a href="#prep-16">16 HR 题 + 反问</a><a href="#prep-17">17 周末三天倒排 + 周一早上清单</a><a href="#prep-18">18 红线总表</a><a href="#prep-19">19 SSR 取舍、TTI 与商品详情页链路</a></div></div>
+<div class="toc-group"><span class="toc-label">样式适配与移动端坑</span><div class="toc-links"><a href="#h5-style">H5 样式适配 ★</a><a href="#rn-style">RN 样式适配 ★</a><a href="#multi-style">H5 多端样式适配 ★</a><a href="#mobile-pitfalls">移动端常见坑 ★</a><a href="#rn-pitfalls">RN 常见坑 ★</a></div></div>
 <div class="toc-group"><span class="toc-label">另两页</span><div class="toc-links"><a href="#/fullstack">全栈专页 → 后端 / 接口 / 数据库 / Node SSR</a><a href="#/agent">Agent 专页 → RAG / 工具 / 记忆 / AIDOD</a></div></div>
 </nav>
 </aside>
@@ -3536,7 +3537,147 @@ function mergeSorted(first, m, second, n) {
 <p><strong>6. 匿名共享页是什么</strong>：不用登录、所有人看到的内容都一样、能直接分享链接的页面。三个特征要同时满足：匿名——不用登录，没有我身份，登录了的页面（购物车、我中心、订单页）都不是；共享——内容对所有人都一样，或者只按语言、PC / 移动分，不按人分，发个链接给别人，别人打开看到的是一样的；能整页缓存——因为内容一样，才能整页推到 CDN 上缓存，下一个人来直接从 CDN 拿，不用回源站重新渲染。举例：活动落地页、内容 / 文章页、公开的商品详情页（不带个性化价格的那部分）、店铺首页的 header 部分。反过来，价格、库存、推荐、购物车角标这些是动态的、因人而异的，绝不能进整页缓存，只能客户端接口补。一句话：只有匿名共享页才能整页 CDN 缓存，按语言和设备分键、短 TTL、发布时失效；登录态强、个性化强的页面不是匿名共享页，只能走 CSR 或 Hybrid，动态部分客户端再补。</p>
 </section>
 
-<footer>本图册已拆成三页：左侧边栏切换「前端图册 / 全栈面试 / Agent 面试」，每页有自己的目录和讲法，链接用 #/fullstack 与 #/agent 直达，旧的 #章节 链接会自动跳到所属页面。用法：面试前一晚只翻 ★（Vue3、图表、LCP、Company SSR、Node 手写 SSR、微前端原理、Element UI 表格性能、DSL 联动、表达式引擎、Figma 转 DSL、设计模式实例、AIDOD、SSE、React、后端全链路、Next、Nuxt、SSR 三方对照、国际化、跨端总论·RN、引擎与 CPU/GPU、图形渲染总览·Canvas/WebGL·渲染性能优化）；候场时按目录从头滑一遍，每节只读加粗的一分钟讲法。复习顺序：DSL 簇按 架构（08）→ 联动（09）→ 表达式引擎（09B，联动的底层实现，按这份代码讲）→ Figma 转 DSL（10）连着练；设计模式按 深拷贝·速记（15）→ 实例图鉴（15B）练，每个模式先说问题再报名字；AI 簇按 Agent（11）→ AIDOD 定位链路（12）→ SSE 流式（13）→ RAG（14）；SSR 复习顺序：通用八步（03）→ Company 那套（03B，你参与的真项目）→ Node 手写 SSR（03C，按设计文档原件拆 Express / ALS 隔离 / 流式拼串 / 脱水白名单 / 失败保协议）→ 微前端原理（03D，五路线对照 / 沙箱 / 通信 / 共享依赖 / Manifest 灰度 / 自家选型与 Hybrid 对比）→ Next（26）与 Nuxt（27）→ SSR 三方对照（27B）收尾选型（Next 理解/演示层、Nuxt 没在生产用过）→ 国际化（28）补 SSR 语言隔离与缓存键 → 跨端总论 + RN（29）：先三层模型与四种渲染路线、Node 跨平台 vs 跨端，再 RN 新旧架构、三线程、冷启动五段与首屏预取、长列表、选型与发版，且 RN 没有传统 SSR → 引擎与硬件（30）：JS 引擎分层编译、渲染引擎四步、CPU/GPU 分工与 16.6ms 帧预算，和第 17 节浏览器链路、第 06 节 LCP 互相印证。图形渲染按 总览（52）→ Canvas/WebGL 深挖（53）→ 渲染性能优化（54）练，52 先立保留/即时与三条管线，53 再拆 Canvas 缩放与 WebGL 管线/合批，54 用定位→优化→选型→场景映射收尾，3D 按理解层讲、实证只讲 Canvas 2D 大数据与 DOM 编辑器。55–58 按 Web Vitals 指标（55）→ SSR 从 0 接入（56）→ SSR 机器链路（57）→ 页面性能分析框架（58）练，55 先分清 Core 3 个和诊断指标、INP 与 RUM 怎么采、FID 与 FMP 为什么被替代，56 再按目标→形态→数据→渲染→注水→缓存→上线验证讲从 0 接入，57 补机器链路与渲染机无状态降级，58 用印尼站实证锚点收尾，先定指标分群、再归因、再按收益动手、最后同分组 P75 验证。再加 59 节网关分流与服务端指标：网关按路径 + 爬虫 + 登录态 + 设备语言 + 灰度分流 SSR 还是 CSR，SSR 耗时、缓存命中率、注水失败率三个服务端指标怎么统计，CLS 的影响比例 × 距离比例算法，匿名共享页为什么才能整页 CDN 缓存。再整本并入 76–95 节某工业软件公司高级前端一面完整准备（五套思考框架、自我介绍、Shop Deco 深挖 12 问加框架 A 三段完整版、基础 / 框架 / 性能 / 后端 / 构建、2D 与 3D 渲染、生产管理系统、Coding 四道题、开放设计五道题、AI Coding、HR 与反问、SSR 追问合集），公司名称已全部去掉，只留讲法与口径。后端四节（22–25）按理解层讲，不冒充落地经验；Next / Nuxt 没在生产落地过就明说；RN 与引擎两节没做过原生层、没读过源码，只讲原理、瓶颈位置与取舍。<br>所有涉及你项目的说法都按已确认口径：MCP 只讲设计、LCP 不报未核实数字、Company SSR 只说参与且 SSG 接管是设计方案、RN 不冒充落地经历、RN 无传统 SSR 且 H5 SSR 只说参与未写 render.tsx、AIDOD 不报无证据的定位时长与误判率数字且指纹是精确匹配不是向量检索、国际化只是多市场背景且货币包是平台团队的（你是使用者）。</footer>
+
+<!-- STYLE 96 -->
+<section class="card" id="h5-style">
+<div class="kicker">样式适配 · 96 · H5 样式适配 ★</div><h2>H5 样式适配：先搞清三组数，再谈单位</h2>
+<p class="sub">面试官问 H5 适配，不是问你会不会写 <code>rem</code>，是问你知不知道<strong>屏幕、视口、像素</strong>这三组数是怎么换算的。先讲清这三组数，单位选择自然就对了。</p>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 A · 三组数：屏幕像素、CSS 像素、DPR</p>
+<table>
+<tr><th style="width:20%">概念</th><th>是什么</th><th style="width:34%">面试一句话</th></tr>
+<tr><td><strong>屏幕像素（物理像素）</strong></td><td>屏幕硬件上的真实发光点，手机 1080×2400 就是这个数</td><td>硬件数，只决定清晰度，不决定布局</td></tr>
+<tr><td><strong>CSS 像素（逻辑像素）</strong></td><td>CSS 里写的 px，浏览器布局用的单位</td><td>布局数，<code>width: 375px</code> 写的是它</td></tr>
+<tr><td><strong>DPR（devicePixelRatio）</strong></td><td>物理像素 / CSS 像素，iPhone 常见 2 或 3</td><td>换算数：1 个 CSS 像素在 DPR=2 的屏上占 2×2 个物理像素</td></tr>
+<tr><td><strong>布局视口 / 视觉视口</strong></td><td>布局视口是页面布局的宽度（默认 980px，不设 meta 就按它排）；视觉视口是用户当前看到的那块区域，缩放、键盘弹出都会变</td><td>不写 viewport meta，手机就按 980px 排再整体缩放，字小得看不清</td></tr>
+</table>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 B · viewport meta：第一行就要写对</p>
+<div class="codeblock"><pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"&gt;</code></pre></div>
+<ul><li><code>width=device-width</code>：布局视口等于设备 CSS 宽度，375px 的手机就按 375 排</li><li><code>initial-scale=1</code>：初始不缩放；它同时去掉了 300ms 点击延迟（见 99 节）</li><li><code>viewport-fit=cover</code>：页面铺满刘海屏，配合安全区一起用；不写它，内容会被刘海裁掉</li></ul>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 C · 单位怎么选：rem、vw、px 各管什么</p>
+<table>
+<tr><th style="width:14%">单位</th><th>相对谁</th><th>适合干什么</th><th>坑</th></tr>
+<tr><td><strong>rem</strong></td><td>根元素 <code>html</code> 的 <code>font-size</code>，默认 16px</td><td>按设计稿宽度动态设根字号（<code>html font-size = 视口宽 / 10</code>），元素尺寸写 rem 等比缩放</td><td>字体不该跟着缩放；用户改了系统字号、根字号被覆盖，整页比例就乱；和 em 的区别是 em 相对父元素会层层叠加，rem 只看根元素</td></tr>
+<tr><td><strong>vw / vh</strong></td><td>视口宽 / 高的 1%</td><td>现在更常用的等比方案，不用 JS 算根字号；<code>clamp()</code> 可以锁上下限</td><td>移动端 <code>100vh</code> 包含浏览器工具栏，工具栏一收一放高度就变，页面会跳；改用 <code>100dvh</code>（动态视口高）或 <code>svh</code></td></tr>
+<tr><td><strong>px</strong></td><td>CSS 像素</td><td>边框、分割线、1px 这种不需要缩放的东西</td><td>DPR=2 的屏上 <code>1px</code> 看起来是 2 个物理像素，显得粗（见下）</td></tr>
+</table>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 D · 1px 边框为什么粗，怎么修</p>
+<p>根因：<code>border: 1px</code> 写的是 1 个 CSS 像素，在 DPR=2 的屏上是 2 个物理像素，看起来就是 2px 粗。修法按常用程度排：<strong>① <code>transform: scale(0.5)</code></strong>：画 1px 的线再缩一半，最常用；<strong>② <code>box-shadow: 0 0 0 0.5px</code></strong>；<strong>③ <code>border-image</code> / SVG 线</strong>；<strong>④ 按 DPR 分档写 <code>0.5px</code></strong>（iOS 支持，Android 参差）。图片同理：DPR=2 就用 2 倍图，1 倍图会被拉伸发虚；<code>srcset</code> / <code>image-set</code> 按 DPR 分发。</p>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 E · 安全区与字体：刘海屏和系统字号</p>
+<ul><li><strong>安全区</strong>：刘海、圆角、底部横条会遮内容，用 <code>env(safe-area-inset-top/bottom/left/right)</code> 留边，<code>padding-bottom: env(safe-area-inset-bottom)</code> 是最常见的写法；<code>viewport-fit=cover</code> 不写，<code>env()</code> 拿到的就是 0</li><li><strong>字体</strong>：iOS 上 <code>input</code> 的 <code>font-size &lt; 16px</code>，聚焦时会自动放大页面（见 99 节）；<code>-webkit-text-size-adjust: 100%</code> 关掉系统自动调字号；字体别跟着 rem 缩放，<code>clamp()</code> 锁上下限</li><li><strong>图片与媒体</strong>：<code>max-width: 100%</code> 防溢出；<code>object-fit: cover</code> 裁图别拉伸；<code>aspect-ratio</code> 先占位，防 CLS 跳动（见 59 节）</li></ul>
+<div class="say"><b>一分钟讲法：</b><p>「H5 适配先分清三组数：屏幕像素是硬件数，CSS 像素是布局数，DPR 是换算数。viewport meta 先写对，width 等于设备宽、initial-scale 等于 1、viewport-fit 等于 cover。单位上 rem 是相对根字号等比缩放，vw 是相对视口，现在更常用 vw 加 clamp，px 留给边框这种不需要缩放的东西。1px 边框粗是因为 DPR=2 时 1 个 CSS 像素占 2 个物理像素，用 transform scale 一半修。刘海屏用 env 安全区留边，字体别跟着 rem 缩放。」</p></div>
+</section>
+
+<!-- STYLE 97 -->
+<section class="card" id="rn-style">
+<div class="kicker">样式适配 · 97 · RN 样式适配 ★</div><h2>RN 样式适配：Yoga 只算布局，样式没有 CSS 那套</h2>
+<p class="sub">RN 的样式不是 CSS 的子集，是另一套东西。先记住一句话：<strong>Yoga 只算位置尺寸，画还是原生组件画；样式是 JS 对象，没有层叠、没有继承、没有选择器。</strong></p>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 A · RN 样式和 CSS 的六处不同，先背这张表</p>
+<table>
+<tr><th style="width:22%">维度</th><th>CSS（H5）</th><th>RN</th></tr>
+<tr><td><strong>布局引擎</strong></td><td>浏览器渲染引擎算布局</td><td>Yoga（C++ 写的跨平台 Flexbox 布局引擎），只算位置尺寸</td></tr>
+<tr><td><strong>默认主轴</strong></td><td><code>flex-direction: row</code>（块级元素默认纵向排是 block 的功劳，不是 flex 的）</td><td><code>flex-direction: column</code>，纵向排是默认值；横向排要显式写 <code>row</code></td></tr>
+<tr><td><strong>单位</strong></td><td>px、rem、vw、% 都能用</td><td>数字就是 dp（密度无关像素），不写单位；<code>width: 100</code> 是 100dp，不是 100px；百分比只对宽高有效，且相对父元素</td></tr>
+<tr><td><strong>层叠与继承</strong></td><td>有层叠、选择器、继承（字体、颜色会继承）</td><td>没有选择器、没有层叠、没有继承；<code>Text</code> 嵌套 <code>Text</code> 时内层会继承外层的部分文本样式，这是唯一的例外</td></tr>
+<tr><td><strong>定位与盒模型</strong></td><td><code>position: static / relative / absolute / fixed / sticky</code>；<code>box-sizing</code> 可切</td><td>只有 <code>relative / absolute</code>，没有 <code>fixed / sticky</code>；盒模型固定是 border-box，<code>box-sizing</code> 不存在</td></tr>
+<tr><td><strong>不支持的属性</strong></td><td>伪类、媒体查询、<code>display: grid</code>、<code>float</code></td><td>全部没有；没有 <code>:hover</code>、没有媒体查询、没有 grid，响应式要靠 JS 判断尺寸</td></tr>
+</table>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 B · 尺寸与 DPR：dp、PixelRatio、hairlineWidth</p>
+<ul><li><strong>dp</strong>：RN 里的数字就是 dp，系统按屏幕密度换算成物理像素；设计稿 750px 宽（2 倍图）要先除以 2 再写，750 的图在 RN 里是 375dp</li><li><strong>PixelRatio</strong>：<code>PixelRatio.get()</code> 拿 DPR，<code>PixelRatio.getPixelSizeForLayoutSize(100)</code> 把 dp 换成物理像素；<code>PixelRatio.getFontScale()</code> 拿系统字号缩放倍数，字体要不要跟系统字号走就看它</li><li><strong>1px 边框</strong>：RN 里用 <code>StyleSheet.hairlineWidth</code>，它是当前设备上最细的那条线，DPR=2 时是 0.5dp，DPR=3 时是 1/3dp，比手写 0.5 靠谱</li><li><strong>取尺寸</strong>：<code>Dimensions.get('window')</code> 拿一次就定死了，旋转屏不会更新；要用 <code>useWindowDimensions()</code>，它随尺寸变重新渲染</li></ul>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 C · 平台差异：同一份样式，两端画出来不一样</p>
+<table>
+<tr><th style="width:20%">属性</th><th>iOS</th><th>Android</th><th>做法</th></tr>
+<tr><td><strong>阴影</strong></td><td><code>shadowColor / shadowOffset / shadowOpacity / shadowRadius</code></td><td>不支持，阴影靠 <code>elevation</code>（还带默认背景色倾向）</td><td>用 <code>Platform.select</code> 分开写，别指望一套阴影两端一样</td></tr>
+<tr><td><strong>圆角裁剪</strong></td><td><code>borderRadius + overflow: hidden</code> 正常裁</td><td>老版本上 <code>overflow: hidden</code> 配圆角可能裁不掉子元素</td><td>图片类用 <code>borderRadius</code> 直接写在 <code>Image</code> 上，别只包一层 View</td></tr>
+<tr><td><strong>字体</strong></td><td>默认 San Francisco，行高、字重表现稳定</td><td>默认 Roboto，同一 <code>fontWeight</code> 在两端粗细可能不一样；<code>fontWeight: '500'</code> 在部分 Android 机型上会 fallback</td><td>字重只用 400 / 700 这种有把握的档，行高显式写，别靠默认</td></tr>
+<tr><td><strong>低版本 RN</strong></td><td colspan="2">某些样式低版本不支持，要降级或拦截（见 98 节白名单）</td><td>样式能力按“两端交集 + 最低版本”取，别按最新版写</td></tr>
+</table>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 D · 写法：StyleSheet 与动态样式</p>
+<ul><li><code>StyleSheet.create</code> 不是语法糖：它把样式对象转成内部 id 引用，复用时少传对象，性能比每次写内联对象好；但它只是优化，不是必须</li><li>动态样式用数组拼：<code>style={[styles.base, isActive &amp;&amp; styles.active]}</code>，条件样式靠数组，不靠三元拼字符串</li><li>没有媒体查询，响应式靠 JS：<code>useWindowDimensions</code> 拿宽高，<code>Platform.select</code> 分平台，断点逻辑写在 JS 里，不写在样式里</li><li>文本样式要写在 <code>Text</code> 上：<code>View</code> 上的 <code>color / fontSize</code> 不会继承给里面的 <code>Text</code>，只有 <code>Text</code> 嵌套 <code>Text</code> 才继承</li></ul>
+<div class="say"><b>一分钟讲法：</b><p>「RN 样式不是 CSS，是 Yoga 算布局的 JS 对象。默认主轴是纵向，不是横向；数字就是 dp，没有 px、rem、vw；没有选择器、没有层叠、没有继承，只有 Text 嵌套 Text 才继承文本样式。1px 边框用 StyleSheet.hairlineWidth，尺寸用 useWindowDimensions，别用 Dimensions 写死。阴影 iOS 和 Android 两套写法，圆角裁剪和字重两端表现也不一样，样式能力按两端交集加最低版本取。」</p></div>
+</section>
+
+<!-- STYLE 98 -->
+<section class="card" id="multi-style">
+<div class="kicker">样式适配 · 98 · H5 多端样式适配 ★</div><h2>H5 多端样式适配：同一份 DSL，三套样式怎么对得上</h2>
+<p class="sub">多端适配的难点不是某一端怎么写样式，是<strong>同一份样式描述要在三端画出同一个样子</strong>。Shop Deco 的解法是：样式先变成数据，再由各端适配器翻成自己的写法。</p>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 A · 链路：样式是 DSL 里的一份数据，不是各端各写一份</p>
+<div class="flow">
+<div class="node plain"><b>DSL 样式</b><small>组件层级 + 样式字段<br>颜色 / 尺寸 / 字体 / 圆角<br>是数据，不是 CSS</small></div><div class="arrow">→</div>
+<div class="node blue"><b>Style Adapter</b><small>按平台翻译<br>H5 → CSS<br>RN → Yoga 样式对象</small></div><div class="arrow">→</div>
+<div class="node teal"><b>各端渲染</b><small>Web：React + CSS<br>RN：原生组件 + Yoga<br>SSR：服务端先算一遍</small></div>
+</div>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 B · 三条原则，先背再讲细节</p>
+<table>
+<tr><th style="width:18%">原则</th><th>什么意思</th><th>违反了会怎样</th></tr>
+<tr><td><strong>取交集，不取并集</strong></td><td>模板能用的样式，是 Web、RN 两端都支持的那部分；只某一端支持的样式不进模板</td><td>模板在编辑器里看着正常，到 RN 上直接丢样式或报错，预览和线上不一致</td></tr>
+<tr><td><strong>按最低版本取</strong></td><td>样式能力按低版本 RN 的支持情况取，不是按最新版</td><td>新样式在新机上正常，老机上直接失效，低端机用户看到的是坏版式</td></tr>
+<tr><td><strong>白名单 + 拦截</strong></td><td>组件和样式先过白名单，不支持的样式在发布前拦截或降级，不让它流到线上</td><td>卖家配了一个 RN 不支持的样式，发布后才发现，整页版式错位</td></tr>
+</table>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 C · 五处最容易对不上的地方（面试追问就答这五处）</p>
+<table>
+<tr><th style="width:18%">地方</th><th>为什么对不上</th><th>怎么兜底</th></tr>
+<tr><td><strong>布局语义</strong></td><td>H5 的 CSS 和 RN 的 Yoga 默认布局语义不同（主轴方向、默认对齐、百分比参照都不同）</td><td>DSL 里只存布局协议（方向、对齐、间距），不存某一端的写法；Adapter 各翻各的</td></tr>
+<tr><td><strong>单位换算</strong></td><td>H5 用 px / rem / vw，RN 用 dp，设计稿 750px 到两端要走不同的换算</td><td>DSL 里存设计稿数值，Adapter 按端换算；RN 端先除以 DPR 再写 dp</td></tr>
+<tr><td><strong>字体与行高</strong></td><td>同一字号、同一行高，两端画出来的高度不一样；Android 字重还会 fallback</td><td>行高显式写，字重只用有把握的档；截图回归分平台做基线，不共用一套基线图</td></tr>
+<tr><td><strong>图片与圆角</strong></td><td>圆角裁剪、图片填充在两端表现不同；低版本 RN 有裁不掉的情况</td><td>图片的圆角直接写在 Image 上；填充方式（cover / contain）按端分别验证</td></tr>
+<tr><td><strong>数据差异</strong></td><td>预览用完整 Mock 数据，真实商家可能没有模板要的数据；SSR 和浏览器 hydration 的初始数据可能不同</td><td>预览要跑缺数据的边界 case；发布前用 Mock 数据边界覆盖 + 截图回归</td></tr>
+</table>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 D · 怎么证明三端一致：截图回归是最后一道门</p>
+<p>光靠“同一份 DSL”不够，要证明：<strong>同一份 DSL + 同一份数据，在三端截图 diff 回归</strong>。做法是发布前两道检查：全组件截图回归（每个组件在 Web、RN 各截一张，和基线比，差了就拦）；Mock 数据边界覆盖（空数据、超长文案、缺图都跑一遍）。基线要分平台、分版本存，Web 和 RN 不能共用一套基线图。版本不一致是头号翻车点：DSL 版本、初始数据、JS 版本有一个对不上，React 可能直接丢弃静态 DOM，宁可回退 SSR / 重新渲染，也不出空白页。</p>
+<div class="say"><b>一分钟讲法：</b><p>「多端样式适配不是各端各写一份，是样式先变成 DSL 里的一份数据，再由 Style Adapter 按平台翻译。原则三条：取两端交集不取并集，按最低版本取，白名单加拦截。最容易对不上的五处是布局语义、单位换算、字体行高、图片圆角、数据差异。证明靠截图回归，分平台、分版本做基线，发布前全组件截图加 Mock 边界覆盖，版本对不上就回退，别出空白页。」</p></div>
+</section>
+
+<!-- STYLE 99 -->
+<section class="card" id="mobile-pitfalls">
+<div class="kicker">样式适配 · 99 · 移动端常见坑 ★</div><h2>移动端常见坑：十个坑，按“先定位再修”讲</h2>
+<p class="sub">移动端的坑大多不是样式写错了，是<strong>手机和桌面浏览器的行为不一样</strong>。面试时别只报坑名，每个坑讲一句“根因 + 修法”，才算过关。</p>
+<table>
+<tr><th style="width:16%">坑</th><th>根因</th><th>修法</th></tr>
+<tr><td><strong>300ms 点击延迟</strong></td><td>浏览器要等 300ms 看你是不是双击缩放</td><td><code>viewport</code> 写 <code>width=device-width</code> 就去掉了；老方案是 FastClick / <code>touchstart</code> 代替 click</td></tr>
+<tr><td><strong>点击穿透</strong></td><td>上层弹层消失后，300ms 后的 click 落到下层元素上</td><td>弹层消失后延迟再解绑，或用 <code>touchend</code> 统一处理；现在 viewport 去掉延迟后少见了，但老机型还有</td></tr>
+<tr><td><strong>键盘顶起页面</strong></td><td>input 聚焦弹出键盘，视口高度变小，<code>position: fixed</code> 的底部栏被顶到键盘上面</td><td>底部栏别用 fixed，用 absolute 跟着内容走，或监听视口变化收起底部栏；<code>100vh</code> 改 <code>100dvh</code></td></tr>
+<tr><td><strong>input 聚焦自动放大</strong></td><td>iOS 上 input 的 <code>font-size &lt; 16px</code>，聚焦时 Safari 会自动放大页面</td><td>input 的 <code>font-size</code> 至少 16px</td></tr>
+<tr><td><strong>滚动卡顿 / 滚动穿透</strong></td><td>弹层里的滚动会带到背后页面；滚动容器没有硬件加速</td><td>弹层打开时锁 body 滚动（<code>overflow: hidden</code> + 记 scrollTop）；滚动容器加 <code>-webkit-overflow-scrolling: touch</code>（老 iOS）或 <code>overscroll-behavior: contain</code></td></tr>
+<tr><td><strong>1px 边框变粗</strong></td><td>DPR=2 时 1 个 CSS 像素占 2 个物理像素</td><td><code>transform: scale(0.5)</code>，或 <code>hairlineWidth</code> 思路（见 96 节）</td></tr>
+<tr><td><strong>图片发虚 / 拉伸</strong></td><td>1 倍图在 2 倍屏上被拉伸；没定宽高导致 CLS 跳动</td><td>按 DPR 给 2 倍图（<code>srcset</code>）；先定宽高或 <code>aspect-ratio</code> 占位</td></tr>
+<tr><td><strong>长按弹出菜单 / 图片被拖走</strong></td><td>iOS 长按会弹出“存储图像 / 拷贝”菜单，图片能被拖动</td><td><code>-webkit-touch-callout: none</code>；图片加 <code>user-select: none; -webkit-user-drag: none</code></td></tr>
+<tr><td><strong>字体被系统放大</strong></td><td>系统字号、浏览器自动调字号把页面字撑大，布局被挤坏</td><td><code>-webkit-text-size-adjust: 100%</code>；字体用 <code>clamp()</code> 锁上下限，别跟着 rem 无上限缩放</td></tr>
+<tr><td><strong>刘海 / 底部横条遮内容</strong></td><td>全面屏的安全区没留</td><td><code>viewport-fit=cover</code> + <code>env(safe-area-inset-*)</code> 留边（见 96 节）</td></tr>
+</table>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">还有两处容易被追问：</p>
+<ul><li><strong>横竖屏切换</strong>：旋转后视口宽高变了，rem 根字号、vw 布局要重新算；监听 <code>resize / orientationchange</code> 重算，别只在加载时算一次</li><li><strong>安卓碎片化</strong>：同一份样式在不同厂商、不同 WebView 版本上表现不一样；分级支持，先保核心流程可用，再加高级效果；真机抽查比模拟器靠谱</li></ul>
+<div class="say"><b>一分钟讲法：</b><p>「移动端的坑大多是手机和桌面行为不一样。300ms 延迟是浏览器等双击，viewport 写对就没了；键盘顶起 fixed 底部栏，改 absolute 或监听视口收起；input 小于 16px 聚焦会放大；滚动穿透靠锁 body 加 overscroll-behavior；1px 粗是 DPR，scale 一半修；图片发虚给 2 倍图，先占位防跳；长按菜单、字体放大、刘海遮挡各有对应的 CSS 关掉或留边。每个坑先讲根因再讲修法，别只报名字。」</p></div>
+</section>
+
+<!-- STYLE 100 -->
+<section class="card" id="rn-pitfalls">
+<div class="kicker">样式适配 · 100 · RN 常见坑 ★</div><h2>RN 常见坑：十个坑，按“线程 → 列表 → 桥 → 平台”讲</h2>
+<p class="sub">RN 的坑和 H5 的坑不是一回事。H5 的坑多在浏览器行为，RN 的坑多在<strong>JS 和原生是两个世界</strong>。先讲清三条线程，再按列表、桥、平台排坑。</p>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 A · 先定坐标：三条线程，哪条堵了就卡哪</p>
+<div class="flow">
+<div class="node plain"><b>JS 线程</b><small>React 渲染、事件、业务逻辑、接口回调<br>长任务堵了，UI 就没响应</small></div><div class="arrow">→</div>
+<div class="node blue"><b>Shadow 线程</b><small>Yoga 算 Flexbox 布局<br>树太大、嵌套太深也会耗时</small></div><div class="arrow">→</div>
+<div class="node teal"><b>UI 主线程</b><small>原生视图创建、布局落地、绘制、手势<br>堵了就是肉眼掉帧</small></div>
+</div>
+<p style="font-size:14px;color:var(--muted)">60fps 下一帧约 16ms，三条线哪条超时都掉帧；定位先问「是 JS 算太久，还是过桥太频，还是原生绘制太重」。</p>
+<table>
+<tr><th style="width:16%">坑</th><th>根因</th><th>修法</th></tr>
+<tr><td><strong>FlatList 卡顿</strong></td><td>没有 <code>keyExtractor</code>、没有 <code>getItemLayout</code>，每行高度都要现算；行组件每次都重渲染</td><td><code>keyExtractor</code> 用稳定 id，别用 index；等高行给 <code>getItemLayout</code>；行组件包 <code>React.memo</code>；<code>initialNumToRender</code> / <code>windowSize</code> 别贪大</td></tr>
+<tr><td><strong>Cell 复用残留</strong></td><td>列表 Cell 被复用后，上一条的内容、点击参数、曝光身份没清干净，下一条直接沿用</td><td>复用时把内容、点击参数、曝光身份全部重设，别依赖默认值；曝光埋点按当前数据重新算</td></tr>
+<tr><td><strong>过桥太频</strong></td><td>JS 和原生之间每调一次都要序列化，频繁调用（比如滚动时每帧调）直接堵桥</td><td>批量传，别逐帧调；动画能用原生驱动（<code>useNativeDriver: true</code>）就别走 JS 线程</td></tr>
+<tr><td><strong>Hermes 不支持 eval</strong></td><td>Hermes 没有运行时编译代码的能力，<code>eval</code> 和 <code>new Function</code> 都不支持</td><td>表达式层别用 <code>new Function</code>，用受限 AST 解释器（见 DSL 那节）；这是 RN 上从一开始就走不通的路</td></tr>
+<tr><td><strong>JS 长任务卡 UI</strong></td><td>大计算、深拷贝、大列表排序都在 JS 线程跑，堵了就掉帧</td><td>大任务拆帧、放 InteractionManager 之后跑、或放原生 / Worker；首屏只算首屏要画的，别全量算</td></tr>
+<tr><td><strong>图片内存爆掉</strong></td><td>大图不裁剪直接加载，内存直线上升，低端机直接闪退</td><td>按显示尺寸要图，别原图直出；列表图片用缓存 + 占位；大图先压缩再上</td></tr>
+<tr><td><strong>Text 嵌套样式丢了</strong></td><td>样式不会继承，<code>View</code> 上的字体颜色不会传给里面的 <code>Text</code></td><td>文本样式写在 <code>Text</code> 上；只有 <code>Text</code> 嵌套 <code>Text</code> 才继承</td></tr>
+<tr><td><strong>阴影 / 圆角两端不一致</strong></td><td>阴影 iOS 和 Android 两套写法；圆角裁剪在 Android 老版本上可能裁不掉</td><td><code>Platform.select</code> 分开写；圆角直接写在 <code>Image</code> 上（见 97 节）</td></tr>
+<tr><td><strong>Dimensions 写死不更新</strong></td><td><code>Dimensions.get('window')</code> 只拿一次，旋转屏、分屏后尺寸变了也不更新</td><td>用 <code>useWindowDimensions()</code>，随尺寸变重新渲染</td></tr>
+<tr><td><strong>首屏冷启动慢</strong></td><td>RN 首屏是本地包冷启动后第一次渲染，不是服务端返回 HTML；JS 包越大、首屏数据越晚，首屏越慢</td><td>原生启动屏先占位，首屏数据和图片提前预取，等 JS 接管再画；别把首屏讲成 SSR</td></tr>
+</table>
+<div class="trap"><strong>红线：</strong>RN 没有传统 SSR，首屏只能按“原生启动屏占位 + 首屏数据图片提前预取再等 JS 接管”讲；原生桥接层、Native 源码没实际踩过坑的，按理解层讲，不得说成落地经历或读过源码。</div>
+<div class="say"><b>一分钟讲法：</b><p>「RN 的坑大多是 JS 和原生是两个世界。先定三条线程：JS 线程算渲染和业务，Shadow 线程 Yoga 算布局，UI 主线程画原生视图，哪条堵了就卡哪。列表坑是 FlatList 没给 key 和 getItemLayout、Cell 复用后内容和曝光没清干净；桥坑是过桥太频和 Hermes 不支持 eval；平台坑是阴影圆角两端不一致、Dimensions 写死不更新；首屏坑是冷启动慢，要原生启动屏占位加预取，别讲成 SSR。」</p></div>
+</section>
+
+<footer>本图册已拆成三页：左侧边栏切换「前端图册 / 全栈面试 / Agent 面试」，每页有自己的目录和讲法，链接用 #/fullstack 与 #/agent 直达，旧的 #章节 链接会自动跳到所属页面。用法：面试前一晚只翻 ★（Vue3、图表、LCP、Company SSR、Node 手写 SSR、微前端原理、Element UI 表格性能、DSL 联动、表达式引擎、Figma 转 DSL、设计模式实例、AIDOD、SSE、React、后端全链路、Next、Nuxt、SSR 三方对照、国际化、跨端总论·RN、引擎与 CPU/GPU、图形渲染总览·Canvas/WebGL·渲染性能优化）；候场时按目录从头滑一遍，每节只读加粗的一分钟讲法。复习顺序：DSL 簇按 架构（08）→ 联动（09）→ 表达式引擎（09B，联动的底层实现，按这份代码讲）→ Figma 转 DSL（10）连着练；设计模式按 深拷贝·速记（15）→ 实例图鉴（15B）练，每个模式先说问题再报名字；AI 簇按 Agent（11）→ AIDOD 定位链路（12）→ SSE 流式（13）→ RAG（14）；SSR 复习顺序：通用八步（03）→ Company 那套（03B，你参与的真项目）→ Node 手写 SSR（03C，按设计文档原件拆 Express / ALS 隔离 / 流式拼串 / 脱水白名单 / 失败保协议）→ 微前端原理（03D，五路线对照 / 沙箱 / 通信 / 共享依赖 / Manifest 灰度 / 自家选型与 Hybrid 对比）→ Next（26）与 Nuxt（27）→ SSR 三方对照（27B）收尾选型（Next 理解/演示层、Nuxt 没在生产用过）→ 国际化（28）补 SSR 语言隔离与缓存键 → 跨端总论 + RN（29）：先三层模型与四种渲染路线、Node 跨平台 vs 跨端，再 RN 新旧架构、三线程、冷启动五段与首屏预取、长列表、选型与发版，且 RN 没有传统 SSR → 引擎与硬件（30）：JS 引擎分层编译、渲染引擎四步、CPU/GPU 分工与 16.6ms 帧预算，和第 17 节浏览器链路、第 06 节 LCP 互相印证。图形渲染按 总览（52）→ Canvas/WebGL 深挖（53）→ 渲染性能优化（54）练，52 先立保留/即时与三条管线，53 再拆 Canvas 缩放与 WebGL 管线/合批，54 用定位→优化→选型→场景映射收尾，3D 按理解层讲、实证只讲 Canvas 2D 大数据与 DOM 编辑器。55–58 按 Web Vitals 指标（55）→ SSR 从 0 接入（56）→ SSR 机器链路（57）→ 页面性能分析框架（58）练，55 先分清 Core 3 个和诊断指标、INP 与 RUM 怎么采、FID 与 FMP 为什么被替代，56 再按目标→形态→数据→渲染→注水→缓存→上线验证讲从 0 接入，57 补机器链路与渲染机无状态降级，58 用印尼站实证锚点收尾，先定指标分群、再归因、再按收益动手、最后同分组 P75 验证。再加 59 节网关分流与服务端指标：网关按路径 + 爬虫 + 登录态 + 设备语言 + 灰度分流 SSR 还是 CSR，SSR 耗时、缓存命中率、注水失败率三个服务端指标怎么统计，CLS 的影响比例 × 距离比例算法，匿名共享页为什么才能整页 CDN 缓存。再整本并入 76–95 节某工业软件公司高级前端一面完整准备（五套思考框架、自我介绍、Shop Deco 深挖 12 问加框架 A 三段完整版、基础 / 框架 / 性能 / 后端 / 构建、2D 与 3D 渲染、生产管理系统、Coding 四道题、开放设计五道题、AI Coding、HR 与反问、SSR 追问合集），公司名称已全部去掉，只留讲法与口径。再加 96–100 节样式适配簇：96 节 H5 样式适配（视口、DPR、rem / vw、1px、安全区），97 节 RN 样式适配（Yoga、dp、hairlineWidth、平台差异），98 节 H5 多端样式适配（DSL 样式 + Style Adapter、取交集、白名单、截图回归），99 节移动端常见坑（300ms、键盘、滚动穿透、1px、长按），100 节 RN 常见坑（三线程、FlatList、Cell 复用、过桥、Hermes）。后端四节（22–25）按理解层讲，不冒充落地经验；Next / Nuxt 没在生产落地过就明说；RN 与引擎两节没做过原生层、没读过源码，只讲原理、瓶颈位置与取舍。<br>所有涉及你项目的说法都按已确认口径：MCP 只讲设计、LCP 不报未核实数字、Company SSR 只说参与且 SSG 接管是设计方案、RN 不冒充落地经历、RN 无传统 SSR 且 H5 SSR 只说参与未写 render.tsx、AIDOD 不报无证据的定位时长与误判率数字且指纹是精确匹配不是向量检索、国际化只是多市场背景且货币包是平台团队的（你是使用者）。</footer>
 </main>
 </div>
 </div>
