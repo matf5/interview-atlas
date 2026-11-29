@@ -158,7 +158,8 @@ section.card{scroll-margin-top:16px}
 <div class="toc-group"><span class="toc-label">浏览器与网络</span><div class="toc-links"><a href="#browser">输入URL全链路 ★</a><a href="#http">HTTP·缓存·跨域</a></div></div>
 <div class="toc-group"><span class="toc-label">跨端与国际化</span><div class="toc-links"><a href="#i18n">国际化/本地化 ★</a><a href="#rn">跨端总论 · RN ★</a><a href="#engines">渲染/JS引擎 · CPU/GPU ★</a></div></div>
 <div class="toc-group"><span class="toc-label">性能深挖</span><div class="toc-links"><a href="#perf-measure">H5 采集与 P75 ★</a><a href="#rn-perf">RN 测量 ★</a><a href="#resume-defense">简历防守 ★</a><a href="#ssr-from-zero">SSR 从 0 接入 ★</a><a href="#ssr-machines">SSR 机器链路 ★</a></div></div>
-<div class="toc-group"><span class="toc-label">决策与面经</span><div class="toc-links"><a href="#company-mall">某互联网公司复盘 ★</a><a href="#quantisan">某工业软件公司 ★</a></div></div>
+<div class="toc-group"><span class="toc-label">决策与面经</span><div class="toc-links"><a href="#company-mall">某互联网公司复盘 ★</a><a href="#industrial">某工业软件公司 ★</a></div></div>
+<div class="toc-group"><span class="toc-label">工业软件面试完整准备</span><div class="toc-links"><a href="#prep-0">0 先定调：这场面试在考什么</a><a href="#prep-1">1 怎么思考：五套框架，全部题目都套它们</a><a href="#prep-2">2 自我介绍：两分钟版</a><a href="#prep-3">3 项目深挖：Shop Deco 怎么讲才经得起追问</a><a href="#prep-4">4 计算机基础：JD 第 2 条，手写是第一关</a><a href="#prep-5">5 JavaScript / TypeScript：基础原理深度</a><a href="#prep-6">6 框架：Vue 是基本盘，React 是标签</a><a href="#prep-7">7 Web 基础：重构、性能监控、浏览器兼容、跨端适配</a><a href="#prep-8">8 后端 / SSR / Next-Nuxt：讲边界，不冒充</a><a href="#prep-9">9 构建与工程化：Webpack / Vite / Monorepo / Git</a><a href="#prep-10">10 2D 渲染：工艺设计自动化的主战场</a><a href="#prep-11">11 3D 渲染：加分项，只按理解层讲</a><a href="#prep-12">12 生产管理系统：列表、竞态、大数据、版本冲突</a><a href="#prep-13">13 Coding：四道必练题，带思考过程 + 验收</a><a href="#prep-14">14 开放设计题：五道现场题，怎么想</a><a href="#prep-15">15 AI Coding：如果允许用 AI，怎么做</a><a href="#prep-16">16 HR 题 + 反问</a><a href="#prep-17">17 周末三天倒排 + 周一早上清单</a><a href="#prep-18">18 红线总表</a><a href="#prep-19">19 SSR 取舍、TTI 与商品详情页链路</a></div></div>
 <div class="toc-group"><span class="toc-label">另两页</span><div class="toc-links"><a href="#/fullstack">全栈专页 → 后端 / 接口 / 数据库 / Node SSR</a><a href="#/agent">Agent 专页 → RAG / 工具 / 记忆 / AIDOD</a></div></div>
 </nav>
 </aside>
@@ -2752,7 +2753,7 @@ function mergeSorted(first, m, second, n) {
 </section>
 
 <!-- QUANTISAN -->
-<section class="card" id="quantisan">
+<section class="card" id="industrial">
 <div class="kicker">工业 · 51 · 227 某工业软件公司，周四 11:00，模拟题 ★</div><h2>某工业软件公司高级前端：工艺编辑器 + 生产管理 + Coding 实操</h2>
 <p class="sub">面试时间为北京时间 2026 年 11 月 26 日（周四）11:00，HR 已确认有 coding。公开检索未找到能核实本岗位考题、时长、环境或 AI 工具规则的一手面经，下面的题目是<strong>根据 JD 设计的模拟题，不是真题记录</strong>。官网介绍的能力包括 AI 辅助工艺设计、智能排期和加工过程追踪；JD 的两个模块分别是工艺设计自动化和生产管理系统。业务可以理解成两类工作：工程师查看和修改一道工序的方案，生产人员查看工单走到哪一步、为什么受阻。产品使用 AI 和候选人能否在 coding 时使用 AI 是两个独立问题。</p>
 <div class="diagram">
@@ -3173,7 +3174,369 @@ function mergeSorted(first, m, second, n) {
 
 
 
-<footer>本图册已拆成三页：左侧边栏切换「前端图册 / 全栈面试 / Agent 面试」，每页有自己的目录和讲法，链接用 #/fullstack 与 #/agent 直达，旧的 #章节 链接会自动跳到所属页面。用法：面试前一晚只翻 ★（Vue3、图表、LCP、Company SSR、Node 手写 SSR、微前端原理、Element UI 表格性能、DSL 联动、表达式引擎、Figma 转 DSL、设计模式实例、AIDOD、SSE、React、后端全链路、Next、Nuxt、SSR 三方对照、国际化、跨端总论·RN、引擎与 CPU/GPU、图形渲染总览·Canvas/WebGL·渲染性能优化）；候场时按目录从头滑一遍，每节只读加粗的一分钟讲法。复习顺序：DSL 簇按 架构（08）→ 联动（09）→ 表达式引擎（09B，联动的底层实现，按这份代码讲）→ Figma 转 DSL（10）连着练；设计模式按 深拷贝·速记（15）→ 实例图鉴（15B）练，每个模式先说问题再报名字；AI 簇按 Agent（11）→ AIDOD 定位链路（12）→ SSE 流式（13）→ RAG（14）；SSR 复习顺序：通用八步（03）→ Company 那套（03B，你参与的真项目）→ Node 手写 SSR（03C，按设计文档原件拆 Express / ALS 隔离 / 流式拼串 / 脱水白名单 / 失败保协议）→ 微前端原理（03D，五路线对照 / 沙箱 / 通信 / 共享依赖 / Manifest 灰度 / 自家选型与 Hybrid 对比）→ Next（26）与 Nuxt（27）→ SSR 三方对照（27B）收尾选型（Next 理解/演示层、Nuxt 没在生产用过）→ 国际化（28）补 SSR 语言隔离与缓存键 → 跨端总论 + RN（29）：先三层模型与四种渲染路线、Node 跨平台 vs 跨端，再 RN 新旧架构、三线程、冷启动五段与首屏预取、长列表、选型与发版，且 RN 没有传统 SSR → 引擎与硬件（30）：JS 引擎分层编译、渲染引擎四步、CPU/GPU 分工与 16.6ms 帧预算，和第 17 节浏览器链路、第 06 节 LCP 互相印证。图形渲染按 总览（52）→ Canvas/WebGL 深挖（53）→ 渲染性能优化（54）练，52 先立保留/即时与三条管线，53 再拆 Canvas 缩放与 WebGL 管线/合批，54 用定位→优化→选型→场景映射收尾，3D 按理解层讲、实证只讲 Canvas 2D 大数据与 DOM 编辑器。55–58 按 Web Vitals 指标（55）→ SSR 从 0 接入（56）→ SSR 机器链路（57）→ 页面性能分析框架（58）练，55 先分清 Core 3 个和诊断指标、INP 与 RUM 怎么采、FID 与 FMP 为什么被替代，56 再按目标→形态→数据→渲染→注水→缓存→上线验证讲从 0 接入，57 补机器链路与渲染机无状态降级，58 用印尼站实证锚点收尾，先定指标分群、再归因、再按收益动手、最后同分组 P75 验证。再加 59 节网关分流与服务端指标：网关按路径 + 爬虫 + 登录态 + 设备语言 + 灰度分流 SSR 还是 CSR，SSR 耗时、缓存命中率、注水失败率三个服务端指标怎么统计，CLS 的影响比例 × 距离比例算法，匿名共享页为什么才能整页 CDN 缓存。后端四节（22–25）按理解层讲，不冒充落地经验；Next / Nuxt 没在生产落地过就明说；RN 与引擎两节没做过原生层、没读过源码，只讲原理、瓶颈位置与取舍。<br>所有涉及你项目的说法都按已确认口径：MCP 只讲设计、LCP 不报未核实数字、Company SSR 只说参与且 SSG 接管是设计方案、RN 不冒充落地经历、RN 无传统 SSR 且 H5 SSR 只说参与未写 render.tsx、AIDOD 不报无证据的定位时长与误判率数字且指纹是精确匹配不是向量检索、国际化只是多市场背景且货币包是平台团队的（你是使用者）。</footer>
+<!-- PREP 76 -->
+<section class="card" id="prep-0">
+<div class="kicker">工业软件面试完整准备 · 76 ★</div><h2>0. 先定调：这场面试在考什么</h2>
+<p>&gt; 面试：2026-11-30 周一，某工业软件公司高级前端开发工程师，30-55K / 14 薪，深圳宝安区美生慧谷春谷。原定 2026-11-26 周四 11:00，HR 已确认有 coding；后改到改到下周一，具体几点、线上还是线下待确认。 &gt; JD 全文见 <code>industrial-jd-full-prep-20261130.md</code>；AI coding 专项见 <code>ai-coding-interview-guide.md</code>；227 模拟题见 <code>~/workspace/user/files/227-industrial-senior-frontend-interview-prep.md</code>；WebGL/Canvas 见 <code>~/workspace/your_files/webgl-canvas-interview-guide.md</code>。本文是完整版：每道题都给“问什么、怎么想、怎么答、会被怎么追问”。 &gt; 提醒：公开检索未找到本岗位一手面经，本文题目均为按 JD 设计的模拟题，不得当作真题背。</p>
+<p>不是纯业务前端，也不是纯 3D 工程师。它要的是<strong>能做复杂编辑器 + 能扛大型前端架构 + 能补后端/SSR/构建边界</strong>的人，3D 是加分项，不是入场券。</p>
+<ul><li>工艺设计自动化 = 2D 流程画布是主战场：拖工序节点、连线、画工艺路线、缩放平移、框选、校验。</li><li>生产管理系统 = 列表、筛选、竞态、虚拟列表、版本冲突、幂等、错误恢复。</li><li>标签第一位是 React，第二位是 3D，第三位是 Node.js。React 要单独练，3D 只按理解层讲，Node 只讲边界。</li></ul>
+<p>一句话定位（开场 30 秒可用）：</p>
+<div class="say"><p>我过去六年做的是 Company Seller 店铺装修：卖家端 Vue 做可视化编辑器，买家端 React / RN 做渲染，中间用同一份 JSON DSL 做桥。工业软件的工艺设计自动化，本质也是同一类问题：把工序、依赖、设备约束表达成可编辑的数据，限制错误输入，让预览和校验提前暴露问题，再把生产执行的状态流转做对。这是我能迁移的主线；3D 和后端我按理解层准备，先说清楚边界。</p></div>
+</section>
+
+<!-- PREP 77 -->
+<section class="card" id="prep-1">
+<div class="kicker">工业软件面试完整准备 · 77 ★</div><h2>1. 怎么思考：五套框架，全部题目都套它们</h2>
+<p>你自评组织能力较差、常重复词语，约定答题结构是：<strong>先一句总结，再按背景、做法、取舍、结果、验证展开，最后加学到什么</strong>。下面五套是这个结构的展开版，面试时先想框架，再填内容，别直接背答案。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">框架 A：项目题（所有“讲讲你做过的项目”）</h3>
+<ol><li>一句总结：这是什么、你负责哪一段、结果是什么。</li><li>背景：谁用、规模多大、约束是什么（多端、多语言、低端机弱网）。</li><li>做法：分层、数据模型、关键决策。</li><li>取舍：为什么不用另一个方案，代价是什么。</li><li>结果 + 验证：怎么证明有效（测试、灰度、回归、指标，数字只讲能核实的）。</li><li>学到什么 / 如果重做会改什么。</li></ol>
+<h3 style="margin:18px 0 8px;font-size:16px">框架 B：架构 / 开放设计题（“设计一个 XX 系统”）</h3>
+<p>背景约束 → 目标 / 非目标 → 分层 → 关键决策 + 取舍 → 演进 / 翻车点 → 验证指标。 先问清 scope 再动手：谁用、数据量多大、实时性要求、失败了怎么办。没问清就直接画架构，是最常见的扣分。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">框架 C：Coding 题（手写 + React 实操）</h3>
+<p>澄清 → 举例子 + 边界 → 复杂度 → 写 → 测 → 讲。 先复述题目，确认空依赖、未知依赖、环、顺序、状态；先写类型和测试，再写实现；写完跑三个反例；最后讲复杂度、取舍、还缺什么。不要一上来就写代码。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">框架 D：性能题（LCP、卡顿、大数据）</h3>
+<p>先定是哪个指标 → 再看是 P75 还是个别样本 → 再拿一条能复现的样本做归因 → 改完再对比同分组的 P75。 只看平均值没用；一条 trace 只能证明优化机会，不能直接当线上收益。排查工具：Lighthouse / WebPageTest、web-vitals + PerformanceObserver、DevTools Performance / Network / Coverage、bundle-analyzer。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">框架 E：渲染选型题（DOM / SVG / Canvas / WebGL）</h3>
+<p>数据量 + 交互 + 无障碍，三维度先讲决策，再讲 API。 节点少、要交互和无障碍用 SVG；数据量大、每帧重绘用 Canvas；业务页面、表单、编辑器面板永远用 DOM；没有真 3D 需求就不上 WebGL。</p>
+<h4 style="margin:14px 0 6px;font-size:14px">五套框架详细例子索引表（第 1 节是骨架，详细例子散在各节）</h4>
+<table><tr><th>框架</th><th>详细例子在哪</th><th>详细程度</th></tr><tr><td>A 项目题</td><td>第 3 节 Shop Deco 12 问（每问思考 + 答法 + 追问）；第 3.3 节三段完整版；<code>shop-deco-stylized-template-senior.md</code>（模板线 12 节）；<code>shop-deco-dsl-how-to-pass.md</code>（DSL 总纲）</td><td>最全，主战场</td></tr><tr><td>B 架构 / 开放设计</td><td>第 14 节 5 道开放设计题（每道一段“怎么想”）；第 10.3 节工艺画布；第 12 节生产管理系统</td><td>中等，是思路不是逐字稿</td></tr><tr><td>C Coding</td><td>第 13 节 4 道题（思考过程 + 验收）；<code>industrial-practice</code> 脚手架 15 个用例，周六 5 个 + 周日 10 个</td><td>最实，代码和测试都在</td></tr><tr><td>D 性能题</td><td>第 19.3 节商品详情页；第 19.6 节页面性能分析框架；第 11.8 节渲染性能；第 7.2 节</td><td>全，有归因公式和实证</td></tr><tr><td>E 渲染选型</td><td>第 10.1 节三选一；第 11.6 节决策表；图册 52–54 节</td><td>全，有决策表</td></tr></table>
+</section>
+
+<!-- PREP 78 -->
+<section class="card" id="prep-2">
+<div class="kicker">工业软件面试完整准备 · 78 ★</div><h2>2. 自我介绍：两分钟版（直接背结构，不要背逐字）</h2>
+<div class="say"><p>您好，我叫Ma，中山大学软件工程本科，2017 年开始做前端，9 年。<br>2020 年 11 月到 2026 年 6 月在 Company Seller 做店铺装修 Shop Deco，近 6 年。卖家端 Vue 做可视化编辑器和模板管理平台，买家端 React / RN 做渲染，中间用同一份 JSON DSL 做桥。编辑器后来抽象成公司内部 NPM 包，多团队接入；还做过 Monorepo + npm 自动发布、Figma 转 DSL、AI DOD 根因分析。<br>之前 2017 到 2020 年在某消费金融公司做授信审批 H5 和小程序，也做过中级项目经理。<br>这次想做工业软件，是因为工艺设计自动化和我过去做的事是同一类问题：把复杂对象表达成可编辑的数据，限制错误输入，让预览和校验提前暴露问题。我主栈是 Vue，买家端 React 也一直在写；3D 和后端我按理解层准备，这点先说清楚。</p></div>
+<p>追问准备：</p>
+<ul><li>“为什么离开 Company？”——2026 年 6 月业务调整裁员离职，按实说，不展开。</li><li>“为什么想做工业软件？”——用第 0 节的一句话定位，别说“想换个行业试试”。</li><li>“React 是主栈吗？”——主动交代：主栈 Vue，买家端 React / RN 是真实在写的，不是只看过文档。</li></ul>
+</section>
+
+<!-- PREP 79 -->
+<section class="card" id="prep-3">
+<div class="kicker">工业软件面试完整准备 · 79 ★</div><h2>3. 项目深挖：Shop Deco 怎么讲才经得起追问</h2>
+<h3 style="margin:18px 0 8px;font-size:16px">3.1 一张图讲清：Shop Deco 是一条页面生产链</h3>
+<p>素材生产（Media Space）→ 模板生产（Template Editor）→ 页面生产（Shop Deco 编辑器）→ 多端展示（买家端）。 一句话定位：Media Space 管素材、Template Editor 管模板、Shop Deco 管页面、买家端管展示，中间用同一套 Schema + DSL 连起来，校验分三层做。</p>
+<ul><li>卖家端（PC，Vue）：可视化编辑器，拖拽 Banner、商品、分类等营销组件，完成店铺首页页面配置、实时预览及发布配置。</li><li>DSL：轻量 JSON DSL，卖家端产出，买家端渲染。字段升级、表达式求值是重点，但口径见红线。</li><li>买家端（React H5 + RN）：同一份 DSL 渲染，ShopTab 用“负责”讲，SSR / 首屏用“参与”讲。</li><li>模板平台：Figma 转 DSL，模板 300+，单模板 2 天→0.5 天那组数字只在能讲清验证方式时才讲，别只报数字。</li></ul>
+<h3 style="margin:18px 0 8px;font-size:16px">3.2 必考 12 问，每问都给思考 + 答法 + 追问</h3>
+<p><strong>Q1. 最有挑战 / 最有成就感的项目是什么？</strong> 怎么想：选 Shop Deco，不要选小项目。用框架 A。 怎么答：背景是东南亚商家要自己搭店铺首页，多站点、多语言、低端机弱网；做法是编辑器 + DSL + 模板平台三块；取舍是 DSL 换 JSON Schema 的取舍、动态和静态的边界；结果是编辑器抽象为内部 NPM 包、多团队接入；验证是分批迁移、白名单、测试门禁、UI 自动化覆盖 P0。 追问：为什么不用阿里 LowCode / 百度方案直接套？——性能 + 安全，new Function 有风险，DSL 要窄口径。</p>
+<p><strong>Q2. Figma 转 DSL，图层命名规范是怎么确定的？怎么落地的？设计师命名不规范怎么检测兜底？</strong> 怎么想：规范不是拍脑袋，是“约定 + 检测 + 兜底”三层。 怎么答：先和设计师定命名约定，再在转换时做检测（缺失、拼错、不规范都列出来），再给兜底（默认值 + 人工确认 + 预览暴露问题）。模板预览和实际渲染的一致性靠同一份 DSL + 截图 diff 回归。 追问：预览和线上不一致怎么办？——先查 DSL 版本、初始数据、JS 版本是否一致，不一致时 React 会丢弃静态 DOM，要回退 SSR / 重新渲染，绝不出空白页。</p>
+<p><strong>Q3. DSL 和 JSON Schema 相比优势在哪里？除了 DSL，还考虑过其他方案吗？</strong> 怎么想：先讲 DSL 是“数据 + 表达式 + 渲染协议”，Schema 只是“结构校验”，不是同一层。 怎么答：DSL 能表达值、算术、比较、三元、函数调用，能承载业务逻辑；Schema 只能校验结构合法，不能表达“这个字段该显示什么”。考虑过直接写代码、直接用 Schema，都因为模板要批量生产、要给非研发用，被否掉。 红线：生产是窄口径 jsep 小树（值、算术、比较、三元），无任意代码、无全局访问；仓库 parser 版本仍为 new Function，不是受限 AST 解释器。简历里“轻量渲染引擎 / 适配器模式”那句是你决定保留的措辞，不得当作已证实的落地经历，面试被深挖时要能讲清接口与翻车点，讲不清就只讲字段升级那句。</p>
+<p><strong>Q4. H5、RN、Web 三端一致性怎么保证？</strong> 怎么想：同一份 DSL + 各端渲染适配器 + 白名单 + 截图回归。 怎么答：求值器同一套，渲染层各端有适配器；组件接入有协议，白名单控制哪些组件能上；RN 为准不是结论，要讲求值器同一套、截图 diff 回归。RN 没有传统 SSR，首屏讲原生启动屏占位 + 首屏数据图片提前预取再等 JS 接管。</p>
+<p><strong>Q5. 模板量级有多少？基础模板和大模板怎么细分？架构规划是怎样的？</strong> 怎么想：先讲分类维度，再讲架构分层。 怎么答：按复杂度、组件数、业务场景分基础和大模板；架构是编辑器、DSL、模板管理、预览校验四块子系统，中间用 DSL 做桥。</p>
+<p><strong>Q6. 多语言和无障碍有没有做过架构或改造？</strong> 怎么想：先讲多语言是“文案 + 货币 + 日期”三件套，再讲无障碍是“语义 + 键盘 + 读屏”。 怎么答：多语言靠 i18n + 货币库（<code>@company_common/currency</code> 你是使用者、非作者，全包无 Intl、手搓格式化、按国家/币种硬编码配置表）；无障碍靠语义标签、键盘可达、Canvas 要配 aria 描述 + 备用 DOM 兜底。</p>
+<p><strong>Q7. 除了这个项目，还做过哪些性能优化 / 治理经验？</strong> 怎么想：用框架 D，先讲指标，再讲归因。 怎么答：买家端首屏 SSR 先出 header 首图 + preload + 缩减首屏渲染量 + 图片懒加载；LCP 拆四段（TTFB、发现延迟、加载时长、渲染延迟），移动端样本是发现延迟占 96%，这就是归因的价值。 红线：LCP P75 4s→2.5s 无证据不得讲；可防守的是印尼站 4G 页面准备完成 P80 8.21s→5.03s（shopPageLoaded 终点，非 LCP）；LCP 约 4s→约 3s、首屏满屏约 5s→约 4s 那组数字你自己说记不清、感觉有点扯，只能按方向讲做法与取舍。</p>
+<p><strong>Q8. Vue 2.6 升级至 2.7 是怎么做的？怎么保证不出事？</strong> 怎么想：讲方法论，不是讲版本号。 怎么答：分批迁移、白名单开放、单元测试门禁、UI 自动化测试覆盖 P0 用例。重构方法论是增量绞杀、Feature Flag、灰度、先加测试再改代码，不要讲“一次性重写”。衡量方式是比对重构前后的 TS 类型错误。 追问：为什么不是直接上 Vue 3？——当时平台基建尚未升级到 Vue 3，团队先迁到 2.7，因为 2.7 提供 Composition API 语法且 TS 支持更好。</p>
+<p><strong>Q9. Monorepo + npm 自动发布是怎么做的？出过什么故障？</strong> 怎么想：沿改动检测、依赖顺序、构建产物、失败恢复讲。 怎么答：改动了 A 包，依赖它的 B 包要不要一起发、怎么判断；发布一半失败了，怎么回滚、怎么保证线上版本一致；版本门禁、测试门禁怎么做。 追问：这是你做过的真实故障吗？——准备一次真实发布故障或多包联动发版的取舍，别编一个没发生过的。</p>
+<p><strong>Q10. AI DOD 是做什么的？AI 最核心的贡献是什么？</strong> 怎么想：先讲问题，再讲链路，最后讲边界。 怎么答：DOD 根因分析平台，输入是告警、日志、截图，输出是定位和修复建议。AI 的核心是分析和定位，不是直接改代码；如果搭报警自动接收、自动分析、自动修复、自动提测、人只审核的工作流，要讲清楚人审在哪一步、失败了怎么回滚。 红线：“平均定位时间从小时级降到分钟级、误判率可接受”无证据，面试时别说。RAG 和评估链是“如果加上”的设计，不是生产。</p>
+<p><strong>Q11. 你做电商，为什么能做工业软件？</strong> 怎么答（直接背这段）：</p>
+<div class="say"><p>过去我做的是把设计规范和业务规则固化到可视化编辑器。我最熟悉的是把复杂对象表达成可编辑的数据，限制错误输入，让预览能暴露问题。比如设计系统里，结构合法的商品名也可能错绑成固定文案，得换数据验证。到工艺设计，我会先和工程师建立工序、依赖、设备约束和版本的词汇，把哪些操作允许、哪些必须拦截定义清楚。</p></div>
+<p>制造业领域经验和生产级 3D 能力按本人实际情况回答，别编。</p>
+<p><strong>Q12. 某消费金融公司那段怎么讲？</strong> 怎么答：2017-2020 授信审批 H5 / 小程序，兼任中级项目经理。讲拆任务、识别依赖和关键路径、留 buffer、按人能力分任务，不要只说“按经验估”。这是你管理题的实证：需求拆解、排期评估、任务分配、Code Review、重构。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">3.3 框架 A 完整版：三段能直接开口讲的项目（背结构，不要背逐字稿）</h3>
+<p>面试官问“讲讲你做过的项目”，先讲例 1，追问模板就讲例 2，追问工程化就讲例 3。</p>
+<p><strong>例 1：Shop Deco 可视化编辑器 + DSL（主项目，必讲）</strong></p>
+<ul><li>一句总结：Company Seller 的店铺装修平台，卖家端 Vue 可视化编辑器，买家端 Web、RN、SSR 三端用同一份 JSON DSL 渲染，我跟了近 6 年，负责编辑器和 DSL 这条主线。</li><li>背景：东南亚商家自己搭店铺首页；多站点、多语言；约束是低端机弱网多，同一套页面要在三端画出来，模板要批量生产，改模板不能发版。</li><li>做法：分三层。卖家端是 Vue 编辑器，拖 Banner、商品、分类这些营销组件，实时预览；中间是一份轻量 JSON DSL，组件树加严格 Schema 的 props，再加数据绑定、表达式、动作声明，DSL 只声明关系，不跑业务逻辑；买家端是 React H5、RN、SSR 三套渲染适配器，同一份 DSL 进三端。编辑器后来抽象成公司内部 NPM 包，多团队接入。</li><li>取舍：为什么不用 JSON Schema 直接当 DSL？Schema 只能校验结构合法，不能表达“这个字段该显示什么”，DSL 和 Schema 是两层，不是二选一。为什么不用通用低代码引擎？跨端和设计还原度不够，性能与安全口径不合。表达式为什么收窄？只给值、算术、比较、三元，是一棵窄口径 jsep 小树，不给任意代码、不给全局访问，因为模板是卖家写的半可信输入，<code>new Function</code> 在 CSP 不带 <code>unsafe-eval</code> 时直接抛错，RN 的 Hermes 引擎根本不支持。</li><li>结果 + 验证：编辑器抽象成内部 NPM 包、多团队接入；模板管理平台拿了 Value Star 2024；期间未出现关键功能回归。验证是分批迁移、白名单开放、单元测试门禁、UI 自动化覆盖 P0 用例。数字只讲能核实的：印尼站 4G 页面准备完成 P80 8.21s→5.03s，注明是 shopPageLoaded 终点、不是 LCP。</li><li>学到什么 / 重做会改什么：协议要先于渲染器，DSL 是协议，渲染器是实现，Schema 是校验，三层分开才管得住。重做会更早把表达式收窄、把校验分层做在前面，而不是先跑起来再补。</li></ul>
+<p><strong>例 2：Figma 转 DSL 风格化模板平台</strong></p>
+<ul><li>一句总结：把设计稿批量、稳定地变成同一份 JSON DSL 的能力，卖家一键套用，买家端三端同一份 DSL 渲染，我负责模板生产这条线。</li><li>背景：商家要频繁换首页和大促模板，设计稿靠人工翻成页面又慢又容易错，而且模板是整页的，要同时过三端、扛低端机首屏。</li><li>做法：Figma 节点树先进清洗和标准化，再识别业务物料、推导布局，生成带组件层级、样式、数据绑定和循环语义的 DSL，过 Schema 和业务规则校验，进编辑器预览人工调整，最后生成可发布模板。模板和代码发布解耦，改模板不用发版。规范是“约定 + 检测 + 兜底”三层：先和设计师定命名约定，再在转换时做检测，缺失、拼错、不规范都列出来，再给兜底，默认值 + 人工确认 + 预览暴露问题。</li><li>取舍：为什么不用 Figma JSON 直接当 DSL？Figma JSON 是设计工具模型，带设计器层级、绝对坐标、隐藏节点、大量平台字段，不能直接消费。为什么不用只换主题？主题只能换皮，换不了结构和布局，模板要的是整页结构变化。代价是多了一层转换和校验，预览和线上不一致、旧模板在新解析器下行为变化，是这条线最要命的两个翻车点，要用门禁兜底。</li><li>结果 + 验证：模板管理平台拿了 Value Star 2024，期间未出现关键功能回归。验证是同一份 DSL + 截图 diff 回归，预览和线上不一致先查 DSL 版本、初始数据、JS 版本是否一致。</li><li>学到什么 / 重做会改什么：编辑器预览正常不等于买家端正常，最终页面是七条链乘出来的，DSL、Parser、物料、Normalizer、Style Adapter、Runtime、实时数据，一条错就全错。重做会更早把截图回归和 Mock 数据边界覆盖做进发布门禁。</li></ul>
+<p><strong>例 3：Vue 2.6 → 2.7 迁移 + Monorepo npm 自动发布（工程化，补短板）</strong></p>
+<ul><li>一句总结：Shop Deco 的工程化底座，我负责把 Vue 2.6 升到 2.7 不出事，和 Monorepo 里多包的自动发布。</li><li>背景：编辑器是多团队用的内部 NPM 包，一次发版影响好几个团队；Vue 2.6 要升 2.7 拿 Composition API 和更好的 TS 支持，但当时平台基建还没到 Vue 3，不能直接上 Vue 3。</li><li>做法：迁移是分批迁移、白名单开放、单元测试门禁、UI 自动化覆盖 P0 用例，方法论是增量绞杀、Feature Flag、灰度、先加测试再改代码，不要一次性重写。发布是改动检测 → 依赖顺序 → 版本 → 发布门禁 → 失败恢复，改动了 A 包，依赖它的 B 包要不要一起发、怎么判断，发布一半失败了怎么回滚、怎么保证线上版本一致，都有门禁。</li><li>取舍：为什么不是直接上 Vue 3？平台基建没到，2.7 先给 Composition API 语法和 TS 支持，是当时最稳的中间态。为什么不用一次性重写？多团队在用，一次性重写风险不可控，分批 + 白名单才能灰度。</li><li>结果 + 验证：衡量方式是比对重构前后的 TS 类型错误，UI 自动化覆盖 P0 用例，期间未出现关键功能回归。追问准备一次真实发布故障或多包联动发版的取舍，别编一个没发生过的。</li><li>学到什么 / 重做会改什么：平台型项目先守后攻，前两年搭平台，后三年守平台，版本治理、性能、稳定性比新功能重要。重做会更早把发布门禁和回滚演练做进 CI，而不是靠人工检查。</li></ul>
+</section>
+
+<!-- PREP 80 -->
+<section class="card" id="prep-4">
+<div class="kicker">工业软件面试完整准备 · 80 ★</div><h2>4. 计算机基础：JD 第 2 条，手写是第一关</h2>
+<p>JD 第 2 条单独点名数据结构、算法、设计模式，HR 又确认有 coding。这份 JD 的 coding 很可能不是纯 LeetCode，而是<strong>带业务语义的数据处理 + React 页面实操</strong>。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">4.1 数据结构：怎么想</h3>
+<ul><li>什么时候用 Map：要按 id 查、要去重、要 O(1) 查。工序依赖、模板 id、组件注册都是 Map。</li><li>什么时候用数组：要保序、要遍历。返回结果保留输入顺序，就用数组 + Map 索引，不要只用 Set。</li><li>什么时候用队列：拓扑排序、环检测、广度优先。入度 + 队列是标准解。</li><li>什么时候用栈：括号匹配、DFS、撤销重做（Undo/Redo）。</li><li>什么时候用 WeakMap：防循环引用的深拷贝、缓存不阻止 GC。</li></ul>
+<h3 style="margin:18px 0 8px;font-size:16px">4.2 算法：必练清单</h3>
+<table><tr><th>题</th><th>思考过程</th><th>关键点</th></tr><tr><td>可执行工序</td><td>Map 索引 + 扫描依赖，O(V+E)</td><td>空依赖可执行、未知依赖报错、保留输入顺序；环用入度 + 队列检测</td></tr><tr><td>合并两个有序数组</td><td>指针不变量：左指针之前都已排好，右指针同理</td><td>先讲不变量再写，手测空输入、一个为空、重复元素；某互联网公司那场 10 分钟没写完是最大扣分项</td></tr><tr><td>扁平数组转树</td><td>Map 按 id 索引，一遍建树</td><td>讲清 parentId 缺失怎么办、环怎么办</td></tr><tr><td>两数之和 / 滑动窗口 / 链表反转 / 二分</td><td>先讲暴力解 O(n²)，再讲优化到 O(n) / O(log n)</td><td>讲清为什么能优化，代价是什么</td></tr><tr><td>深拷贝</td><td>WeakMap 防循环引用</td><td>Date / RegExp / Map / Set 特殊处理，函数只拷贝引用</td></tr><tr><td>Promise.all</td><td>一个失败就失败、结果顺序与输入一致、空数组立即 resolve</td><td>讲清和 allSettled / race / any 的区别</td></tr></table>
+<h3 style="margin:18px 0 8px;font-size:16px">4.3 设计模式：不要背定义，讲你用过的</h3>
+<ul><li><strong>单例</strong>：JS 模块本身就是天然单例，<code>export default new Store()</code> 就是。用途：全局配置、日志、弹窗管理器。坑：全局状态难测试，滥用会让模块耦合变重。</li><li><strong>观察者 vs 发布订阅</strong>：观察者是主题直接通知观察者；发布订阅中间多了一个调度中心。典型是 EventEmitter、Vue 的 mitt、全局事件总线。坑：忘了 off 会内存泄漏，事件名拼错查不出来。</li><li><strong>适配器</strong>：Shop Deco 多端渲染适配器是真例子，但要按窄口径讲：同一份 DSL，各端渲染器做适配，换端不用改 DSL。</li><li><strong>工厂 / 策略</strong>：校验规则、渲染器选择。校验分结构层 + 业务规则层，不同规则用不同策略，不要写一堆 if-else。</li><li><strong>中介者</strong>：同事之间不直接通信，都通过中介者转达，典型是聊天室、表单联动、Vuex / Pinia 这种中央 store。</li></ul>
+<h3 style="margin:18px 0 8px;font-size:16px">4.4 手写题：深拷贝 + Promise.all（现场能写出来的版本）</h3>
+<p><strong>深拷贝思考</strong>：先问清要不要处理循环引用、Date、Map/Set；用 WeakMap 记已经拷贝过的对象，遇到循环直接返回已拷贝的；不要只背递归版。</p>
+<p><strong>Promise.all 思考</strong>：计数器 + 结果数组按下标放，全部成功才 resolve，一个失败就 reject；空数组立即 resolve。讲清为什么结果顺序与输入一致（按下标放，不是按完成顺序放）。</p>
+</section>
+
+<!-- PREP 81 -->
+<section class="card" id="prep-5">
+<div class="kicker">工业软件面试完整准备 · 81 ★</div><h2>5. JavaScript / TypeScript：基础原理深度</h2>
+<p>这是你面试录音复盘里暴露的短板集中区：LCP 构成、深拷贝、设计模式、Promise、rem 等。每一道都按“本质一句话 + 机制 + 最容易被追问的坑”准备。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">5.1 闭包</h3>
+<p>本质：函数 + 它出生时的词法环境。外层函数返回后，内层还留着对外层变量的引用。 用途：私有变量、柯里化、防抖节流、缓存。代价：变量不会被回收，用错就是内存泄漏；经典坑是 var 循环里共享同一个 i。 释放：把引用置 null、removeEventListener、clearInterval、组件卸载时清理；能用 WeakMap / WeakRef 存就别用普通 Map 存。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">5.2 Promise / async-await</h3>
+<p>Promise 三种状态 pending / fulfilled / rejected，一旦落定就不可变；<code>.then</code> 永远返回新 Promise，所以能链式；错误会沿着链往下冒泡到 catch；Promise 本身是微任务，<code>then</code> 里的回调不会同步执行。 async 函数永远返回 Promise，await 会暂停当前函数等 Promise 落定，非 Promise 会被包一层；错误用 try/catch 接。 坑：for 循环里 await 是串行，想并行先 map 成 Promise 数组再 <code>Promise.all</code>；async 函数里没 catch 的 reject 会变成未处理的 rejection。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">5.3 事件循环</h3>
+<p>六个阶段：timers、pending callbacks、idle/prepare、poll、check、close callbacks。微任务（process.nextTick 和 Promise）跑完当前阶段就清空；宏任务（setTimeout、setImmediate、I/O 回调）按阶段跑；nextTick 比 Promise 还优先，滥用会饿死 I/O。 经典顺序题：setTimeout(0) 和 setImmediate 谁先跑不确定，看当前在哪个阶段；但在 I/O 回调里，setImmediate 一定先于 setTimeout(0)。 libuv 线程池：fs、crypto、dns 这些走线程池，默认 4 个线程；CPU 密集型任务会堵住整个 loop，Node 不适合干这个。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">5.4 原型 / this / 作用域</h3>
+<ul><li><code>let/var/const</code>：var 是函数作用域，会提升并初始化为 undefined，可重复声明；let/const 是块级作用域，有暂时性死区，同一作用域不可重复声明；const 锁的是绑定不是值，对象属性能改。</li><li><code>call/apply/bind</code>：都是改 this；call 逐个传参，apply 数组传参，bind 返回新函数不立即执行，可预置参数。坑：bind 多次只有第一次的 this 生效；箭头函数不能被 bind 改 this；<code>new</code> 调用被 bind 的函数时，this 会被 new 覆盖，但预置参数还在。</li><li><code>map vs forEach</code>：map 返回等长新数组，可链式；forEach 返回 undefined，不能链式；两者都不能 break，都会跳过稀疏数组的空位。</li></ul>
+<h3 style="margin:18px 0 8px;font-size:16px">5.5 TypeScript</h3>
+<p>日常开发、DSL 类型、模板校验类型；Vue 2.7 迁移时用 TS 类型错误比对重构前后，衡量重构质量。 讲清：<code>ref</code> 包一层 <code>.value</code>，模板里自动解包；<code>reactive</code> 只对对象有效，整个对象换引用会丢；解构会丢响应性，要用 toRefs。 不要说成“精通 TS 类型体操”，讲你真实用过的：类型守卫、泛型约束、工具类型（Partial / Pick / Record）在 DSL 和模板校验里的用法。</p>
+</section>
+
+<!-- PREP 82 -->
+<section class="card" id="prep-6">
+<div class="kicker">工业软件面试完整准备 · 82 ★</div><h2>6. 框架：Vue 是基本盘，React 是标签</h2>
+<h3 style="margin:18px 0 8px;font-size:16px">6.1 Vue 2 vs Vue 3 响应式</h3>
+<ul><li>Vue 2 defineProperty：劫持单个属性，新增 / 删除属性、数组下标改不了，得用 $set。</li><li>Vue 3 Proxy：代理整个对象，新增删除、数组、Map/Set 都能追踪，还是懒代理，深层按需才代理。</li><li>依赖收集：渲染时读到谁就收集谁，改了再通知重跑；computed 是脏标记缓存，依赖没变直接返回旧值，不会重新算。</li><li>手写 mini-reactive 的思路（你练过的那份 <code>mini-reactive.js</code>）：<code>reactive()</code> 用 Proxy 拦截 → <code>track()</code> 收集依赖到 WeakMap → <code>trigger()</code> 触发 effect → scheduler 进队列去重 → 批量更新。面试只能按理解层讲，不得说成生产经验。</li></ul>
+<h3 style="margin:18px 0 8px;font-size:16px">6.2 虚拟 DOM</h3>
+<p>vnode 结构、patch 按类型分发、Vue 3 的 Block Tree + PatchFlag 只比动态节点、静态提升。Router 讲 history 模式 + 懒加载 + 守卫顺序，Pinia 讲和 Vuex 的区别：没 mutation、setup 写法、TS 友好。 你练过的 <code>mini-vdom.js</code>（Block Tree + PatchFlag）是理解层，别说成生产。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">6.3 React（JD 标签第一位，必须能讲）</h3>
+<ul><li>Hooks 心智：useState / useEffect 的依赖、闭包旧值、useMemo / useCallback 什么时候才值得用（别滥用，先讲 Profiler 证据）。</li><li>Fiber / 虚拟 DOM：vnode、patch 分发、React 18 的 startTransition / 并发（只讲理解层，别说成生产调优）。</li><li>状态管理：单份状态 + 派生筛选结果，不要把派生值再存一份；选中态只存 id。</li><li>买家端实证：ShopTab 用“负责”讲，SSR / 首屏用“参与”讲；RN 列表用 FlatList / 虚拟列表，滚动复用后按稳定 id 存选中态。</li><li>React 16 Fiber 和之前最主要的核心差异：可中断、可恢复、优先级调度；React 18 新特性：并发、startTransition、Suspense、自动批处理。</li></ul>
+<h3 style="margin:18px 0 8px;font-size:16px">6.4 跨端：RN + 小程序是真的，Flutter / Electron 不是</h3>
+<ul><li>RN：买家端真实在写，FlatList 虚拟列表、首屏是本地包冷启动后第一次渲染（没有传统 SSR）。</li><li>小程序：某消费金融公司授信审批 H5 / 小程序真实做过。</li><li>Flutter / Electron：无经验，别碰。面试官问就直接说没有，再讲 RN 和小程序的跨端思路是通的。</li></ul>
+</section>
+
+<!-- PREP 83 -->
+<section class="card" id="prep-7">
+<div class="kicker">工业软件面试完整准备 · 83 ★</div><h2>7. Web 基础：重构、性能监控、浏览器兼容、跨端适配（JD 第 3 条）</h2>
+<h3 style="margin:18px 0 8px;font-size:16px">7.1 网站重构</h3>
+<p>符合 Web 标准的网站重构，不是“把代码重写一遍”，是“结构、样式、行为分离 + 语义化 + 可维护性”。讲 Vue 2.6→2.7 那次：分批、白名单、测试门禁、UI 自动化覆盖 P0。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">7.2 性能优化与监控</h3>
+<p><strong>先说排查的通用流程</strong>：先定是哪个指标、再看是 P75 还是个别样本、再拿一条能复现的样本做归因、改完再对比同分组的 P75。</p>
+<p><strong>LCP</strong>：阈值 2.5 秒以内好，4 秒以上差。拆四段：TTFB、发现延迟、加载时长、渲染延迟。你那个移动端样本就是发现延迟占了 96%，这就是归因的价值。</p>
+<ul><li>TTFB 慢：看重定向、CDN 命中、源站耗时。</li><li>发现延迟：preload、预取、SSR 先出首图。</li><li>加载时长：图片压缩、懒加载、CDN。</li><li>渲染延迟：缩减首屏渲染量、长任务拆分。</li></ul>
+<p><strong>INP / CLS / FCP / TTFB</strong>：阈值表要能背出来，INP 80 / 144 / 320 取 320、CLS 窗口算到 0.13 那种细节是加分项，但别背错。</p>
+<p><strong>监控</strong>：web-vitals + PerformanceObserver 采线上真实我数据，按 id + revision 去重；LCP 归因要取同一次访问的 attribution，各分段 P75 不能相加得到 LCP P75，TTFB 不能凭 LCP 总时长推出来（LCP = TTFB + 发现延迟 + 加载时长 + 渲染延迟，3 秒 LCP 只说明 TTFB &lt; 3000ms）。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">7.3 浏览器兼容 / 跨端适配</h3>
+<ul><li>兼容：不是“支持所有浏览器”，是“按我分级 + 渐进增强 + 降级策略”。低端机先保帧率再加画质。</li><li>跨端适配：同一份 DSL + 各端渲染适配器 + 白名单；RN 为准不是结论，要讲求值器同一套、截图 diff 回归。</li><li>rem：相对根元素 html 的 font-size，默认 16px；跟 em 的区别是 em 相对父元素会层层叠加，rem 只看根元素，不会叠加；还能跟随我设置的字体大小走，对无障碍友好。</li></ul>
+<h3 style="margin:18px 0 8px;font-size:16px">7.4 安全（JD 另一份里有，这份 JD 没单列，但面试可能追问）</h3>
+<p>XSS 分存储型 / 反射型 / DOM 型，防法是转义 + 不用 v-html + CSP + 净化库；CSRF 是利用 cookie 自动带，用 SameSite + Token + Origin 校验；CSP 讲 <code>script-src &#x27;self&#x27;</code>、nonce、report-uri。讲到能画流程图，别只背名字。</p>
+</section>
+
+<!-- PREP 84 -->
+<section class="card" id="prep-8">
+<div class="kicker">工业软件面试完整准备 · 84 ★</div><h2>8. 后端 / SSR / Next-Nuxt：讲边界，不冒充（JD 第 5 条 + 加分项 4）</h2>
+<h3 style="margin:18px 0 8px;font-size:16px">8.1 Node 后端边界</h3>
+<p>能讲：工单状态接口如何处理输入校验、并发修改和幂等；前端持有草稿 + 起始版本，提交时带版本号，服务端原子检查并持久化；冲突保留本地修改展示差异，可重试避免重复产生状态变更。 不能讲：说成做过生产后端服务、API 网关、权限服务。那些是理解层 + 和后端协作的经验。 Python 标 Developing，不得说成后端服务作者。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">8.2 SSR / Next / Nuxt（理解层）</h3>
+<p>从 0 搭 SSR 框架要注意什么，就知道 Next / Nuxt 为什么那样设计：</p>
+<ul><li>先定模式：纯 SSR、流式 SSR、静态生成、Hybrid；不是所有页面都值得 SSR，首屏要快、要 SEO 的才上。</li><li>同构代码：同一份组件要在服务端和客户端都能跑，服务端没有 window / document / localStorage，浏览器 API 要抽象，入口分开写 entry-server / entry-client。</li><li>路由：服务端按 URL 匹配路由，渲染前先把数据取回来；客户端接管后用同一份路由表。</li><li>数据获取与脱水：服务端取完数序列化进 HTML，客户端注水时直接复用，绝不能让客户端重新请求一遍首屏数据；序列化要转义防 XSS，只传首屏必需的。</li><li>请求隔离：每个请求新建 store / Router / 上下文，用 AsyncLocalStorage 往下传；全局单例会串请求。</li><li>你的实证：Node+Express SSR 以你当日上传的 Company SSR 设计文档 PDF 原文为准；买家端 SSR 先出 header 首图 + preload + 缩减首屏渲染量 + 图片懒加载。</li><li>Next / Nuxt：无生产项目，只讲理解层，别说成用 Next 做过项目。</li></ul>
+<h3 style="margin:18px 0 8px;font-size:16px">8.3 技术中台（如果被问“实现一个技术中台服务要考虑什么”）</h3>
+<p>先定边界、服务拆分、API 设计与治理、身份与权限、数据与一致性、事件机制、可靠性、性能与扩展、演进与组织。 实证为 Shop Deco 的 DSL / 模板平台与 Monorepo / npm 平台工程化，身份 / 权限 / 网关按理解层讲。 先定边界：服务对象是谁、能力清单是什么（身份、权限、API、元数据、事件机制）、不做什么（不碰业务逻辑，不做数据中台交付）。</p>
+</section>
+
+<!-- PREP 85 -->
+<section class="card" id="prep-9">
+<div class="kicker">工业软件面试完整准备 · 85 ★</div><h2>9. 构建与工程化：Webpack / Vite / Monorepo / Git（JD 第 4、6 条）</h2>
+<h3 style="margin:18px 0 8px;font-size:16px">9.1 构建工具</h3>
+<ul><li>Webpack vs Vite：开发时 Vite 快在按需编译 + ESM，生产构建仍要讲 Rollup 打包、Tree-shaking、chunk 拆分；Esbuild 快在 Go 编写 + 并行。</li><li>Rollup / Esbuild / Parcel：只讲概念 + 在 Monorepo 里承担的角色，别说成主导迁移。</li><li>讲清：Tree-shaking 靠 ESM 静态结构，sideEffects 要配对；chunk 拆分不是拆得越碎越好，要看缓存命中和并行加载。</li></ul>
+<h3 style="margin:18px 0 8px;font-size:16px">9.2 Monorepo + npm 自动发布（强项）</h3>
+<p>沿改动检测 → 依赖顺序 → 版本 → 发布门禁 → 失败恢复讲。 追问准备：改动了 A 包，依赖它的 B 包要不要一起发？怎么判断？发布一半失败了，怎么回滚、怎么保证线上版本一致？</p>
+<h3 style="margin:18px 0 8px;font-size:16px">9.3 Git / 工程化体系</h3>
+<ul><li>Git：rebase 是把提交移到新基线、保持线性历史，交互式 rebase 可以改提交；submodule 是独立仓库嵌套，适合跨项目共享，缺点是版本管理麻烦，Monorepo 是反方向的解法。</li><li>工程化：Monorepo + pnpm workspace + 自动发布，再补 ESLint / Prettier / Husky / Commitlint 那条链：提交时 lint-staged 只查改动文件，Commitlint 卡提交格式。</li><li>Code Review 清单：可读性、边界、性能、安全性、测试、API 兼容性。重构方法论：增量绞杀、Feature Flag、灰度、先加测试再改代码。</li></ul>
+</section>
+
+<!-- PREP 86 -->
+<section class="card" id="prep-10">
+<div class="kicker">工业软件面试完整准备 · 86 ★</div><h2>10. 2D 渲染：工艺设计自动化的主战场（重点）</h2>
+<h3 style="margin:18px 0 8px;font-size:16px">10.1 三选一：DOM vs SVG vs Canvas 2D</h3>
+<table><tr><th>维度</th><th>DOM</th><th>SVG</th><th>Canvas 2D</th></tr><tr><td>本质</td><td>元素树</td><td>矢量节点树</td><td>像素位图</td></tr><tr><td>适合</td><td>业务页面、表单、编辑器面板</td><td>图标、流程图、矢量图（节点几百以内）</td><td>大数据图表、每帧重绘的画布</td></tr><tr><td>数据量</td><td>几千节点就吃力</td><td>几千节点就吃力</td><td>10 万点靠降采样能画</td></tr><tr><td>交互</td><td>原生事件、CSS</td><td>原生事件</td><td>自己算命中（hit-testing）</td></tr><tr><td>无障碍/SEO</td><td>最好</td><td>较好</td><td>最差，只能靠 aria 描述 + 备用 DOM 兜底</td></tr><tr><td>缩放</td><td>布局重排</td><td>无损缩放</td><td>位图会糊，需重绘</td></tr></table>
+<p>决策口径（面试可直接用）：</p>
+<div class="say"><p>工艺画布节点几百个以内、要交互和无障碍，首选 SVG；节点上万、每帧都重绘，选 Canvas 2D；编辑器面板、表单、属性栏永远用 DOM，别把什么都画进 Canvas。没有真 3D 需求就不上 WebGL。</p></div>
+<h3 style="margin:18px 0 8px;font-size:16px">10.2 Canvas 2D 核心 API（一句话版）</h3>
+<p><code>getContext(&#x27;2d&#x27;)</code> 拿上下文；<code>beginPath / moveTo / lineTo / arc / fill / stroke</code> 画路径；<code>save / restore + translate / rotate / scale</code> 做变换。</p>
+<ul><li><strong>devicePixelRatio 必须处理</strong>：canvas 的 width/height 按 CSS 尺寸 × dpr 设，ctx 再 <code>scale(dpr, dpr)</code>，否则高清屏发虚；DPR 封顶到 2，低端机再降。</li><li><strong>离屏 canvas</strong>：静态背景画到离屏 canvas，每帧只 <code>drawImage</code> 贴过来，少画 90% 的路径。</li><li><strong>动画循环</strong>：<code>requestAnimationFrame</code>，每帧只画变化的部分，不动的元素不重画；长任务拆帧，别一帧画 10 万个点。</li></ul>
+<h3 style="margin:18px 0 8px;font-size:16px">10.3 工艺画布 2D 编辑器怎么设计（现场设计题，按这个顺序讲）</h3>
+<ol><li><strong>数据模型</strong>：节点 <code>{ id, type, x, y, w, h, props }</code> + 边 <code>{ id, from, to, points }</code>，与 Shop Deco 的 DSL 同构：画布是数据的视图，不是数据的本体。</li><li><strong>渲染分层</strong>：静态背景（网格）离屏缓存，只画一次；节点 / 连线每帧只重画变化区；选中态、高亮单独一层。</li><li><strong>交互</strong>：拖拽改 x/y、连线改 from/to、缩放改 viewport transform（translate + scale）、框选算包围盒交集。所有操作先改数据，再重渲染，不要直接改 DOM / Canvas 像素。</li><li><strong>命中</strong>：Canvas 没有节点，点到了谁要自己算：记每个图形的包围盒或路径，用 <code>isPointInPath</code> 判断；复杂场景用离屏拾取（每个物体画一个纯色到离屏 canvas，读像素颜色反查物体）。</li><li><strong>DPR</strong>：见 10.2。</li><li><strong>校验</strong>：结构合法 ≠ 业务合法。Shop Deco 的教训是结构合法的商品名也可能错绑成固定文案，得换数据验证。工艺画布同理：连线不能成环、前置工序必须存在、设备约束必须满足，校验分两层（结构层 + 业务规则层），保存时再跑一次。</li><li><strong>性能</strong>：10 万点曲线那套复用：降采样、分桶保极值、按窗口取数、离屏缓存、requestAnimationFrame 只画变化区；长任务拆帧。</li><li><strong>版本与协作</strong>：前端持有草稿 + 起始版本，提交带版本号，服务端原子检查；冲突保留本地修改展示差异。</li></ol>
+<h3 style="margin:18px 0 8px;font-size:16px">10.4 2D 高频问答（一分钟版）</h3>
+<ul><li><strong>Canvas 和 SVG 怎么选？</strong> 节点少、要交互和无障碍用 SVG；数据量大、每帧重绘用 Canvas；10 万点图表只能 Canvas。</li><li><strong>10 万个数据点怎么画？</strong> 不全画：先降采样，再按窗口取数，分桶时保留每桶的最大最小值保极值；画在 Canvas 上，静态部分离屏缓存，只重画变化区。</li><li><strong>Canvas 在高清屏发虚怎么办？</strong> width/height 按 CSS × dpr，ctx 再 scale(dpr, dpr)；DPR 封顶 2。</li><li><strong>Canvas 里怎么做点击命中？</strong> 自己算包围盒 / <code>isPointInPath</code>；复杂用离屏拾取读像素反查。</li><li><strong>工艺画布缩放后连线错位？</strong> 先查坐标系：是数据坐标、画布坐标、屏幕坐标哪一层没换算；viewport transform 要统一走一个函数，别三处各写一套。</li><li><strong>ECharts 大数据渲染你做过什么？</strong> 10 万+数据点：降采样、分桶保极值、按窗口取数、Canvas 渲染。这是你真做过的，别说成 3D。</li></ul>
+</section>
+
+<!-- PREP 87 -->
+<section class="card" id="prep-11">
+<div class="kicker">工业软件面试完整准备 · 87 ★</div><h2>11. 3D 渲染：加分项，只按理解层讲（JD 加分项 5）</h2>
+<div class="say"><p><strong>先说清楚：我没有做过生产级 3D / WebGL 项目。</strong> 下面全部是理解层准备，不是落地经历。我真正做过的是 Canvas 2D 大数据渲染 + DOM 版 Shop Deco 编辑器。面试时先讲这两块，再讲 WebGL 的理解，别反过来。<br>详细指南见 <code>~/workspace/your_files/webgl-canvas-interview-guide.md</code>（七节，含 10 道问答）。</p></div>
+<h3 style="margin:18px 0 8px;font-size:16px">11.1 WebGL 渲染管线：它不是“Canvas 3D”</h3>
+<p>WebGL 是裸 GPU API，不是 3D 引擎。它只干一件事：把顶点数据 + 着色器程序，画成像素。3D 是你自己用矩阵算出来的。 一帧到底发生了什么：</p>
+<ol><li>JS 把顶点数据写进 <strong>Buffer</strong>（显存），告诉 GPU 每个顶点有哪些 <strong>attribute</strong>（位置、法线、UV）。</li><li><strong>顶点着色器</strong>：每个顶点跑一次，算 MVP 矩阵变换（Model × View × Projection），输出裁剪空间坐标；varying 把数据传给片元着色器。</li><li>光栅化：GPU 把三角形拆成像素（片元），插值 varying。</li><li><strong>片元着色器</strong>：每个像素跑一次，算颜色（采样纹理、算光照），写进 <strong>Framebuffer</strong>。</li><li><code>uniform</code> 是全局常量，<code>attribute</code> 是逐顶点数据，<code>varying</code> 是顶点到片元的插值通道。</li></ol>
+<ul><li><strong>MVP 矩阵</strong>：模型矩阵把物体放进世界，视图矩阵把世界移到相机前，投影矩阵把 3D 压成 2D（透视除法）。相机不动，是世界在动。</li><li><strong>翻车点</strong>：着色器编译失败页面直接黑屏，错误只在控制台；资源不 <code>dispose</code>，显存一直涨，最后浏览器崩。</li></ul>
+<h3 style="margin:18px 0 8px;font-size:16px">11.2 Three.js：它替你藏了什么，你还得懂什么</h3>
+<p>Three.js = 场景图 + 渲染器 + 加载器。Scene 管层级，Camera 管视角，Renderer 管 WebGL 调用，Mesh = Geometry（形状）+ Material（材质）。</p>
+<ul><li>Camera 分 Perspective（透视，近大远小）与 Orthographic（正交，工业图纸常用）。</li><li>Lights：环境光、方向光、点光；阴影要开 <code>castShadow / receiveShadow</code>，阴影贴图很贵，移动端先关。</li><li>Loader：GLTFLoader 加载 glTF 模型（工业设备、车间模型的主流格式），Draco 压缩减小体积；加载是异步的，先占位后替换。</li><li>OrbitControls：轨道控制器，拖拽旋转、滚轮缩放；本质是改相机位置再重渲染。</li><li>藏了：矩阵运算、着色器编写、缓冲管理、渲染状态切换。</li><li>还得懂：draw call 数（<code>renderer.info.render.calls</code>）、几何与材质的 dispose、纹理尺寸、LOD、实例化。</li></ul>
+<h3 style="margin:18px 0 8px;font-size:16px">11.3 列表点 3D 图高亮对应零件（假设设计）</h3>
+<p>用业务 id 与三维对象建立映射，列表与视图共享 selectedId。点击模型时通过 Raycaster 拾取定位对象，再映射回工序。如果重新加载模型，释放已不用的资源并清理事件监听。 面试时先问：模型格式、模型规模、选择粒度是零件还是面——这些条件会改变加载和拾取方案。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">11.4 60fps 怎么保</h3>
+<p>先看瓶颈：CPU 是 draw call 和 JS 计算，GPU 是像素和三角形。手段是合批、InstancedMesh 实例化、视锥剔除、LOD、DPR 封顶（<code>setPixelRatio(Math.min(devicePixelRatio, 2))</code>）、避免每帧 new 对象、低端机按 FPS 降级（先降 DPR 再关阴影）。 监控：<code>requestAnimationFrame</code> 算帧间隔，<code>renderer.info</code> 看 draw call 和三角形数；线上按设备分级上报，先定位是 CPU 瓶颈还是 GPU 瓶颈再优化。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">11.5 3D 短板诚实说法（一分钟）</h3>
+<div class="say"><p>3D 和 WebGL 我没有生产项目，这点先说清楚。我做过的是 Canvas 2D 的大数据渲染，10 万点曲线那套降采样、分桶、按窗口取数是我真做过的，Shop Deco 编辑器是 DOM 方案。WebGL 这块我按理解准备：管线是顶点着色器算 MVP、片元着色器算颜色，Three.js 是场景图加渲染器，性能抓 draw call、实例化、DPR 封顶这几条。正在补的路径是 Three.js 官方文档加一个小 demo：加载一个 glTF 模型，能轨道旋转、能射线拾取，跑通加载、渲染、交互、dispose 这条链路。</p></div>
+<h3 style="margin:18px 0 8px;font-size:16px">11.6 2D 还是 3D：给工业软件面试官的决策表</h3>
+<table><tr><th>场景</th><th>选什么</th><th>为什么</th></tr><tr><td>工艺设计画布（拖组件、连线、画流程）</td><td>Canvas 2D 或 SVG</td><td>2D 图形，节点几百个以内；SVG 交互好、Canvas 大数据好，按节点量选</td></tr><tr><td>车间 / 设备 3D 展示</td><td>WebGL / Three.js</td><td>真 3D 模型、要旋转缩放看结构，2D 画不出来</td></tr><tr><td>大数据图表（10 万+点曲线）</td><td>Canvas 2D</td><td>降采样 + 分桶保极值 + 按窗口取数，Canvas 足够；上 WebGL 是杀鸡用牛刀</td></tr><tr><td>生产管理大表格</td><td>DOM 虚拟列表</td><td>表格要筛选、复制、读屏，Canvas 做不了</td></tr><tr><td>实时监控大屏</td><td>Canvas 2D 为主</td><td>高频刷新、数据量大；3D 元素只在需要空间感知的局部用</td></tr></table>
+<p>一句话决策原则：没有真 3D 需求就不上 WebGL。上了 WebGL，成本是整条链路：模型制作、加载、渲染、性能、降级，都要有人兜底。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">11.7 工业 3D 的 6 个难点（追问弹药，先说没有生产项目，再讲理解）</h3>
+<div class="say"><p>口径：量匠确实在做 3D，JD 标签第二位就是 3D 前端，加分项第 5 条是“熟悉 3D 前端或者有 3D 的项目经验”。但它做的不是 ThreeX editor 那种通用场景编辑器，而是围着零件和工序转的工业 3D：看零件、点零件对应到工序。下面 6 点是“如果让我设计，我会先问什么、再按什么顺序做”，不是“我做过”。</p></div>
+<p><strong>1. 模型从哪来：CAD → 网格会丢东西</strong> 客户给的是图纸（STEP / IGES），不是 GLB，要转成网格才能在 Three.js 里画。转的过程中会丢装配层级、公差、表面粗糙度、材料信息，转完只剩个壳子。精度也对不上：视觉上看着对，不代表尺寸对，工业要毫米级，渲染只要像素级。做法是转换管线：CAD → 网格 → 减面 → Draco 压缩 → 分级加载，先出低模占位，再换高模。面试先问模型格式、模型规模、选择粒度是零件还是面。</p>
+<p><strong>2. 性能难：装配体不是单个零件</strong> 一个模型几百个 Mesh 就是几百个 draw call，帧率直接掉，Three.js 不会自动合批，要自己合并几何、开 InstancedMesh。显存泄漏：几何、材质、纹理、渲染目标用完必须 <code>dispose()</code>，只删 JS 引用不够。低端机 DPR 封顶到 2，再降，阴影先关，远处用 LOD 低模，FPS 连续低于阈值自动降级。着色器编译失败页面直接黑屏，错误只在控制台，要封装加载时检查、失败打日志并降级到 2D 或提示页。可迁移的经验是 Canvas 2D 大数据那套：降采样、分桶保极值、按窗口取数、离屏缓存、只重画变化区。</p>
+<p><strong>3. 精度难：工业不能只看“像不像”</strong> 游戏看着像就行，工业要能量、能算、能校验。测量（两点距离、孔径、壁厚）要准，不能是屏幕像素估的；剖切要看内部结构、壁厚、干涉，剖切面怎么算、剖完的帽口怎么补都是活；公差和可制造性要靠几何分析 + 工艺规则校验。结构合法 ≠ 业务合法，和 Shop Deco 的教训一样。</p>
+<p><strong>4. 交互难：拾取和 2D/3D 联动</strong> 拾取用 Raycaster，小零件难选：零件小、被挡住、重叠在一起，第一个命中的不一定是我想点的，要做拾取优先级、高亮描边、隔离显示。列表点工序要在 3D 图里高亮对应零件，点模型也要反查回工序，用业务 id 与三维对象建映射，列表和视图共享 selectedId。2D 工艺画布改了工序，3D 的高亮、颜色、状态都要跟着变，状态只能有一份，不能两边各存一份。</p>
+<p><strong>5. AI + 几何难：这是量匠最核心的难</strong> 不是只做 3D 展示，是要 AI 根据图纸自动生成工艺。这不是渲染问题，是理解问题：AI 要读懂几何（这个面是平面还是曲面、这个孔是通孔还是盲孔、这个特征要用什么刀、什么顺序加工），生成的工艺要可执行（顺序错了、刀具撞了、夹具挡了，渲染再好看也没用）。前端要把 AI 的不确定性暴露出来：哪一步有把握、哪一步要人确认、哪一步校验没过要拦截，不能让 AI 直接出结果就执行。</p>
+<p><strong>6. 工程化难：版本、协作、跨端</strong> 场景怎么存（GLTF 文件，还是自己的场景 JSON）、版本怎么管；多人改同一道工序，前端带草稿 + 起始版本号提交，服务端原子检查，冲突保留本地修改展示差异，可重试且幂等；跨端（Web / Electron / 小程序）要不要同一份内容，ThreeX 那条路是把渲染入口换掉，业务逻辑不动，但 DOM 相关能力要换成宿主等价实现，包体还要裁剪。</p>
+<p><strong>一分钟讲法：</strong></p>
+<div class="say"><p>工业 3D 难的不是画出来，是画对、画得动、能联动。画对是模型转换和精度，画得动是 draw call 和显存，能联动是业务 id 和三维对象的映射。我真做过的是 Canvas 2D 大数据渲染和 DOM 编辑器，3D 这块我按理解准备，管线、Three.js、拾取、性能这几条能讲清，正在补的路径是加载一个 glTF 模型，能轨道旋转、能射线拾取，跑通加载、渲染、交互、dispose 这条链路。</p></div>
+<h3 style="margin:18px 0 8px;font-size:16px">11.8 渲染性能：业界通用思路（先定位，再优化）</h3>
+<div class="say"><p>数字均为量级参考，不同硬件差异很大，面试时说成预算 / 量级，不要说成绝对值。3D 部分仍按理解层讲，实证只讲 Canvas 2D 大数据 + DOM 编辑器。</p></div>
+<p><strong>通用心智模型</strong></p>
+<ul><li>用毫秒，不用 FPS：60Hz 每帧预算 16.7ms，120Hz 是 8.3ms，要留余量，卡顿来自波动而非平均值。CPU 与 GPU 重叠工作，帧率由较慢的一方决定。</li><li>先判 CPU 还是 GPU 瓶颈，手段完全不同：渲染分辨率减半后帧时间不变 → CPU / 顶点瓶颈；明显下降 → GPU 是片元瓶颈（shader、overdraw、带宽）。物体数 / 三角形数减半后不变 → 不是 draw call 瓶颈；下降 → draw call 或顶点是瓶颈。</li><li>先量后改，改一处再量一次。Three.js 最便宜的三个测量工具是 <code>renderer.info.render.calls</code>、<code>renderer.info.render.triangles</code>、<code>renderer.info.memory.geometries</code>，加 stats.js 看 FPS，再加计时器区分 JS 时间与 <code>renderer.render()</code> 时间（后者只是排队提交命令，不等 GPU）。</li><li>Web 指标看 P75，不看平均值：LCP 好 ≤2.5s、差 &gt;4.0s；INP 好 ≤200ms、差 &gt;500ms；CLS 好 ≤0.1、差 &gt;0.25；TTFB 好 ≤0.8s、差 &gt;1.8s。实验室（Lighthouse / WebPageTest）用于复现，真实我监控（RUM，<code>web-vitals/attribution</code>）用于看 P75 分群。</li><li>标准优化顺序：① 定位瓶颈（CPU/GPU/主线程/像素）→ ② 减少提交量（draw call、DOM 节点、JS 量）→ ③ 减少每帧工作量（剔除、LOD、降采样、脏区）→ ④ 减少像素成本（DPR 封顶、纹理、shader）→ ⑤ 移出主线程（Worker、OffscreenCanvas）→ ⑥ 低端机降级（先降 DPR、再关阴影、再降模型精度）→ ⑦ 同分组 P75 复测验证。</li></ul>
+<p><strong>2D：DOM / SVG / Canvas 2D 选型</strong></p>
+<table><tr><th>方式</th><th>本质</th><th>舒适上限（量级）</th><th>交互 / 无障碍</th></tr><tr><td>DOM</td><td>元素树</td><td>几百～1,000 节点后布局抖动</td><td>原生事件、读屏最好</td></tr><tr><td>SVG</td><td>矢量节点树（保留模式）</td><td>~1,000–5,000，&gt;5,000 明显掉帧</td><td>原生事件、可样式化</td></tr><tr><td>Canvas 2D</td><td>像素位图（立即模式）</td><td>10k–50k 点可 60fps，100k 降到 ~40fps</td><td>自己算命中、无障碍最差</td></tr><tr><td>WebGL</td><td>GPU 并行</td><td>10 万–100 万+</td><td>自己实现一切</td></tr></table>
+<p>SVG 是保留模式：每个图形都是 DOM 节点，改属性就进样式重算 → 布局 → 重绘 → 合成；Canvas 是立即模式：只有一个 <code>&lt;canvas&gt;</code> 元素，没有样式 / 布局成本，但命中、无障碍、文字布局都要自己重做。决策口诀：节点少、要交互和无障碍用 SVG；数据量大、每帧重绘用 Canvas；业务页面、表单、编辑器面板永远用 DOM；没有真 3D 需求不上 WebGL。</p>
+<p><strong>虚拟列表</strong>：一次只能看到约 20 行，只渲染可视区 + 上下缓冲（overscan 5 左右，太低快速滚动白屏，太高抵消虚拟化收益），用总高度内层元素撑出滚动条，行用绝对定位 + <code>transform: translateY</code>。变高用预估高度 + 实测回填。关键坑：按稳定 id 存选中态，不要用数组下标当 key；服务端分页时筛选和总数要在同一侧计算；不要自己手写，优先用 <code>@tanstack/react-virtual</code> / <code>react-virtuoso</code> / <code>react-window</code>。一般 &gt;200–500 项才值得虚拟化。</p>
+<p><strong>Canvas 2D 具体技巧</strong>：DPR 封顶到 2，低端机再降；静态背景画到离屏 canvas，每帧只 <code>drawImage</code> 贴过来；同一填充 / 描边样式的图形放一起画，减少状态切换；每帧只重画变化区，长任务拆帧；命中用包围盒 / <code>isPointInPath</code>，复杂用离屏拾取（每个物体画纯色到离屏 canvas，读像素反查）。<code>canvas.transferControlToOffscreen()</code> 可把绘图面交给 Worker，主线程只转发输入，但 Worker 没有 DOM，消息要小，只传状态不传像素。</p>
+<p><strong>3D / WebGL：9 次里 10 次是 draw call，不是三角形</strong> 每个 Mesh 每帧至少一个 draw call，每个约 0.1–0.5ms CPU 开销。预算量级：移动端 &lt;50/帧，桌面中端 &lt;100–200/帧，高端 &lt;500–1,000/帧。削 draw call 四种手段：相同材质的静态物体合并几何；同一几何 + 同一材质的大量重复物用 <code>InstancedMesh</code>；不同几何、同一材质、各要剔除用 <code>BatchedMesh</code>（r164+）；多张小图拼纹理图集，少切换纹理。</p>
+<ul><li>剔除与 LOD：Three.js 默认按包围球自动视锥剔除，<code>InstancedMesh</code> 是整体包围球，要按块拆分才能剔除；<code>THREE.LOD</code> 近处高模、远处低模，可省约 50% 三角形，但本身不减 draw call，要和上面组合用。</li><li>像素：DPR 封顶（<code>setPixelRatio(Math.min(devicePixelRatio, 2))</code>），阴影贴图很贵移动端先关，后期处理链按像素收费低端机先降；避免每帧 <code>new</code> 对象，复用 <code>Vector3</code> / <code>Matrix4</code>；静态场景只在变化时渲染，不要空转 <code>requestAnimationFrame</code>。</li><li>加载与内存：2026 年默认只发 glTF/GLB；几何用 Draco（典型 4–10×）、纹理用 KTX2 / Basis，渐进加载先低模占位再换高模。显存释放是最易被追问的坑：JS 垃圾回收不会释放 GPU 显存，几何、材质、纹理、渲染目标用完必须显式 <code>dispose()</code>，组件卸载时统一清理，只删 JS 引用不够。Shader 编译失败页面直接黑屏，不要在动画中途编译新 shader，要预热 / 复用。</li></ul>
+<p><strong>大数据可视化（10 万+点）</strong>：屏幕像素是有界的，1,200px 宽的图最多显示 1,200 个不同 x 位置，核心是把数据降到屏幕和人眼能分辨的分辨率，同时保留形状、极值、密度。四种降法可组合：降采样（LTTB 保整体形状，Min-Max 每桶保留最小 + 最大值保极值更稳，简单隔点取样会丢尖峰）、聚合（多点合成摘要）、LOD（缩放时换降法）、虚拟化（只画可见切片）。分界：SVG 约 1,000 点，Canvas 约 10,000 点可 60fps，再往上要降采样；WebGL 可到 10 万+乃至百万级，但要自己管 buffer，只在点数逼你换时才换。你的实证映射：Canvas 2D + ECharts 10 万+点，降采样、分桶保极值、按窗口取数、静态部分离屏缓存、只重画变化区。</p>
+<p><strong>框架层</strong>：React 每次状态变都重跑组件函数、建虚拟 DOM、diff、再 patch，代价是即使只改一点也要建树比对。防重复渲染按优先级：先写清楚代码，再用 Profiler 找瓶颈，最后才加 <code>memo</code> / <code>useMemo</code> / <code>useCallback</code>；状态下放，不要放根节点让整树重跑；派生值不要再存一份；<code>useDeferredValue</code> / <code>startTransition</code> 把不紧急的渲染延后，先保输入响应（INP）；长列表虚拟化，长任务拆帧 / Worker。注水：岛屿架构（Astro）页面主体是静态 HTML，只有交互的“岛”各自独立注水；React 18 + Suspense 可选择性注水，先注首屏可交互的部分。</p>
+<p><strong>强答案结构（通用，可直接套）</strong>：指标 → 归因 → 修复 → 验证（同分组 P75 对比）。先定是哪个指标，再拿一条能复现的样本做归因（LCP 拆 TTFB + 发现延迟 + 加载时长 + 渲染延迟；帧时间拆 CPU/GPU），改完回到同分组的 P75 对比，不看平均值，最后讲取舍和还缺什么。</p>
+<ul><li>红线：各分段 P75 不能相加得到 LCP P75；仅凭 LCP 总时长推不出 TTFB。LCP P75 4s→2.5s 无证据不得讲，可防守的是印尼站 4G 页面准备完成 P80 8.21s→5.03s（shopPageLoaded 终点，非 LCP）。</li></ul>
+</section>
+
+<!-- PREP 88 -->
+<section class="card" id="prep-12">
+<div class="kicker">工业软件面试完整准备 · 88 ★</div><h2>12. 生产管理系统：列表、竞态、大数据、版本冲突</h2>
+<h3 style="margin:18px 0 8px;font-size:16px">12.1 列表筛选 + 异步竞态</h3>
+<p>筛选条件变了，旧请求晚到不能覆盖新结果。用 AbortController 或请求序号，只认最新一次；覆盖错误和卸载。 怎么想：响应到达顺序 ≠ 请求发出顺序，这是根因。讲清为什么用序号比只用 AbortController 更通用（有些请求不能 abort，只能忽略结果）。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">12.2 一万条工序卡在哪里</h3>
+<p>先区分计算、网络与渲染。纯函数索引减少反复扫描；虚拟列表控制挂载行数；按稳定 id 保存选中项，避免滚动复用后错选；用 React Profiler 和 Performance 验证一次操作更新了多少行。若服务端分页，看筛选和总数是否也在同一侧计算。 虚拟列表：定高用固定高度 + overscan，变高用预估高度 + 实测回填，滚动只渲染可视区 + 上下缓冲，FlatList 那套。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">12.3 版本冲突：工艺工程师改了工序，保存时另一人先发布了怎么办</h3>
+<p>让前端持有草稿和起始版本，提交时带版本号，服务端原子检查并持久化。冲突时保留本地修改并展示差异；若提交可重试，避免重复产生状态变更。前端禁用按钮改善体验，服务端还要复核状态迁移与权限。 怎么想：不要只讲前端禁用按钮，要讲服务端原子检查 + 保留本地修改展示差异 + 可重试幂等。这是现场设计题的答案。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">12.4 错误恢复与幂等</h3>
+<p>保存失败要能重试且幂等，别重复产生状态变更；本地草稿别丢，刷新后能恢复；失败时给明确原因，不是只弹“保存失败”。 Node 场景可讲工单状态接口如何处理输入校验、并发修改和幂等。</p>
+</section>
+
+<!-- PREP 89 -->
+<section class="card" id="prep-13">
+<div class="kicker">工业软件面试完整准备 · 89 ★</div><h2>13. Coding：四道必练题，带思考过程 + 验收</h2>
+<h3 style="margin:18px 0 8px;font-size:16px">13.1 可执行工序（20 分钟，最高优先级）</h3>
+<p><strong>题</strong>：输入工序列表 <code>{ id, name, deps: string[], status }</code>，返回所有“待开始且全部前置已完成”的 id。示例：A 备料已完成，B 粗加工依赖 A、待开始，C 检验依赖 B、待开始，D 包装依赖 C、待开始。示例结果为 B。</p>
+<p><strong>怎么想（框架 C）</strong>：</p>
+<ol><li>澄清：空依赖可执行、未知依赖报错、是否保留输入顺序。</li><li>举例子：B 的前置 A 已完成 → B 可执行；C 的前置 B 未完成 → C 不可执行。</li><li>复杂度：用 Map 按 id 索引再扫描依赖，O(V+E)。不要每次都线性扫全表找前置，那是 O(V×E)。</li><li>写：先写类型，再写函数，最后写测试。</li><li>测：空列表、多前置只完成一个、未知 id、已完成项；把 B 改成已完成，结果应为 C。</li></ol>
+<p><strong>追问</strong>：“某些步骤永远不能执行，如何区分环与尚未完成”——用入度 + 队列检测依赖环。若只要求当前可执行列表，无须先写拓扑排序，这个区别能展示需求理解。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">13.2 React 实操版（45 分钟）</h3>
+<p>给上述数据，做带状态筛选的列表 + 右侧详情面板。点击选中工序，只有满足条件的行能执行“开始”，其余行显示阻塞原因。切换筛选再清除，记录状态应保留。同一条记录在列表和详情之间必须一致。</p>
+<p><strong>怎么想</strong>：用稳定 id、单份状态、派生筛选结果，先跑通一次操作，再考虑优化。</p>
+<p><strong>红线</strong>：只存 selectedId，key 用 id，状态变更走 onStart(id)，别存 filteredRows 和整份 selectedRow；别原地修改对象。</p>
+<p><strong>AI 允许时怎么做</strong>：见 <code>ai-coding-interview-guide.md</code> 第四节。0-5 分钟澄清 + 分解不用 AI；5-10 分钟你自己写骨架；10-25 分钟 AI 生成骨架你逐行验；25-35 分钟你写核心逻辑 + 造反例；35-40 分钟跑通 + 修 AI 的错；40-45 分钟演示 + 防御。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">13.3 合并两个有序数组（15 分钟）</h3>
+<p>先讲指针不变量再写，手测空输入、一个为空、重复元素。不要用 sort，不要用额外数组（如果题目要求）。</p>
+<p><strong>怎么想</strong>：左指针之前都已排好，右指针同理，每次取较小的那个放进去，指针后移。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">13.4 工单搜索：旧响应晚到也只能显示最新一次（20 分钟）</h3>
+<p>用 AbortController 或请求序号，并覆盖错误和卸载。</p>
+<p><strong>怎么想</strong>：请求发出顺序 ≠ 响应到达顺序，所以不能“谁先回来就显示谁”，只能“谁最新发出就显示谁”。讲清为什么序号比 AbortController 更通用。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">13.5 换题备用（各 10-15 分钟轮换）</h3>
+<p>深拷贝（WeakMap 防循环）、Promise.all、防抖 / 节流、扁平数组转树、发布订阅（附与观察者区别）、两数之和 / 滑动窗口 / 链表反转 / 二分、CSS 三栏与 1px 与居中、防抖搜索框类小组件、事件循环与 this 输出题。训练时用没见过的数据打乱顺序，防止背样例。</p>
+</section>
+
+<!-- PREP 90 -->
+<section class="card" id="prep-14">
+<div class="kicker">工业软件面试完整准备 · 90 ★</div><h2>14. 开放设计题：五道现场题，怎么想</h2>
+<h3 style="margin:18px 0 8px;font-size:16px">14.1 设计一个工艺设计自动化编辑器</h3>
+<p>用框架 B：先问清谁用、工序量多大、要不要协作、要不要 3D；再讲数据模型、渲染分层、交互、校验、版本；最后讲翻车点（版本不一致致 React 丢弃静态 DOM、连线成环、设备约束冲突）和验证（截图回归、校验分层、灰度）。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">14.2 设计一个生产管理系统</h3>
+<p>用框架 B：先讲列表、筛选、状态流转、权限；再讲竞态、虚拟列表、版本冲突、幂等、错误恢复；最后讲监控（哪些操作最频繁、最容易出错，怎么埋点）。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">14.3 设计一个智能客服系统（如果被问 AI 场景题）</h3>
+<p>先问清 scope，再按输入输出、拆模块、定协议、定数据、灰度回滚讲。意图识别怎么测、知识库混合检索、工具调用查订单物流、生成带出处、人审转人工、影子模式评测。这是模拟题，不是真实面试记录。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">14.4 设计一个 2D/3D 联动的车间大屏</h3>
+<p>先问清 2D 还是 3D、数据量多大、实时性要求；再讲 2D 用 Canvas 2D 为主、3D 只在需要空间感知的局部用；最后讲性能降级（先降 DPR 再关阴影）和 dispose。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">14.5 如果让你从 0 搭建一个 SSR 框架，要注意什么</h3>
+<p>见第 8.2 节。先定模式，再讲同构、路由、脱水、请求隔离、流式。Next 和 Nuxt 本质上就是别人已经搭好的 SSR 框架，知道从 0 搭要注意什么，就知道它俩为什么那样设计。</p>
+</section>
+
+<!-- PREP 91 -->
+<section class="card" id="prep-15">
+<div class="kicker">工业软件面试完整准备 · 91 ★</div><h2>15. AI Coding：如果允许用 AI，怎么做（专项摘要）</h2>
+<div class="say"><p>完整版见 <code>ai-coding-interview-guide.md</code>。这里只留面试当天要用的结论。</p></div>
+<ul><li><strong>默认按不允许准备</strong>，直到 HR 书面确认允许。Karat 2026 调研：62% 组织仍禁止 AI 面试。猜错代价不对称：偷用被发现是诚信出局；允许的场合不用 AI 最多显得慢一点。</li><li><strong>主工具只选一个：VS Code + Copilot</strong>。Tab 补全 + 小范围 Chat，粒度小、最容易逐行辩护。Cursor 备用但不用 Composer 全自动。Codex CLI / Claude Code 留给练习和 take-home。</li><li><strong>提前准备</strong>：账号登录、订阅有效、Wi-Fi + 手机热点双通道、本地 React+TS+Vite 脚手架（<code>node_modules</code> 提前装好，离线能跑 <code>npm run dev</code> 和 <code>npm test</code>，只放空架子不放答案）、字体调大、关闭通知、只共享 VS Code 窗口。</li><li><strong>45 分钟流程</strong>：0-5 澄清不用 AI → 5-10 自己写类型和测试 → 10-25 AI 生成骨架你逐行验 → 25-35 自己写核心逻辑 + 造反例 → 35-40 跑通 + 修 AI 的错 → 40-45 演示 + 防御。</li><li><strong>第一 prompt 模板</strong>：沿用现有项目，不加依赖；只生成 React 列表、状态筛选和详情面板；选中态只存 selectedId，行 key 用 id，状态变更走 onStart(id)；筛选结果用派生计算，不要再存 filteredRows；不要原地修改；先不要实现业务规则，我会自己写纯函数和验收用例；生成后告诉我你做了哪些假设，哪些边界你没处理。</li><li><strong>校验清单</strong>：key 用 id、没有原地修改、没有重复存派生状态、选中态只存 selectedId、五个边界至少想过三个、异步有竞态处理、没有幻觉 API、每个函数能讲出复杂度。</li><li><strong>边做边讲 4 句</strong>：“我让 AI 生成 X，我来验证 Y。”“这段生成得接近，但边界没处理，我改一下。”“这个逻辑比较小，我自己写更可控，就不用 AI 了。”“我先写个测试确认我理解的需求，再让 AI 补实现。”</li><li><strong>必须先问 HR 的原话</strong>：见第 17 节。HR 没回或含糊，就按不允许准备，进场后再问面试官一次。</li></ul>
+</section>
+
+<!-- PREP 92 -->
+<section class="card" id="prep-16">
+<div class="kicker">工业软件面试完整准备 · 92 ★</div><h2>16. HR 题 + 反问</h2>
+<h3 style="margin:18px 0 8px;font-size:16px">16.1 HR 常见题</h3>
+<ul><li>自我介绍（见第 2 节，两分钟版）。</li><li>为什么离开 Company？——2026 年 6 月业务调整裁员离职，按实说。</li><li>为什么想做工业软件？——用第 0 节的一句话定位。</li><li>薪资期望？——JD 是 30-55K / 14 薪，按你的实际情况答，别在没拿到 offer 前把底价报死。</li><li>能不能接受深圳宝安？——工作地址是宝安区美生慧谷春谷，按实说。</li><li>你平时怎么用 AI？——按这个结构答：日常用 Codex 做多文件重构和批量改动，用 Copilot 做行内补全；数据模型和并发策略自己定，不让 AI 决定；AI 生成的代码每行都读，测试先写，边界自己想；讲一次你发现 AI 错了并纠正的真实经历。MCP 一律按“可做的设计 / 练手项目”讲，不要说成已落地经历。</li></ul>
+<h3 style="margin:18px 0 8px;font-size:16px">16.2 反问（直接用）</h3>
+<ul><li>入职后首先负责的是工艺方案编辑，还是生产执行管理？</li><li>典型我每天最频繁、最容易出错的操作是什么？</li><li>前端与工艺算法、三维引擎的接口边界由谁负责？</li><li>2D 工艺画布和 3D 零件预览分别是哪个团队在做、前端要接哪部分？</li><li>coding 环节的时长和形式、能不能用自己的 IDE / AI 工具、如果提供平台是哪个平台、AI 功能开不开？</li></ul>
+</section>
+
+<!-- PREP 93 -->
+<section class="card" id="prep-17">
+<div class="kicker">工业软件面试完整准备 · 93 ★</div><h2>17. 周末三天倒排 + 周一早上清单</h2>
+<table><tr><th>时间</th><th>练什么</th><th>做完的标准</th></tr><tr><td>周五晚 11-27，90 分钟</td><td>给 HR 发 coding 形式确认（见下）；无 AI 做可执行工序 20 分钟；记录三个错误</td><td>关掉提示也能重写函数</td></tr><tr><td>周六 11-28，约 3 小时，分两段</td><td>上午：限时完整模拟 45 分钟（纯函数 + React 列表主流程，无 AI）；下午：独立手写 2 题各 20 分钟（合并数组 + 旧响应晚到）+ 2D 画布设计口述 30 分钟 + 建好本地 React+TS+Vite 脚手架并验证离线能跑</td><td>能边写边讲，演示失败用例</td></tr><tr><td>周日 11-29，约 3 小时</td><td>上午：AI 允许场模拟 45 分钟（按第 15 节流程，重点练 narration）+ 编辑器迁移口述；下午：3D 理解层 + Node/SSR/构建口述 45 分钟；余时只修最弱点，别开新题</td><td>项目回答有本人做过的具体决策，3D 先说没有再讲理解</td></tr><tr><td>周一 11-30 09:30-10:20</td><td>从空白重做最薄弱的一题，录一遍两分钟项目介绍，检查 IDE 与面试环境（Copilot 登录、网络、脚手架、充电器）</td><td>10:20 后休息或按实际地点预留通勤时间</td></tr></table>
+<p><strong>给 HR 的确认句（今晚发）：</strong></p>
+<div class="say"><p>您好，我在准备周一上午的技术面，想提前确认一下 coding 环节的大致时长和形式，是在线算法题、前端页面实操，还是在已有工程里完成需求？可以使用自己的 IDE 或 AI 编程工具吗？如果可以，是用我自己的电脑和工具，还是你们提供编辑器 / 平台？谢谢。</p></div>
+<p><strong>周一早上检查清单：</strong></p>
+<ul><li>[ ] IDE 能打开，Copilot 登录有效，Tab 补全能出</li><li>[ ] 本地脚手架 <code>npm run dev</code> 和 <code>npm test</code> 能跑</li><li>[ ] 手机热点能连，充电器 + 转接头带了</li><li>[ ] 只共享 VS Code 窗口，微信/QQ 通知已关</li><li>[ ] 两分钟自我介绍录过一遍，时间不超</li></ul>
+</section>
+
+<!-- PREP 94 -->
+<section class="card" id="prep-18">
+<div class="kicker">工业软件面试完整准备 · 94 ★</div><h2>18. 红线总表（面试前再看一遍）</h2>
+<ul><li>LCP P75 4s→2.5s 无证据不得讲；只守印尼站 4G P80 8.21s→5.03s（shopPageLoaded 终点，非 LCP）。</li><li>LCP 约 4s→约 3s、首屏满屏约 5s→约 4s 那组数字你自己说记不清，只能按方向讲做法与取舍。</li><li>DSL：生产是窄口径 jsep 小树，无任意代码、无全局访问；仓库 parser 仍为 new Function，不是受限 AST 解释器；“轻量渲染引擎 / 适配器模式”是你决定保留的简历措辞，不得当作已证实的落地经历。</li><li>MCP：没写过 MCP Server，一律按可做的设计 / 练手项目讲；给 MCP 点子须先过“Skill 解决不了的能力缺口”这一关。</li><li>RN 没有传统 SSR；H5 的 SSR 你只是参与，render.tsx 不是你写的。</li><li>3D / WebGL / Three.js、Next / Nuxt、后端服务、Flutter / Electron：无生产经验，全部按理解层讲，先说没有，再讲理解。</li><li>“按 Tab 拆 chunk、首屏 JS 拆包”：224/225/226 全文无此记录，不得加。</li><li>AI DOD“平均定位时间从小时级降到分钟级、误判率可接受”无证据，别说。</li><li>模拟题不得当真题；量匠 AI 政策无证据，默认不允许，直到 HR 书面确认。</li></ul>
+</section>
+
+<!-- PREP 95 -->
+<section class="card" id="prep-19">
+<div class="kicker">工业软件面试完整准备 · 95 ★</div><h2>19. SSR 取舍、TTI 与商品详情页链路（2026-11-27 / 11-28 追问补入）</h2>
+<div class="say"><p>来源：11-27 你问的“SSR 渲染的取舍、弊端、什么页面需要 SSR”和“商品详情页怎么评估性能”，以及 11-28 你问的“SSR 会影响 TTI 吗？TTI 怎么采集？”这两段回答已并进本节，面试直接按这里讲。</p></div>
+<h3 style="margin:18px 0 8px;font-size:16px">19.1 SSR 的取舍：首屏快了，代价在另一边</h3>
+<p>SSR 解决的是首屏快、SEO 能爬、分享有预览、低端机弱网下不用等 JS 下载完才出内容。代价：</p>
+<ul><li><strong>TTFB 变长</strong>：服务端要先算、取数、再渲染，HTML 晚到。CSR 是 HTML 空壳秒到、内容晚到；SSR 是 HTML 晚到、内容一次到。只看 FCP 会误判。</li><li><strong>服务端成本和复杂度</strong>：每请求算一次，要请求隔离（每请求新建 store / Router / 上下文，用 AsyncLocalStorage 往下传，全局单例会串请求），要防缓存击穿、要做降级，挂了就是整页挂。</li><li><strong>缓存难做</strong>：价格、库存、推荐、购物车等动态部分不能进整页 CDN 缓存，只有匿名共享页能按语言、PC / 移动分键、短 TTL 缓存。店铺 header 只在卖家发布时变，可作发布时预渲染（SSG）候选，动态部分仍走客户端接口。</li><li><strong>注水（hydration）成本</strong>：服务端渲染完，客户端还要再跑一遍 JS 绑事件，注水前点不了、注水时主线程忙，INP 容易变差。注水失败、版本不一致，React 会直接丢弃静态 DOM，等于白渲染了。</li><li><strong>开发成本</strong>：同一份组件要在服务端和客户端都能跑，服务端没有 window / document / localStorage，浏览器 API 要抽象，入口分开写 entry-server / entry-client。序列化要转义防 XSS，只传首屏必需的，别全量倒。</li><li><strong>排障变难</strong>：出问题要分是服务端渲染错、注水错、还是客户端接口错，日志要分开看。</li></ul>
+<p><strong>哪些页面值得 SSR</strong>：商品详情页、店铺首页、搜索列表页、内容 / 文章页、活动落地页——首屏要快、要 SEO、要被分享、首屏内容相对稳定；其中只有首屏核心内容值得 SSR，价格、库存、推荐、购物车、个性化模块走客户端接口补。</p>
+<p><strong>不值得 SSR</strong>：结算页、购物车、我中心、卖家编辑器、管理后台——高度个性化、登录态强、交互重，SSR 省不了多少时间，反而增加服务端压力和缓存复杂度，直接 CSR + 骨架屏更好。强实时页面（秒杀倒计时、直播、聊天）数据一秒就变，SSR 出来也是旧的。 中间态才是常态：纯 SSR、流式 SSR、静态生成（SSG）、Hybrid。店铺 header 发布时预渲染是<strong>设计方案、非已落地</strong>：发布事件触发离线 render.tsx 渲染，生成同发布版本的 header HTML 片段与 shopInfo 初始数据 JSON，推至对象存储 / CDN（键为店铺 id + 语言 + 设备 + 发布版本），未命中或渲染失败回退请求时 SSR / Hybrid，绝不出空白页。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">19.2 TTI：SSR 让首屏画得更快，但 TTI 不一定变快</h3>
+<p>TTI 是页面从开始加载到“真正能点了”的那一刻，不是画出来就行，是点了能立刻响应。Lighthouse 口径是三个条件都满足：已经 FCP、大部分可见元素的事件都绑上了、主线程安静至少 5 秒（没有超过 50ms 的长任务）。所以 TTI 永远晚于 FCP 和 LCP。</p>
+<p>SSR 对 TTI 是两边的：好的一面，HTML 服务端直出，首屏不用等 JS 下载完再画，FCP、LCP 都提前；坏的一面，SSR 没省掉 JS，只是把活挪后了——HTML 到了，JS 还要下载、解析、执行、再 hydration 重新建一遍虚拟 DOM 绑事件。这段时间页面看着能点、其实点不动，就是“看着能用、实际不能用”的窗口，hydration 越重，窗口越长，TTI 越晚。另外 TTFB 变长会拖晚 TTI 的起点；HTML 变大，解析和 hydration 成本也跟着涨。</p>
+<p><strong>采集方法，分实验室和线上</strong>：</p>
+<ul><li><strong>实验室，TTI 能直接测</strong>：Lighthouse / WebPageTest 直接出 TTI，还会告诉你是哪段长任务挡住了，做对比就用它，同一台机器、同一个节流条件跑两次；Chrome DevTools Performance 面板看主线程时间线，找 hydration 那段长任务，看它什么时候结束、什么时候主线程空下来，配合 Network 看 JS 什么时候下完。</li><li><strong>线上，TTI 测不到准确值</strong>：TTI 本身是实验室指标，<code>web-vitals</code> 库里没有它，因为它要等 5 秒安静窗口才能确认，真实我会话里不知道我什么时候才算“安静下来”，所以没法在 field 里直接算。线上用三样东西代替：<strong>INP</strong>（真实我点下去到页面响应的延迟，Core Web Vitals 里的交互指标，能直接用 <code>web-vitals</code> 采集，按 P75 分设备、分网络看）；<strong>TBT</strong>（主线程上所有超过 50ms 的长任务超出那 50ms 的部分加起来，实验室里和 TTI 高度相关，TTI 晚基本就是 TBT 大）；<strong>自定义打点</strong>（hydration 开始和结束的地方自己 <code>performance.mark</code>，比如 React 的 <code>hydrateRoot</code> 回调里记一个点，再加 <code>PerformanceObserver</code> 监听 <code>longtask</code>，就能知道 hydration 花了多久、是哪段代码挡住了；<code>performance.getEntriesByType(&#x27;navigation&#x27;)</code> 能拿到 TTFB、DOM 解析这些分段）。</li></ul>
+<p>优化要从 hydration 下手：流式 SSR、选择性注水、只注交互岛、JS 按需拆分，再用 Lighthouse 看 TTI、用线上 INP 和 TBT 验证。</p>
+<p><strong>一分钟讲法</strong>：SSR 让 FCP、LCP 提前，但 TTI 不一定提前。TTI 取决于 hydration 什么时候完成、主线程什么时候空下来。如果 hydration 很重，页面就是画出来了、点不动。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">19.3 商品详情页：先定指标，再拆链路，再讲取舍</h3>
+<p><strong>1. 先定指标，别只看平均值</strong>：看 P75，不看平均值；分群看，按设备（低端机 / 高端机）、网络（4G / Wi-Fi）、地区、站点分开看，同一分组前后对比才有意义。核心指标：LCP（最大内容绘制，一般是主图，2.5 秒以内好，4 秒以上差）、INP（点加购、切 SKU、切图卡不卡看它）、CLS（图片没占位、字体闪、推荐位晚到都会推页面）、FCP / TTFB；业务指标也要一起看：加购率、转化率、跳出率，性能优化最后要落到业务上。工具：Lighthouse / WebPageTest 做实验室测，web-vitals + PerformanceObserver 采线上真实我数据，DevTools Performance 面板看长任务和火焰图，Network 面板看资源时序和优先级，Coverage 看没用到的 JS / CSS，bundle-analyzer 看包里的大头。</p>
+<p><strong>2. 再做归因，别凭感觉</strong>：LCP 一定要拆四段，公式记死：<strong>LCP = TTFB + 发现延迟 + 加载时长 + 渲染延迟</strong>。3 秒 LCP 只说明 TTFB &lt; 3000ms，推不出 TTFB 是多少；各分段 P75 不能相加得到 LCP P75，TTFB 须取同一次访问的 attribution。拿一条能复现的样本做归因：比如移动端样本发现延迟占了 96%，那瓶颈就不是图片太大，是主图 URL 发现得太晚，SSR header 骨架在 HTML 里不等于头图 URL 已经在 HTML 里。</p>
+<p><strong>3. 梳理链路：从点进来到能点加购，一共 9 步</strong>：我点商品 → DNS / CDN → 要 HTML（SSR 直接出带主图的 HTML，CSR 先出空壳）→ 下 CSS / JS 关键资源 → 发现主图 URL → 下主图 → 首屏渲染（LCP）→ 取价格 / 库存 / SKU / 推荐等接口 → 注水、绑事件 → 我能切图、切 SKU、点加购（INP）。</p>
+<table><tr><th>链路环节</th><th>瓶颈长什么样</th><th>优化手段</th></tr><tr><td>TTFB</td><td>重定向多、CDN 未命中、源站取数慢</td><td>CDN 缓存、边缘缓存、SSR 缓存、接口聚合、预取</td></tr><tr><td>发现延迟</td><td>主图 URL 藏在 JS 里，要等 JS 跑完才知道</td><td>SSR 把主图 URL 写进 HTML、preload 主图、去掉 JS 依赖</td></tr><tr><td>加载时长</td><td>主图太大、格式旧、没按屏宽下图</td><td>压缩、WebP / AVIF、响应式图片、CDN、优先级</td></tr><tr><td>渲染延迟</td><td>首屏 JS 太多、长任务堵主线程</td><td>缩减首屏渲染量、拆包、defer 非关键 JS、骨架屏</td></tr><tr><td>接口</td><td>价格、库存、推荐串行等</td><td>BFF 聚合、并行取数、缓存、stale-while-revalidate</td></tr><tr><td>注水 / 交互</td><td>注水时主线程忙，点加购没反应</td><td>选择性注水、岛屿式挂载、defer 非首屏组件、长任务拆分</td></tr><tr><td>CLS</td><td>图片没占位、字体闪、推荐位晚到</td><td>图片定宽高、字体 display: swap、推荐位留坑</td></tr><tr><td>长列表 / 推荐</td><td>推荐商品太多，一次全渲染</td><td>虚拟列表、分页、懒加载、按需加载</td></tr></table>
+<p><strong>4. 优化的顺序，资深和初级的区别</strong>：初级一上来就压图片、拆包。资深是先定位再动手：先修发现延迟和 TTFB（这两段往往占大头，而且改动小、收益大）→ 再修加载时长（主图压缩和格式，收益稳定）→ 再修渲染延迟和注水（缩减首屏 JS、defer 非关键内容）→ 最后修长尾（低端机、弱网、长列表、推荐位）。每改完一招，都要回到同分组的 P75 对比，别拿改完的 P75 和改前的平均值比。</p>
+<p><strong>一分钟讲法</strong>：商品详情页我先定指标，看 P75，分设备、网络、地区看。LCP 拆四段，TTFB + 发现延迟 + 加载时长 + 渲染延迟，拿一条能复现的样本做归因。链路是点进来、要 HTML、发现主图、下主图、首屏渲染、取价格库存推荐、注水、能交互。优化按这个顺序：先修发现延迟和 TTFB，SSR 先出主图 + preload；再修主图加载，压缩和格式；再缩减首屏渲染量和注水成本；最后处理 CLS 和长列表。改完回到同分组的 P75 对比，不看平均值。</p>
+<p><strong>本节红线</strong>：LCP P75 4s→2.5s 无直接证据，别硬讲；能防守的是印尼站 4G 页面准备完成 P80 8.21s→5.03s（shopPageLoaded 终点，非 LCP）。Shop Deco 的 SSR 你是参与、不是负责，render.tsx 不是你写的；item 页有没有 SSR，手头没有证据，只能说成推断。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">19.4 Google 官方性能指标：Core 只有 3 个，别混</h3>
+<p>Google 官方分两层，混了面试一问就露馅。</p>
+<p><strong>Core Web Vitals，只有 3 个，进搜索排名</strong>：全是真实我 field 数据，按 P75 算，移动和桌面分开看，28 天窗口，三项全好才算通过。</p>
+<table><tr><th>指标</th><th>量什么</th><th>好</th><th>差</th></tr><tr><td><strong>LCP</strong> 最大内容绘制</td><td>主内容（一般是主图）什么时候画完</td><td>≤2.5s</td><td>&gt;4.0s</td></tr><tr><td><strong>INP</strong> 交互到下次绘制</td><td>点下去到下一帧画出来，量全生命周期最慢的那次</td><td>≤200ms</td><td>&gt;500ms</td></tr><tr><td><strong>CLS</strong> 累积布局偏移</td><td>页面加载时内容跳了多少</td><td>≤0.10</td><td>&gt;0.25</td></tr></table>
+<p>INP 是 2024 年 3 月 12 日取代 FID 的。LCP 要拆四段归因：TTFB + 发现延迟 + 加载时长 + 渲染延迟。</p>
+<p><strong>Other Web Vitals，诊断用的，不进排名</strong>：</p>
+<table><tr><th>指标</th><th>量什么</th><th>好</th><th>差</th></tr><tr><td><strong>FCP</strong> 首次内容绘制</td><td>第一个文字、图片画出来</td><td>≤1.8s</td><td>&gt;3.0s</td></tr><tr><td><strong>TTFB</strong> 首字节时间</td><td>从开始导航到服务器回第一个字节</td><td>≤0.8s</td><td>&gt;1.8s</td></tr></table>
+<p>这两个是帮你定位 LCP 为什么慢的。链条记住一句话：TTFB 卡住 FCP，FCP 卡住 LCP，TTFB 2 秒，LCP 再怎么压图也到不了 2.5 秒。</p>
+<p><strong>Lighthouse 里还有两个实验室指标，不是 Core，但常考</strong>：</p>
+<ul><li><strong>TBT 总阻塞时间</strong>：FCP 到 TTI 之间，主线程上超过 50ms 的长任务超出那 50ms 的部分加起来，好 ≤200ms。它是实验室里 INP 的替身，因为实验室没有真人点，测不了 INP，就用 TBT 代替。</li><li><strong>Speed Index</strong>：内容视觉上填满视口有多快，好 ≤3.4s，实验室才有。</li></ul>
+<p>Lighthouse 10+ 的性能分是 5 个指标加权：TBT 30%、LCP 25%、CLS 25%、FCP 10%、Speed Index 10%。</p>
+<p><strong>采集口径</strong>：Field（线上真实我）用 <code>web-vitals</code> 库采 LCP / INP / CLS / FCP / TTFB，<code>sendBeacon</code> 发回，按 P75 分群，CrUX、PageSpeed Insights 上面那块、Search Console 都是这个来源；Lab（实验室）用 Lighthouse、WebPageTest、DevTools Performance 面板，用来复现某一次慢，定位是哪段长任务、哪张图、哪段 JS 挡住了。</p>
+<p><strong>INP 怎么采集（19.4 的补充）</strong>：线上最推荐 <code>web-vitals/attribution</code> 的 <code>onINP</code>，默认等我离开页面才上报一次（因为 INP 是全生命周期最慢的那次），加 <code>{ reportAllChanges: true }</code> 才会每次出现更慢的交互就报一次，调试时用这个。attribution 能告诉你是哪种交互、哪个元素、三段（输入延迟 + 处理时间 + 呈现延迟）各占多少。自己写 <code>PerformanceObserver</code> 监听 <code>event</code> 也能采，但别手算 INP，聚合规则有细节，直接用 <code>web-vitals</code> 或 RUM 工具。实验室只能复现，不能当真值，INP 是 field-only 指标。</p>
+<p><strong>RUM 是什么</strong>：Real User Monitoring，真实我监控。不在实验室里跑，是在真实我打开页面的时候直接采他们的数据。页面里埋一段很轻的 JS（<code>web-vitals</code> 或 New Relic / Datadog / Sentry 的 SDK），我一打开就开始记 LCP、INP、CLS、FCP、TTFB，离开时 <code>sendBeacon</code> 发回，后台按 P75 聚合，再按设备、网络、地区、页面分开看。和 Lighthouse 正好反过来：RUM 能测 INP，Lighthouse 不能；RUM 看 P75 分群，Lighthouse 看单次复现。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">19.5 为什么 FID 和 FMP 会被替代</h3>
+<p>这两个被替代的原因正好是一对反面教材：<strong>FID 是量得太少，FMP 是量得太玄。</strong></p>
+<p><strong>FID → INP：只量第一次、只量前半段</strong></p>
+<ol><li>只量第一次：第一次印象重要，但第一次不代表全生命周期。页面加载完、hydration 完、列表滚起来之后卡，才是我真正抱怨的地方，FID 全看不到。</li><li>只量输入延迟：点下去到处理函数开始跑之前那段等的时间。处理函数本身跑了多久、跑完到下一帧画出来要多久，它都不管。所以一个页面 FID 很好看，点下去却半天没反应，是完全可能的。</li></ol>
+<p>INP 补这两块：全生命周期、最慢那次、从点到画完的全程（输入延迟 + 处理时间 + 呈现延迟）。2024 年 3 月正式取代，Google 2024 年 9 月 9 日停止支持 FID。</p>
+<p><strong>FMP → LCP：定义本身就没法标准化</strong> FMP 想量“页面主要内容什么时候出来”，做法是靠启发式猜：看哪次布局变化最大，就当那次是“有意义的”。结果有三个致命问题：结果不稳定（同一页跑两次能差 1.2s 和 2.8s，改一个 CSS 顺序能跳一秒）；只在 Chrome 里能算（依赖 Blink 内部的渲染事件，Firefox / Safari 没法复现）；“有意义”是主观的（新闻站是标题，电商是商品图，算法经常把加载 spinner 或导航栏当成有意义内容）。 LCP 的替代思路就是别猜了，直接量最大的那个元素：定义客观、可跨浏览器复现、有明确优化目标。FMP 在 Lighthouse 6.0（2020 年）就 deprecated，Lighthouse 13 彻底移除。</p>
+<p><strong>一分钟讲法</strong>：FID 被替代是因为它只量第一次、只量输入延迟，INP 是全生命周期最慢那次、从点到画完的全程。FMP 被替代是因为“有意义”没法定义，靠启发式猜，结果不稳定、只在 Chrome 里能算，LCP 直接量最大的元素，客观、可复现、能跨浏览器。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">19.6 分析一个页面性能：资深讲法（框架 + 印尼站实证）</h3>
+<div class="say"><p>这是资深和初级的分水岭：初级一上来就压图片、拆包；资深先定指标和分群，再拿一条能复现的样本做归因，按收益排序动手，改完回到同分组 P75 对比。框架是通用的，实证才是你的。</p></div>
+<p><strong>第一步：先定指标，别只看一个数</strong>：加载看 LCP / FCP / TTFB，交互看 INP / TBT，视觉稳定看 CLS，业务看加购率、转化率、跳出率。关键是看 P75，不看平均值，还要分群看——按设备（低端机 / 高端机）、网络（4G / Wi-Fi）、地区、站点分开看。平均值会被高端机拉好看，P75 才能看到最差那 25% 的我。</p>
+<p><strong>第二步：先看线上，再去实验室复现</strong>：线上先看 RUM（<code>web-vitals</code> 采的 field 数据），回答三个问题——是哪个指标差？是哪个分群差？是突然变差还是一直差？突然变差先查发布，一直差才是结构问题。实验室再复现：Lighthouse、WebPageTest、DevTools，同一台机器、同一个节流条件跑两次，拿到一条能复现的样本。实验室适合定位，线上 P75 才是考核口径。</p>
+<p><strong>第三步：拆链路</strong>：我点商品 → DNS / CDN → 要 HTML → 下 CSS / JS 关键资源 → 发现主图 URL → 下主图 → 首屏渲染（LCP）→ 取价格 / 库存 / SKU / 推荐等接口 → 注水、绑事件 → 我能切图、切 SKU、点加购（INP）。每一步都有对应的瓶颈：TTFB 看重定向、CDN 未命中、源站取数；发现延迟看 HTML 里有没有主图 URL、有没有 preload；加载时长看图片大小、格式、优先级；渲染延迟看首屏 JS 和长任务；接口看是串行还是并行；注水看 hydration 那段和 INP 三段；CLS 看图片有没有定宽高、字体有没有 swap。</p>
+<p><strong>第四步：归因，LCP 和 INP 各拆一段</strong>：LCP 拆四段，<strong>LCP = TTFB + 发现延迟 + 加载时长 + 渲染延迟</strong>；3 秒 LCP 只说明 TTFB &lt; 3000ms，推不出 TTFB 是多少；各分段 P75 不能相加得到 LCP P75，TTFB 须取同一次访问的 attribution。INP 拆三段，<strong>INP = 输入延迟 + 处理时间 + 呈现延迟</strong>，输入延迟大是主线程被长任务占着，处理时间大是事件处理本身太重，呈现延迟大是样式、布局、绘制太重。渲染再做两个减半实验定 CPU 还是 GPU：渲染分辨率减半，帧时间不变就是 CPU 瓶颈，明显下降就是 GPU 片元瓶颈；物体数减半同理，定 Draw Call 还是三角形。</p>
+<p><strong>第五步：动手，按收益排序</strong>：先修发现延迟和 TTFB（这两段往往占大头，而且改动小、收益大：SSR 把主图 URL 写进 HTML、preload 主图、去掉 JS 依赖；CDN 缓存、边缘缓存、接口聚合）→ 再修加载时长（主图压缩、WebP / AVIF、响应式图片、按屏宽下图）→ 再修渲染延迟和注水（缩减首屏渲染量、拆包、defer 非关键 JS、选择性注水、只注交互岛）→ 最后修长尾（CLS 留坑、长列表虚拟列表、推荐位懒加载、低端机、弱网）。</p>
+<p><strong>第六步：验证和收尾</strong>：每改完一招，都要回到同分组 P75 对比，别拿改完的 P75 和改前的平均值比。验证清单四条：LCP 是不是真快了，还是只是 FCP 快了；TTI / INP 是不是变差了，注水是不是太重了；CLS 是不是稳住了；服务端成本涨了多少，值不值得。还要讲取舍和还缺什么：降级、兼容、极端情况。</p>
+<p><strong>实证锚点（只讲这一条数字）</strong>：印尼站 4G 页面准备完成 P80 8.21s → 5.03s，终点是 shopPageLoaded，<strong>不是 LCP</strong>，且为团队专项结果。讲的时候按框架走：先说分群（印尼站、4G、低端机多）→ 再说归因（单次访问的 LCP 归因里移动端头图发现延迟占 LCP 的 96.1%，瓶颈是发现延迟，不是图片太大）→ 再说做法（SSR / Hybrid 先出 header 与骨架、头图 preload、缩减首屏渲染量、图片懒加载）→ 再说验证（回到同分组 P80 对比，8.21s → 5.03s）。<strong>LCP P75 4s → 2.5s、LCP 约 4s → 约 3s、首屏满屏约 5s → 约 4s 那组数字无直接证据，不得讲。</strong></p>
+<p><strong>挂上业务和成本，才更像资深</strong>：讲完优化顺序，加一句“这一步能把加购率抬多少、服务端成本涨多少、值不值得”。面试官追问时，每段停一下，等追问再展开，追问哪句展开哪段，别背得像念稿。</p>
+<p><strong>一分钟讲法</strong>：分析一个页面性能，我先定指标，看 P75，分设备、网络、地区看。核心是 LCP、INP、CLS，再加 FCP、TTFB 定位。线上先看 RUM，知道是哪个指标、哪个分群差，再去实验室复现一条样本。LCP 拆四段，TTFB 加发现延迟加加载时长加渲染延迟，INP 拆三段，输入延迟加处理时间加呈现延迟，拿样本做归因。链路是点进来、要 HTML、发现主图、下主图、首屏渲染、取价格库存推荐、注水、能交互。优化按这个顺序：先修发现延迟和 TTFB，再修主图加载，再缩减首屏渲染量和注水成本，最后处理 CLS 和长列表。改完回到同分组的 P75 对比，不看平均值。</p>
+<h3 style="margin:18px 0 8px;font-size:16px">19.7 网关分流、服务端三指标、CLS 计算、匿名共享页</h3>
+<p><strong>1. 网关怎么匹配到要进入 SSR 还是 CSR</strong>：网关不是猜的，是按规则分流的，按优先级来。先看入口 / 路径：店铺页的 SSR 入口走 Render Server，静态 CSR Host 壳是另一个入口（空 <code>#main</code>）；商品详情页、店铺首页、搜索列表、活动落地页走 SSR，结算页、购物车、我中心、卖家编辑器、管理后台走 CSR。再看请求头：User-Agent——搜索引擎爬虫、分享爬虫（微信、WhatsApp 抓预览）必须走 SSR，不然它们拿不到内容，低端机、弱网也可以优先走 SSR；Cookie / 登录态——没登录的匿名我可以走 SSR + CDN 缓存，登录了的、个性化强的走 CSR 或 Hybrid，动态部分客户端再补；Accept-Language、设备——语言、PC / 移动要分流，缓存键也要按这两个分，不然会串。再看灰度和开关：新上的 SSR 先灰度 1% 流量，网关按我 id、店铺 id、地区取哈希分到 SSR 还是 CSR，出问题一键切回 CSR。最后是降级：SSR 超时、报错，网关直接回 CSR 壳，最差是慢，不能是白页。一句话：网关是按<strong>路径 + 爬虫 + 登录态 + 设备语言 + 灰度</strong>这五条规则分流的。</p>
+<p><strong>2. 服务端渲染耗时怎么统计</strong>：服务端从收到请求到渲染完 HTML 返回，一共花了多久。在 Render Server 里打两个点，请求进来记一个时间，<code>renderToPipeableStream</code> 的 <code>onAllReady</code> 或渲染完成再记一个时间，相减就是耗时；也可以用 <code>Server-Timing</code> 头带回浏览器，DevTools 能直接看到。打到 Prometheus / 日志里，按 P50 / P75 / P95 / P99 看，别看平均值；再按路由、设备、语言分群。要拆段：取数花了多久、渲染花了多久、序列化花了多久，分开记，不然只知道慢，不知道慢在哪。</p>
+<p><strong>3. 缓存命中率怎么统计</strong>：命中次数 / 总请求数。CDN 边缘节点、SSR 缓存层，每次请求记一个状态，HIT 就是命中了、MISS 就是没命中要回源；Nginx / CDN 日志里一般有 <code>X-Cache</code> 这个头，直接就能算。按页面、按语言、按设备分开算；命中率低先看是缓存键分得太细，还是 TTL 太短，还是发布时失效太勤。注意：只有匿名共享页能整页缓存，价格、库存这些动态页本来就不该进缓存，命中率低是正常的，别拿它当故障。</p>
+<p><strong>4. 注水失败率怎么统计</strong>：注水失败次数 / 总注水次数。客户端注水时 React 会报，<code>hydrateRoot</code> 的 <code>onRecoverableError</code> 能抓到注水错误，版本不一致、HTML 和 JS 对不上都会触发；失败了要记一条，成功了也要记一条，分母才对。用 <code>sendBeacon</code> 发回服务器，按页面、按版本分群看。失败率一高，先看是不是服务端 HTML、内嵌数据、客户端 JS 三者版本不一致，这是最常见的根因。还要记降级次数：注水失败后有没有降级到 CSR，降级成功了我还能用，降级失败才是白页。</p>
+<p><strong>5. CLS 是怎么计算的</strong>：CLS 是 Cumulative Layout Shift，累积布局偏移，量的是页面加载时内容跳了多少。公式：<strong>一次布局偏移分数 = 影响比例 × 距离比例</strong>。影响比例是这次跳动影响了视口里多大面积，比如一个图片把下面内容往下推，影响了视口 50% 的面积，就是 0.5；距离比例是跳动的元素移动了多远，占视口高度或宽度的比例，比如往下移了视口高度的 10%，就是 0.1；这一次就是 0.5 × 0.1 = 0.05。CLS 就是把整个页面生命周期里所有<strong>非预期的</strong>布局偏移分数加起来。关键细节三点：只算非预期的——我点了展开、切 Tab 导致的跳动不算，只有没经过我操作、自己跳的才算，我操作后 500ms 内的跳动也不算；会话窗口——偏移按会话分组，两次偏移间隔超过 5 秒就分到下一个会话，取最大的那个会话的分数当 CLS，不是全生命周期无上限加；阈值——好 ≤0.10、差 &gt;0.25，看 P75。采集用 <code>web-vitals</code> 的 <code>onCLS</code>，底层是 <code>PerformanceObserver</code> 监听 <code>layout-shift</code>，带 attribution 能告诉你是哪次跳、是哪个元素、跳了多少分。常见来源：图片没定宽高、字体闪（FOIT / FOUT）、推荐位晚到没留坑、广告晚到把内容往下推；修法就一句话：<strong>先留坑，再填内容</strong>。</p>
+<p><strong>6. 匿名共享页是什么</strong>：不用登录、所有人看到的内容都一样、能直接分享链接的页面。三个特征要同时满足：匿名——不用登录，没有我身份，登录了的页面（购物车、我中心、订单页）都不是；共享——内容对所有人都一样，或者只按语言、PC / 移动分，不按人分，发个链接给别人，别人打开看到的是一样的；能整页缓存——因为内容一样，才能整页推到 CDN 上缓存，下一个人来直接从 CDN 拿，不用回源站重新渲染。举例：活动落地页、内容 / 文章页、公开的商品详情页（不带个性化价格的那部分）、店铺首页的 header 部分。反过来，价格、库存、推荐、购物车角标这些是动态的、因人而异的，绝不能进整页缓存，只能客户端接口补。一句话：只有匿名共享页才能整页 CDN 缓存，按语言和设备分键、短 TTL、发布时失效；登录态强、个性化强的页面不是匿名共享页，只能走 CSR 或 Hybrid，动态部分客户端再补。</p>
+</section>
+
+<footer>本图册已拆成三页：左侧边栏切换「前端图册 / 全栈面试 / Agent 面试」，每页有自己的目录和讲法，链接用 #/fullstack 与 #/agent 直达，旧的 #章节 链接会自动跳到所属页面。用法：面试前一晚只翻 ★（Vue3、图表、LCP、Company SSR、Node 手写 SSR、微前端原理、Element UI 表格性能、DSL 联动、表达式引擎、Figma 转 DSL、设计模式实例、AIDOD、SSE、React、后端全链路、Next、Nuxt、SSR 三方对照、国际化、跨端总论·RN、引擎与 CPU/GPU、图形渲染总览·Canvas/WebGL·渲染性能优化）；候场时按目录从头滑一遍，每节只读加粗的一分钟讲法。复习顺序：DSL 簇按 架构（08）→ 联动（09）→ 表达式引擎（09B，联动的底层实现，按这份代码讲）→ Figma 转 DSL（10）连着练；设计模式按 深拷贝·速记（15）→ 实例图鉴（15B）练，每个模式先说问题再报名字；AI 簇按 Agent（11）→ AIDOD 定位链路（12）→ SSE 流式（13）→ RAG（14）；SSR 复习顺序：通用八步（03）→ Company 那套（03B，你参与的真项目）→ Node 手写 SSR（03C，按设计文档原件拆 Express / ALS 隔离 / 流式拼串 / 脱水白名单 / 失败保协议）→ 微前端原理（03D，五路线对照 / 沙箱 / 通信 / 共享依赖 / Manifest 灰度 / 自家选型与 Hybrid 对比）→ Next（26）与 Nuxt（27）→ SSR 三方对照（27B）收尾选型（Next 理解/演示层、Nuxt 没在生产用过）→ 国际化（28）补 SSR 语言隔离与缓存键 → 跨端总论 + RN（29）：先三层模型与四种渲染路线、Node 跨平台 vs 跨端，再 RN 新旧架构、三线程、冷启动五段与首屏预取、长列表、选型与发版，且 RN 没有传统 SSR → 引擎与硬件（30）：JS 引擎分层编译、渲染引擎四步、CPU/GPU 分工与 16.6ms 帧预算，和第 17 节浏览器链路、第 06 节 LCP 互相印证。图形渲染按 总览（52）→ Canvas/WebGL 深挖（53）→ 渲染性能优化（54）练，52 先立保留/即时与三条管线，53 再拆 Canvas 缩放与 WebGL 管线/合批，54 用定位→优化→选型→场景映射收尾，3D 按理解层讲、实证只讲 Canvas 2D 大数据与 DOM 编辑器。55–58 按 Web Vitals 指标（55）→ SSR 从 0 接入（56）→ SSR 机器链路（57）→ 页面性能分析框架（58）练，55 先分清 Core 3 个和诊断指标、INP 与 RUM 怎么采、FID 与 FMP 为什么被替代，56 再按目标→形态→数据→渲染→注水→缓存→上线验证讲从 0 接入，57 补机器链路与渲染机无状态降级，58 用印尼站实证锚点收尾，先定指标分群、再归因、再按收益动手、最后同分组 P75 验证。再加 59 节网关分流与服务端指标：网关按路径 + 爬虫 + 登录态 + 设备语言 + 灰度分流 SSR 还是 CSR，SSR 耗时、缓存命中率、注水失败率三个服务端指标怎么统计，CLS 的影响比例 × 距离比例算法，匿名共享页为什么才能整页 CDN 缓存。再整本并入 76–95 节某工业软件公司高级前端一面完整准备（五套思考框架、自我介绍、Shop Deco 深挖 12 问加框架 A 三段完整版、基础 / 框架 / 性能 / 后端 / 构建、2D 与 3D 渲染、生产管理系统、Coding 四道题、开放设计五道题、AI Coding、HR 与反问、SSR 追问合集），公司名称已全部去掉，只留讲法与口径。后端四节（22–25）按理解层讲，不冒充落地经验；Next / Nuxt 没在生产落地过就明说；RN 与引擎两节没做过原生层、没读过源码，只讲原理、瓶颈位置与取舍。<br>所有涉及你项目的说法都按已确认口径：MCP 只讲设计、LCP 不报未核实数字、Company SSR 只说参与且 SSG 接管是设计方案、RN 不冒充落地经历、RN 无传统 SSR 且 H5 SSR 只说参与未写 render.tsx、AIDOD 不报无证据的定位时长与误判率数字且指纹是精确匹配不是向量检索、国际化只是多市场背景且货币包是平台团队的（你是使用者）。</footer>
 </main>
 </div>
 </div>
