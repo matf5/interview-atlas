@@ -150,7 +150,7 @@ section.card{scroll-margin-top:16px}
 </nav>
 <nav class="toc" data-toc="frontend" aria-label="目录">
 <div class="toc-group"><span class="toc-label">框架原理</span><div class="toc-links"><a href="#vue2">Vue2 响应式</a><a href="#vue3">Vue3 响应式 ★</a><a href="#vue-compare">Vue2/3 全对比 ★</a><a href="#vue-faq">Vue 高频题 ★</a><a href="#vue-upgrade">Vue2 升 Vue3 清单 ★</a><a href="#react">React ★</a><a href="#react-faq">React 高频追问 ★</a><a href="#state">状态管理六库 ★</a></div></div>
-<div class="toc-group"><span class="toc-label">渲染与性能</span><div class="toc-links"><a href="#ssr">SSR 过程</a><a href="#company-ssr">Company SSR ★</a><a href="#micro-fe">微前端原理 ★</a><a href="#vlist">虚拟列表</a><a href="#eltable">Element UI 表格性能 ★</a><a href="#chart">10万点图表 ★</a><a href="#perf">性能 &amp; LCP ★</a><a href="#perf-scenarios">性能场景题 ★</a><a href="#perf-debug">性能排查与优化 ★</a><a href="#web-vitals">Web Vitals 官方指标 ★</a><a href="#page-perf">页面性能分析框架 ★</a></div></div>
+<div class="toc-group"><span class="toc-label">渲染与性能</span><div class="toc-links"><a href="#ssr">SSR 过程</a><a href="#company-ssr">Company SSR ★</a><a href="#micro-fe">微前端原理 ★</a><a href="#vlist">虚拟列表</a><a href="#eltable">Element UI 表格性能 ★</a><a href="#chart">10万点图表 ★</a><a href="#perf">性能 &amp; LCP ★</a><a href="#perf-scenarios">性能场景题 ★</a><a href="#perf-debug">性能排查与优化 ★</a><a href="#web-vitals">Web Vitals 官方指标 ★</a><a href="#page-perf">页面性能分析框架 ★</a><a href="#ssr-gateway">网关分流与服务端指标 ★</a></div></div>
 <div class="toc-group"><span class="toc-label">图形渲染</span><div class="toc-links"><a href="#render-modes">渲染总览 · 四条路径 ★</a><a href="#canvas-webgl">Canvas 2D · WebGL ★</a><a href="#render-perf">渲染性能优化 ★</a></div></div>
 <div class="toc-group"><span class="toc-label">DSL 与架构</span><div class="toc-links"><a href="#dsl">DSL 架构</a><a href="#dsl-link">DSL 联动 ★</a><a href="#expr-engine">表达式引擎 ★</a><a href="#figma-dsl">Figma 转 DSL ★</a><a href="#lowcode">低代码全景 ★</a></div></div>
 <div class="toc-group"><span class="toc-label">JS 与基础</span><div class="toc-links"><a href="#loop">事件循环</a><a href="#more">深拷贝·设计模式</a><a href="#patterns">设计模式实例 ★</a><a href="#css">CSS 布局</a></div></div>
@@ -3133,11 +3133,47 @@ function mergeSorted(first, m, second, n) {
 <div class="trap"><strong>红线：</strong>① LCP P75 4s → 2.5s、LCP 约 4s → 约 3s、首屏满屏约 5s → 约 4s 那组数字无直接证据，不得讲；只守印尼站 4G P80 8.21s → 5.03s（shopPageLoaded 终点，非 LCP）。② 讲的时候每段停一下，等面试官追问再展开，追问哪句展开哪段，别背得像念稿。③ 验证清单四条：LCP 是不是真快了还是只是 FCP 快了；TTI / INP 是不是变差了；CLS 是不是稳住了；服务端成本涨了多少值不值得。</div>
 </section>
 
+<!-- SSR GATEWAY 59 -->
+<section class="card" id="ssr-gateway">
+<div class="kicker">渲染 · 59 · 网关分流与服务端指标 ★</div><h2>网关怎么分流 SSR / CSR，服务端三指标与 CLS 怎么算</h2>
+<p class="sub">四个追问是一条线：<strong>网关按什么规则分流 → 服务端怎么知道自己慢不慢 → CLS 怎么算 → 什么页面才能整页缓存</strong>。答的时候按这条线走，别各讲各的。</p>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 A · 网关分流：五条规则，按优先级来</p>
+<div class="flow">
+<div class="node plain"><b>① 入口 / 路径</b><small>SSR 入口走 Render Server<br>CSR 壳是另一入口（空 #main）<br>详情 / 店铺 / 搜索 / 活动走 SSR<br>结算 / 购物车 / 编辑器走 CSR</small></div><div class="arrow">→</div>
+<div class="node blue"><b>② 请求头</b><small>User-Agent：爬虫必须 SSR<br>Cookie / 登录态：匿名可 SSR<br>语言、PC / 移动分流</small></div><div class="arrow">→</div>
+<div class="node amber"><b>③ 灰度和开关</b><small>新 SSR 先灰度 1%<br>按用户 / 店铺 / 地区哈希<br>出问题一键切回 CSR</small></div><div class="arrow">→</div>
+<div class="node teal"><b>④ 降级</b><small>SSR 超时、报错<br>直接回 CSR 壳<br>最差是慢，不能是白页</small></div>
+</div>
+<p style="font-size:14px;color:var(--muted)">一句话：网关是按<strong>路径 + 爬虫 + 登录态 + 设备语言 + 灰度</strong>这五条规则分流的，不是按心情。</p>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 B · 服务端三指标怎么统计</p>
+<table>
+<tr><th style="width:18%">指标</th><th>定义</th><th>怎么采</th><th style="width:30%">怎么看</th></tr>
+<tr><td><strong>SSR 耗时</strong></td><td>服务端从收到请求到渲染完 HTML 返回，一共花了多久</td><td>Render Server 里打两个点：请求进来记一个时间，<code>renderToPipeableStream</code> 的 <code>onAllReady</code> 或渲染完成再记一个时间，相减；也可以用 <code>Server-Timing</code> 头带回浏览器</td><td>按 P50 / P75 / P95 / P99 看，别看平均值；按路由、设备、语言分群；要拆段：取数、渲染、序列化分开记</td></tr>
+<tr><td><strong>缓存命中率</strong></td><td>命中次数 / 总请求数</td><td>CDN 边缘节点、SSR 缓存层，每次请求记 HIT / MISS；Nginx / CDN 日志里有 <code>X-Cache</code> 头，直接就能算</td><td>按页面、语言、设备分开算；命中率低先看缓存键分得太细、TTL 太短，还是发布时失效太勤；动态页本来就不该进缓存，命中率低是正常的</td></tr>
+<tr><td><strong>注水失败率</strong></td><td>注水失败次数 / 总注水次数</td><td>客户端 <code>hydrateRoot</code> 的 <code>onRecoverableError</code> 抓注水错误；失败记一条，成功也要记一条，分母才对；用 <code>sendBeacon</code> 发回服务器</td><td>按页面、按版本分群看；失败率高先看服务端 HTML、内嵌数据、客户端 JS 三者版本是不是不一致；还要记降级次数，降级失败才是白页</td></tr>
+</table>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 C · CLS 怎么算：一次偏移 = 影响比例 × 距离比例</p>
+<div class="grid2">
+<div class="box"><h4>公式与例子</h4><ul><li><strong>影响比例</strong>：这次跳动影响了视口里多大面积，比如图片把下面内容往下推，影响了视口 50% 的面积，就是 0.5</li><li><strong>距离比例</strong>：跳动的元素移动了多远，占视口高度或宽度的比例，比如往下移了视口高度的 10%，就是 0.1</li><li>这一次就是 0.5 × 0.1 = 0.05；CLS 是整个页面生命周期里所有<strong>非预期的</strong>布局偏移分数加起来</li></ul></div>
+<div class="box"><h4>三个关键细节</h4><ul><li>只算非预期的：用户点了展开、切 Tab 导致的跳动不算；用户操作后 500ms 内的跳动也不算</li><li>会话窗口：两次偏移间隔超过 5 秒就分到下一个会话，取最大的那个会话的分数当 CLS，不是全生命周期无上限加</li><li>阈值：好 ≤0.10、差 &gt;0.25，看 P75；采集用 <code>web-vitals</code> 的 <code>onCLS</code>，底层是 PerformanceObserver 监听 <code>layout-shift</code></li></ul></div>
+</div>
+<p style="font-size:14px">常见 CLS 来源：图片没定宽高、字体闪（FOIT / FOUT）、推荐位晚到没留坑、广告晚到把内容往下推。修法就一句话：<strong>先留坑，再填内容</strong>。</p>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 D · 匿名共享页：三个特征同时满足，才能整页缓存</p>
+<table>
+<tr><th style="width:16%">特征</th><th>什么意思</th><th>反例</th></tr>
+<tr><td><strong>匿名</strong></td><td>不用登录，没有用户身份</td><td>购物车、用户中心、订单页</td></tr>
+<tr><td><strong>共享</strong></td><td>内容对所有人都一样，或者只按语言、PC / 移动分，不按人分；发个链接给别人，别人打开看到的是一样的</td><td>个性化推荐、按用户定价</td></tr>
+<tr><td><strong>能整页缓存</strong></td><td>内容一样，才能整页推到 CDN 上缓存，下一个人来直接从 CDN 拿，不用回源站重新渲染</td><td>价格、库存、推荐、购物车角标</td></tr>
+</table>
+<p style="font-size:14px">举例：活动落地页、内容 / 文章页、公开的商品详情页（不带个性化价格的那部分）、店铺首页的 header 部分。反过来，价格、库存、推荐、购物车角标这些是动态的、因人而异的，绝不能进整页缓存，只能客户端接口补。</p>
+<div class="say"><b>一分钟讲法：</b><p>「网关按路径、爬虫、登录态、设备语言、灰度这五条规则分流，SSR 超时就回 CSR 壳。服务端三个指标：SSR 耗时是请求进来减渲染完成，按 P75 分群看，还要拆取数、渲染、序列化三段；缓存命中率是 HIT 除以总请求，按页面语言设备分开算；注水失败率是失败除以总注水，onRecoverableError 抓，失败率高先看 HTML、内嵌数据、JS 三者版本是不是不一致。CLS 是一次偏移等于影响比例乘距离比例，只算非预期的，按会话取最大值，好是 0.10 以下。匿名共享页就是不用登录、所有人看到一样、能分享链接的页面，只有这种页面才能整页 CDN 缓存，按语言和设备分键、短 TTL、发布时失效。」</p></div>
+</section>
 
 
 
 
-<footer>本图册已拆成三页：左侧边栏切换「前端图册 / 全栈面试 / Agent 面试」，每页有自己的目录和讲法，链接用 #/fullstack 与 #/agent 直达，旧的 #章节 链接会自动跳到所属页面。用法：面试前一晚只翻 ★（Vue3、图表、LCP、Company SSR、Node 手写 SSR、微前端原理、Element UI 表格性能、DSL 联动、表达式引擎、Figma 转 DSL、设计模式实例、AIDOD、SSE、React、后端全链路、Next、Nuxt、SSR 三方对照、国际化、跨端总论·RN、引擎与 CPU/GPU、图形渲染总览·Canvas/WebGL·渲染性能优化）；候场时按目录从头滑一遍，每节只读加粗的一分钟讲法。复习顺序：DSL 簇按 架构（08）→ 联动（09）→ 表达式引擎（09B，联动的底层实现，按这份代码讲）→ Figma 转 DSL（10）连着练；设计模式按 深拷贝·速记（15）→ 实例图鉴（15B）练，每个模式先说问题再报名字；AI 簇按 Agent（11）→ AIDOD 定位链路（12）→ SSE 流式（13）→ RAG（14）；SSR 复习顺序：通用八步（03）→ Company 那套（03B，你参与的真项目）→ Node 手写 SSR（03C，按设计文档原件拆 Express / ALS 隔离 / 流式拼串 / 脱水白名单 / 失败保协议）→ 微前端原理（03D，五路线对照 / 沙箱 / 通信 / 共享依赖 / Manifest 灰度 / 自家选型与 Hybrid 对比）→ Next（26）与 Nuxt（27）→ SSR 三方对照（27B）收尾选型（Next 理解/演示层、Nuxt 没在生产用过）→ 国际化（28）补 SSR 语言隔离与缓存键 → 跨端总论 + RN（29）：先三层模型与四种渲染路线、Node 跨平台 vs 跨端，再 RN 新旧架构、三线程、冷启动五段与首屏预取、长列表、选型与发版，且 RN 没有传统 SSR → 引擎与硬件（30）：JS 引擎分层编译、渲染引擎四步、CPU/GPU 分工与 16.6ms 帧预算，和第 17 节浏览器链路、第 06 节 LCP 互相印证。图形渲染按 总览（52）→ Canvas/WebGL 深挖（53）→ 渲染性能优化（54）练，52 先立保留/即时与三条管线，53 再拆 Canvas 缩放与 WebGL 管线/合批，54 用定位→优化→选型→场景映射收尾，3D 按理解层讲、实证只讲 Canvas 2D 大数据与 DOM 编辑器。55–58 按 Web Vitals 指标（55）→ SSR 从 0 接入（56）→ SSR 机器链路（57）→ 页面性能分析框架（58）练，55 先分清 Core 3 个和诊断指标、INP 与 RUM 怎么采、FID 与 FMP 为什么被替代，56 再按目标→形态→数据→渲染→注水→缓存→上线验证讲从 0 接入，57 补机器链路与渲染机无状态降级，58 用印尼站实证锚点收尾，先定指标分群、再归因、再按收益动手、最后同分组 P75 验证。后端四节（22–25）按理解层讲，不冒充落地经验；Next / Nuxt 没在生产落地过就明说；RN 与引擎两节没做过原生层、没读过源码，只讲原理、瓶颈位置与取舍。<br>所有涉及你项目的说法都按已确认口径：MCP 只讲设计、LCP 不报未核实数字、Company SSR 只说参与且 SSG 接管是设计方案、RN 不冒充落地经历、RN 无传统 SSR 且 H5 SSR 只说参与未写 render.tsx、AIDOD 不报无证据的定位时长与误判率数字且指纹是精确匹配不是向量检索、国际化只是多市场背景且货币包是平台团队的（你是使用者）。</footer>
+
+<footer>本图册已拆成三页：左侧边栏切换「前端图册 / 全栈面试 / Agent 面试」，每页有自己的目录和讲法，链接用 #/fullstack 与 #/agent 直达，旧的 #章节 链接会自动跳到所属页面。用法：面试前一晚只翻 ★（Vue3、图表、LCP、Company SSR、Node 手写 SSR、微前端原理、Element UI 表格性能、DSL 联动、表达式引擎、Figma 转 DSL、设计模式实例、AIDOD、SSE、React、后端全链路、Next、Nuxt、SSR 三方对照、国际化、跨端总论·RN、引擎与 CPU/GPU、图形渲染总览·Canvas/WebGL·渲染性能优化）；候场时按目录从头滑一遍，每节只读加粗的一分钟讲法。复习顺序：DSL 簇按 架构（08）→ 联动（09）→ 表达式引擎（09B，联动的底层实现，按这份代码讲）→ Figma 转 DSL（10）连着练；设计模式按 深拷贝·速记（15）→ 实例图鉴（15B）练，每个模式先说问题再报名字；AI 簇按 Agent（11）→ AIDOD 定位链路（12）→ SSE 流式（13）→ RAG（14）；SSR 复习顺序：通用八步（03）→ Company 那套（03B，你参与的真项目）→ Node 手写 SSR（03C，按设计文档原件拆 Express / ALS 隔离 / 流式拼串 / 脱水白名单 / 失败保协议）→ 微前端原理（03D，五路线对照 / 沙箱 / 通信 / 共享依赖 / Manifest 灰度 / 自家选型与 Hybrid 对比）→ Next（26）与 Nuxt（27）→ SSR 三方对照（27B）收尾选型（Next 理解/演示层、Nuxt 没在生产用过）→ 国际化（28）补 SSR 语言隔离与缓存键 → 跨端总论 + RN（29）：先三层模型与四种渲染路线、Node 跨平台 vs 跨端，再 RN 新旧架构、三线程、冷启动五段与首屏预取、长列表、选型与发版，且 RN 没有传统 SSR → 引擎与硬件（30）：JS 引擎分层编译、渲染引擎四步、CPU/GPU 分工与 16.6ms 帧预算，和第 17 节浏览器链路、第 06 节 LCP 互相印证。图形渲染按 总览（52）→ Canvas/WebGL 深挖（53）→ 渲染性能优化（54）练，52 先立保留/即时与三条管线，53 再拆 Canvas 缩放与 WebGL 管线/合批，54 用定位→优化→选型→场景映射收尾，3D 按理解层讲、实证只讲 Canvas 2D 大数据与 DOM 编辑器。55–58 按 Web Vitals 指标（55）→ SSR 从 0 接入（56）→ SSR 机器链路（57）→ 页面性能分析框架（58）练，55 先分清 Core 3 个和诊断指标、INP 与 RUM 怎么采、FID 与 FMP 为什么被替代，56 再按目标→形态→数据→渲染→注水→缓存→上线验证讲从 0 接入，57 补机器链路与渲染机无状态降级，58 用印尼站实证锚点收尾，先定指标分群、再归因、再按收益动手、最后同分组 P75 验证。再加 59 节网关分流与服务端指标：网关按路径 + 爬虫 + 登录态 + 设备语言 + 灰度分流 SSR 还是 CSR，SSR 耗时、缓存命中率、注水失败率三个服务端指标怎么统计，CLS 的影响比例 × 距离比例算法，匿名共享页为什么才能整页 CDN 缓存。后端四节（22–25）按理解层讲，不冒充落地经验；Next / Nuxt 没在生产落地过就明说；RN 与引擎两节没做过原生层、没读过源码，只讲原理、瓶颈位置与取舍。<br>所有涉及你项目的说法都按已确认口径：MCP 只讲设计、LCP 不报未核实数字、Company SSR 只说参与且 SSG 接管是设计方案、RN 不冒充落地经历、RN 无传统 SSR 且 H5 SSR 只说参与未写 render.tsx、AIDOD 不报无证据的定位时长与误判率数字且指纹是精确匹配不是向量检索、国际化只是多市场背景且货币包是平台团队的（你是使用者）。</footer>
 </main>
 </div>
 </div>
