@@ -154,7 +154,7 @@ section.card{scroll-margin-top:16px}
 <div class="toc-group"><span class="toc-label">图形渲染</span><div class="toc-links"><a href="#render-modes">渲染总览 · 四条路径 ★</a><a href="#canvas-webgl">Canvas 2D · WebGL ★</a><a href="#render-perf">渲染性能优化 ★</a></div></div>
 <div class="toc-group"><span class="toc-label">DSL 与架构</span><div class="toc-links"><a href="#dsl">DSL 架构</a><a href="#dsl-link">DSL 联动 ★</a><a href="#expr-engine">表达式引擎 ★</a><a href="#figma-dsl">Figma 转 DSL ★</a><a href="#lowcode">低代码全景 ★</a></div></div>
 <div class="toc-group"><span class="toc-label">JS 与基础</span><div class="toc-links"><a href="#loop">事件循环</a><a href="#more">深拷贝·设计模式</a><a href="#patterns">设计模式实例 ★</a><a href="#css">CSS 布局</a></div></div>
-<div class="toc-group"><span class="toc-label">构建与 Monorepo</span><div class="toc-links"><a href="#build">构建·TS</a><a href="#tooling">Webpack/Vite·npm 导出 ★</a><a href="#monorepo">pnpm·Nx/Turborepo ★</a></div></div>
+<div class="toc-group"><span class="toc-label">构建与 Monorepo</span><div class="toc-links"><a href="#build">构建·TS</a><a href="#tooling">Webpack/Vite·npm 导出 ★</a><a href="#monorepo">pnpm·Nx/Turborepo ★</a><a href="#webpack-flow">Webpack 构建流程 ★</a></div></div>
 <div class="toc-group"><span class="toc-label">浏览器与网络</span><div class="toc-links"><a href="#browser">输入URL全链路 ★</a><a href="#http">HTTP·缓存·跨域</a></div></div>
 <div class="toc-group"><span class="toc-label">跨端与国际化</span><div class="toc-links"><a href="#i18n">国际化/本地化 ★</a><a href="#rn">跨端总论 · RN ★</a><a href="#engines">渲染/JS引擎 · CPU/GPU ★</a></div></div>
 <div class="toc-group"><span class="toc-label">性能深挖</span><div class="toc-links"><a href="#perf-measure">H5 采集与 P75 ★</a><a href="#rn-perf">RN 测量 ★</a><a href="#resume-defense">简历防守 ★</a><a href="#ssr-from-zero">SSR 从 0 接入 ★</a><a href="#ssr-machines">SSR 机器链路 ★</a></div></div>
@@ -3890,7 +3890,62 @@ m.jsHeapSizeLimit;  // 堆上限，超了就崩</code></pre></div>
 <div class="say"><b>两分钟讲法：</b><p>「内存统计先分清看什么数：RSS 是进程全部物理内存，JS 堆是 JS 对象待的地方，原生和 GPU 内存是 DOM 背后的对象、图片位图、Canvas 纹理，DOM 节点数和监听器数是第四层。浏览器端用 DevTools 三件套：堆快照看谁占大头，拍两张对比看涨了什么；分配时间线看涨了回不回得来；采样定位分配热点。线上用 performance.memory 采样，页面加载后、关键操作后、离开前各采一次，sendBeacon 发回，按 P75 分设备分群看增长趋势，不看单次绝对值。Node 端用 process.memoryUsage，rss、heapUsed、external、arrayBuffers 四个数各看一层，超了看 --max-old-space-size 和堆快照。RN 是两本账，JS 堆和原生堆分开看。泄漏定位四步：复现三遍、每遍拍快照、对比看谁一直在涨、顺着引用链找到是谁还拿着它。」</p></div>
 </section>
 
-<footer>本图册已拆成三页：左侧边栏切换「前端图册 / 全栈面试 / Agent 面试」，每页有自己的目录和讲法，链接用 #/fullstack 与 #/agent 直达，旧的 #章节 链接会自动跳到所属页面。用法：面试前一晚只翻 ★（Vue3、图表、LCP、Company SSR、Node 手写 SSR、微前端原理、Element UI 表格性能、DSL 联动、表达式引擎、Figma 转 DSL、设计模式实例、AIDOD、SSE、React、后端全链路、Next、Nuxt、SSR 三方对照、国际化、跨端总论·RN、引擎与 CPU/GPU、图形渲染总览·Canvas/WebGL·渲染性能优化）；候场时按目录从头滑一遍，每节只读加粗的一分钟讲法。复习顺序：DSL 簇按 架构（08）→ 联动（09）→ 表达式引擎（09B，联动的底层实现，按这份代码讲）→ Figma 转 DSL（10）连着练；设计模式按 深拷贝·速记（15）→ 实例图鉴（15B）练，每个模式先说问题再报名字；AI 簇按 Agent（11）→ AIDOD 定位链路（12）→ SSE 流式（13）→ RAG（14）；SSR 复习顺序：通用八步（03）→ Company 那套（03B，你参与的真项目）→ Node 手写 SSR（03C，按设计文档原件拆 Express / ALS 隔离 / 流式拼串 / 脱水白名单 / 失败保协议）→ 微前端原理（03D，五路线对照 / 沙箱 / 通信 / 共享依赖 / Manifest 灰度 / 自家选型与 Hybrid 对比）→ Next（26）与 Nuxt（27）→ SSR 三方对照（27B）收尾选型（Next 理解/演示层、Nuxt 没在生产用过）→ 国际化（28）补 SSR 语言隔离与缓存键 → 跨端总论 + RN（29）：先三层模型与四种渲染路线、Node 跨平台 vs 跨端，再 RN 新旧架构、三线程、冷启动五段与首屏预取、长列表、选型与发版，且 RN 没有传统 SSR → 引擎与硬件（30）：JS 引擎分层编译、渲染引擎四步、CPU/GPU 分工与 16.6ms 帧预算，和第 17 节浏览器链路、第 06 节 LCP 互相印证。图形渲染按 总览（52）→ Canvas/WebGL 深挖（53）→ 渲染性能优化（54）练，52 先立保留/即时与三条管线，53 再拆 Canvas 缩放与 WebGL 管线/合批，54 用定位→优化→选型→场景映射收尾，3D 按理解层讲、实证只讲 Canvas 2D 大数据与 DOM 编辑器。55–58 按 Web Vitals 指标（55）→ SSR 从 0 接入（56）→ SSR 机器链路（57）→ 页面性能分析框架（58）练，55 先分清 Core 3 个和诊断指标、INP 与 RUM 怎么采、FID 与 FMP 为什么被替代，56 再按目标→形态→数据→渲染→注水→缓存→上线验证讲从 0 接入，57 补机器链路与渲染机无状态降级，58 用印尼站实证锚点收尾，先定指标分群、再归因、再按收益动手、最后同分组 P75 验证。再加 59 节网关分流与服务端指标：网关按路径 + 爬虫 + 登录态 + 设备语言 + 灰度分流 SSR 还是 CSR，SSR 耗时、缓存命中率、注水失败率三个服务端指标怎么统计，CLS 的影响比例 × 距离比例算法，匿名共享页为什么才能整页 CDN 缓存。再整本并入 76–95 节某工业软件公司高级前端一面完整准备（五套思考框架、自我介绍、Shop Deco 深挖 12 问加框架 A 三段完整版、基础 / 框架 / 性能 / 后端 / 构建、2D 与 3D 渲染、生产管理系统、Coding 四道题、开放设计五道题、AI Coding、HR 与反问、SSR 追问合集），公司名称已全部去掉，只留讲法与口径。再加 96–100 节样式适配簇：96 节 H5 样式适配（视口、DPR、rem / vw、1px、安全区），97 节 RN 样式适配（Yoga、dp、hairlineWidth、平台差异），98 节 H5 多端样式适配（DSL 样式 + Style Adapter、取交集、白名单、截图回归），99 节移动端常见坑（300ms、键盘、滚动穿透、1px、长按），100 节 RN 常见坑（三线程、FlatList、Cell 复用、过桥、Hermes）。再加 101 节 AST 原理完整版：词法分析怎么切 Token、语法分析的文法与递归下降、树怎么长出来、求值与编译成闭包、安全拦截与报错分段。再加 102 节响应式与自适应架构设计：响应式、自适应、RESS 三方案对照，五层架构（目标约束、断点、布局、组件 Token、资源验证），媒体查询与容器查询、服务端检测的分工，落回 Shop Deco 的平台级自适应加页内响应式。再加 103 节内存占用统计：RSS、JS 堆、原生 / GPU 内存、DOM 节点四层，DevTools 三件套与 performance.memory 线上采集，Node 的 process.memoryUsage，RN 两本账，五种泄漏与四步定位法。后端四节（22–25）按理解层讲，不冒充落地经验；Next / Nuxt 没在生产落地过就明说；RN 与引擎两节没做过原生层、没读过源码，只讲原理、瓶颈位置与取舍。<br>所有涉及你项目的说法都按已确认口径：MCP 只讲设计、LCP 不报未核实数字、Company SSR 只说参与且 SSG 接管是设计方案、RN 不冒充落地经历、RN 无传统 SSR 且 H5 SSR 只说参与未写 render.tsx、AIDOD 不报无证据的定位时长与误判率数字且指纹是精确匹配不是向量检索、国际化只是多市场背景且货币包是平台团队的（你是使用者）。</footer>
+
+<!-- WEBPACK FLOW 104 -->
+<section class="card" id="webpack-flow">
+<div class="kicker">工程化 · 104 · Webpack 构建流程 ★</div><h2>Webpack 面经：基本概念 + 完整构建流程</h2>
+<p class="sub">前面 21 节是速记、21B 节是深挖，这一节只讲一件事：<strong>Webpack 从敲下命令到吐出文件，中间到底发生了什么。</strong>面试官问流程，不是问你背过几个配置项，是问你知不知道依赖图怎么建、Loader 在哪一步跑、Plugin 在哪一步插手。</p>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 A · 基本概念先分清：五个词别说混</p>
+<table>
+<tr><th style="width:14%">概念</th><th>是什么</th><th style="width:36%">一句话</th></tr>
+<tr><td><strong>Entry 入口</strong></td><td>构建的起点，Webpack 从这里开始找依赖</td><td>一个入口就是一棵依赖树的根；多入口就是多棵树</td></tr>
+<tr><td><strong>Module 模块</strong></td><td>一个文件就是一个模块，经过 Loader 转换后才能被打包</td><td>JS、CSS、图片、字体在 Webpack 眼里都是模块</td></tr>
+<tr><td><strong>Chunk 代码块</strong></td><td>打包过程中的中间产物：一个入口或一次动态 <code>import()</code> 产出一组 chunk</td><td>Chunk 是过程态，Bundle 是结果态</td></tr>
+<tr><td><strong>Bundle 产物</strong></td><td>最终吐出的文件，一个 Bundle 可含多个 Chunk</td><td>浏览器最终下载的就是 Bundle</td></tr>
+<tr><td><strong>Loader 转换器</strong></td><td>文件级转换：把非 JS 文件转成 JS 能处理的模块（ts-loader、css-loader、file-loader）</td><td>只管单个文件，不管整个构建流程</td></tr>
+<tr><td><strong>Plugin 插件</strong></td><td>流程级扩展：通过钩子介入整个构建生命周期（HtmlWebpackPlugin、DefinePlugin、MiniCssExtractPlugin）</td><td>Loader 管文件，Plugin 管流程——这是最常考的区别</td></tr>
+<tr><td><strong>Mode 模式</strong></td><td><code>development / production / none</code>，决定默认开哪些优化</td><td>生产模式默认开 Tree Shaking、压缩、作用域提升</td></tr>
+</table>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 B · 完整流程：六步，从命令到文件</p>
+<div class="flow">
+<div class="node plain"><b>① 初始化</b><small>读配置、建 Compiler<br>注册 Plugin、定 mode</small></div><div class="arrow">→</div>
+<div class="node blue"><b>② 编译入口</b><small>从 Entry 开始<br>建 Compilation</small></div><div class="arrow">→</div>
+<div class="node amber"><b>③ 建依赖图</b><small>读文件、解析 AST<br>找 import / require</small></div><div class="arrow">→</div>
+<div class="node teal"><b>④ Loader 转换</b><small>按规则转非 JS 文件<br>链式、从右往左</small></div><div class="arrow">→</div>
+<div class="node green"><b>⑤ 分块与优化</b><small>分 Chunk、Tree Shaking<br>压缩、抽公共代码</small></div><div class="arrow">→</div>
+<div class="node rose"><b>⑥ 输出</b><small>按 output 写文件<br>带 contenthash 文件名</small></div>
+</div>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 C · 每一步到底干什么（面试按这个顺序展开）</p>
+<table>
+<tr><th style="width:14%">步骤</th><th>干什么</th><th>关键细节</th></tr>
+<tr><td><strong>① 初始化</strong></td><td>读取配置（CLI 参数 + 配置文件合并）、创建 Compiler 对象、注册所有 Plugin、根据 mode 挂默认插件</td><td>Compiler 是整个构建期只存在一个的对象，管一次完整的构建；Compilation 是每次构建的产物，watch 模式下每次改动都会新建一个 Compilation</td></tr>
+<tr><td><strong>② 编译入口</strong></td><td>Compiler 调用 <code>run / watch</code>，新建 Compilation，从 Entry 开始编译</td><td>多入口就是多个起点，各自长出自己的依赖树，最后再合并</td></tr>
+<tr><td><strong>③ 建依赖图</strong></td><td>对每个模块：先 resolve（按 alias、extensions、node_modules 找文件在哪），再读文件内容，用 acorn 解析成 AST，从 AST 里找 <code>import / require / import()</code>，递归处理每一个依赖</td><td>依赖图是核心：Webpack 本质上就是“从入口出发，把所有依赖画成一张图”；循环依赖在这里就会出现，Webpack 用“先返回已加载的模块引用”来兜底，不会死循环，但循环引用的值可能是 undefined，要靠代码规范避免</td></tr>
+<tr><td><strong>④ Loader 转换</strong></td><td>文件内容按 <code>module.rules</code> 匹配 Loader 链，逐个转换，最后产出 JS 模块</td><td>执行顺序：多个 Loader 从右往左执行（数组里写在后面的先跑）；每个 Loader 还有 pitch 阶段，从左往右跑，pitch 返回了值就直接跳过后面所有 Loader 和文件读取（style-loader 的 pitch 就是这么用的）。Loader 是纯函数：输入源码、输出新源码，别在里面改全局状态</td></tr>
+<tr><td><strong>⑤ 分块与优化</strong></td><td>按依赖图切 Chunk：入口 Chunk、动态 <code>import()</code> 的异步 Chunk、<code>splitChunks</code> 抽出来的公共 / 第三方 Chunk；再跑优化：Tree Shaking 删未用导出、Scope Hoisting 合并作用域、Terser 压缩、CSS 压缩</td><td>Tree Shaking 的条件：ESM 静态结构、代码无副作用（或标 <code>sideEffects: false</code>）、生产模式；CommonJS 动态引用摇不动。<code>contenthash</code> 按文件内容算，只变改过的文件，长缓存就靠它</td></tr>
+<tr><td><strong>⑥ 输出</strong></td><td>把 Chunk 写成 Bundle，按 output.path 和 filename 落盘，生成 manifest / 资源清单</td><td>文件名带 <code>contenthash</code>，内容不变文件名不变，浏览器缓存才有效；<code>runtimeChunk</code> 把运行时单独抽出，防止入口文件一变、所有文件 hash 全变</td></tr>
+</table>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 D · Compiler 与 Compilation：两个对象别说混</p>
+<table>
+<tr><th style="width:18%">对象</th><th>生命周期</th><th>管什么</th></tr>
+<tr><td><strong>Compiler</strong></td><td>整个构建期只存在一个；watch 模式下改文件也不会重建它</td><td>读配置、注册 Plugin、驱动一次次构建；Plugin 大多挂在 Compiler 的钩子上</td></tr>
+<tr><td><strong>Compilation</strong></td><td>每次构建新建一个；改一次文件就新建一次</td><td>一次构建的全部状态：模块、依赖图、Chunk、产物；Plugin 也可以挂在 Compilation 的钩子上</td></tr>
+</table>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 E · Plugin 的钩子：Tapable 是怎么让 Plugin 插手的</p>
+<p>Webpack 的钩子系统叫 Tapable，本质是发布订阅：Compiler 和 Compilation 在关键节点上挂钩子，Plugin 在钩子上注册回调。面试不用背全部钩子，记住这条主线就够了：</p>
+<div class="codeblock"><pre><code>entry（读入口）
+  → run / watchRun（开始一次构建）
+  → make（从入口建依赖图，Loader 在这里跑）
+  → seal（依赖图封口，开始分 Chunk、优化）
+  → emit（把产物写到 output 之前，改文件名、插内容都在这里）
+  → done（构建完成）</code></pre></div>
+<ul><li><strong>同步钩子 vs 异步钩子</strong>：<code>tap</code> 是同步，<code>tapAsync / tapPromise</code> 是异步；Loader 和大部分耗时操作走异步，别在同步钩子里堵住构建</li><li><strong>Plugin 怎么写</strong>：一个带 <code>apply(compiler)</code> 方法的对象，在 <code>apply</code> 里用 <code>compiler.hooks.emit.tap(...)</code> 注册；HtmlWebpackPlugin 就是在 emit 之前生成 HTML 并插 script 标签</li></ul>
+<p style="margin:16px 0 8px;font-weight:700;font-size:14px">图 F · 常见追问，先准备好答案</p>
+<ul><li><strong>“Loader 和 Plugin 的区别？”</strong>——Loader 是文件级转换器，只管单个文件怎么变成 JS 模块；Plugin 是流程级扩展，通过钩子介入整个构建生命周期。写 Loader 是写一个纯函数，写 Plugin 是写一个带 apply 方法的对象。</li><li><strong>“Webpack 为什么慢，怎么优化？”</strong>——慢在两处：建依赖图要解析大量文件的 AST，Loader 要逐个转换。优化按收益排：持久化缓存（Webpack 5 默认开）、用 esbuild / swc 替代 babel-loader 和 ts-loader、<code>thread-loader</code> 并行跑 Loader、缩小 resolve 和 Loader 的匹配范围（<code>include / exclude</code>）、按需引入、DLL 早已过时别再提。开发期慢就上 Vite，见 21 节。</li><li><strong>“HMR 是怎么工作的？”</strong>——改文件 → 重新编译受影响模块 → 经 WebSocket 推给浏览器 → 运行时用新模块替换旧模块并保留状态，替换失败才整页刷新。</li><li><strong>“代码分割怎么做？”</strong>——三入口：动态 <code>import()</code> 按路由拆、第三方库单独 vendor chunk、公共模块抽取；目标是首屏只下首屏的，和 contenthash 缓存策略配合。</li><li><strong>“Webpack 5 有什么新东西？”</strong>——持久化缓存、Module Federation（微前端共享依赖）、更好的 Tree Shaking、移除了 Node polyfill（要自己配）。</li></ul>
+<div class="say"><b>两分钟讲法：</b><p>「Webpack 本质上就是从入口出发，把所有依赖画成一张图，再按图打包。流程六步：初始化读配置、建 Compiler、注册 Plugin；编译入口，新建 Compilation；建依赖图，resolve 找文件，acorn 解析 AST 找 import 和 require，递归处理每个依赖；Loader 转换，非 JS 文件按规则链式转换，从右往左跑；分块优化，按依赖图切 Chunk，Tree Shaking 删未用导出，压缩；输出，按 contenthash 写文件。Loader 和 Plugin 的区别是 Loader 管单个文件怎么变成 JS 模块，Plugin 靠 Tapable 钩子介入整个构建流程，写 Plugin 就是写一个带 apply 方法的对象。慢在解析 AST 和 Loader 转换，优化是持久化缓存、esbuild 替代 babel、并行 Loader、缩小匹配范围。」</p></div>
+</section>
+
+<footer>本图册已拆成三页：左侧边栏切换「前端图册 / 全栈面试 / Agent 面试」，每页有自己的目录和讲法，链接用 #/fullstack 与 #/agent 直达，旧的 #章节 链接会自动跳到所属页面。用法：面试前一晚只翻 ★（Vue3、图表、LCP、Company SSR、Node 手写 SSR、微前端原理、Element UI 表格性能、DSL 联动、表达式引擎、Figma 转 DSL、设计模式实例、AIDOD、SSE、React、后端全链路、Next、Nuxt、SSR 三方对照、国际化、跨端总论·RN、引擎与 CPU/GPU、图形渲染总览·Canvas/WebGL·渲染性能优化）；候场时按目录从头滑一遍，每节只读加粗的一分钟讲法。复习顺序：DSL 簇按 架构（08）→ 联动（09）→ 表达式引擎（09B，联动的底层实现，按这份代码讲）→ Figma 转 DSL（10）连着练；设计模式按 深拷贝·速记（15）→ 实例图鉴（15B）练，每个模式先说问题再报名字；AI 簇按 Agent（11）→ AIDOD 定位链路（12）→ SSE 流式（13）→ RAG（14）；SSR 复习顺序：通用八步（03）→ Company 那套（03B，你参与的真项目）→ Node 手写 SSR（03C，按设计文档原件拆 Express / ALS 隔离 / 流式拼串 / 脱水白名单 / 失败保协议）→ 微前端原理（03D，五路线对照 / 沙箱 / 通信 / 共享依赖 / Manifest 灰度 / 自家选型与 Hybrid 对比）→ Next（26）与 Nuxt（27）→ SSR 三方对照（27B）收尾选型（Next 理解/演示层、Nuxt 没在生产用过）→ 国际化（28）补 SSR 语言隔离与缓存键 → 跨端总论 + RN（29）：先三层模型与四种渲染路线、Node 跨平台 vs 跨端，再 RN 新旧架构、三线程、冷启动五段与首屏预取、长列表、选型与发版，且 RN 没有传统 SSR → 引擎与硬件（30）：JS 引擎分层编译、渲染引擎四步、CPU/GPU 分工与 16.6ms 帧预算，和第 17 节浏览器链路、第 06 节 LCP 互相印证。图形渲染按 总览（52）→ Canvas/WebGL 深挖（53）→ 渲染性能优化（54）练，52 先立保留/即时与三条管线，53 再拆 Canvas 缩放与 WebGL 管线/合批，54 用定位→优化→选型→场景映射收尾，3D 按理解层讲、实证只讲 Canvas 2D 大数据与 DOM 编辑器。55–58 按 Web Vitals 指标（55）→ SSR 从 0 接入（56）→ SSR 机器链路（57）→ 页面性能分析框架（58）练，55 先分清 Core 3 个和诊断指标、INP 与 RUM 怎么采、FID 与 FMP 为什么被替代，56 再按目标→形态→数据→渲染→注水→缓存→上线验证讲从 0 接入，57 补机器链路与渲染机无状态降级，58 用印尼站实证锚点收尾，先定指标分群、再归因、再按收益动手、最后同分组 P75 验证。再加 59 节网关分流与服务端指标：网关按路径 + 爬虫 + 登录态 + 设备语言 + 灰度分流 SSR 还是 CSR，SSR 耗时、缓存命中率、注水失败率三个服务端指标怎么统计，CLS 的影响比例 × 距离比例算法，匿名共享页为什么才能整页 CDN 缓存。再整本并入 76–95 节某工业软件公司高级前端一面完整准备（五套思考框架、自我介绍、Shop Deco 深挖 12 问加框架 A 三段完整版、基础 / 框架 / 性能 / 后端 / 构建、2D 与 3D 渲染、生产管理系统、Coding 四道题、开放设计五道题、AI Coding、HR 与反问、SSR 追问合集），公司名称已全部去掉，只留讲法与口径。再加 96–100 节样式适配簇：96 节 H5 样式适配（视口、DPR、rem / vw、1px、安全区），97 节 RN 样式适配（Yoga、dp、hairlineWidth、平台差异），98 节 H5 多端样式适配（DSL 样式 + Style Adapter、取交集、白名单、截图回归），99 节移动端常见坑（300ms、键盘、滚动穿透、1px、长按），100 节 RN 常见坑（三线程、FlatList、Cell 复用、过桥、Hermes）。再加 101 节 AST 原理完整版：词法分析怎么切 Token、语法分析的文法与递归下降、树怎么长出来、求值与编译成闭包、安全拦截与报错分段。再加 102 节响应式与自适应架构设计：响应式、自适应、RESS 三方案对照，五层架构（目标约束、断点、布局、组件 Token、资源验证），媒体查询与容器查询、服务端检测的分工，落回 Shop Deco 的平台级自适应加页内响应式。再加 103 节内存占用统计：RSS、JS 堆、原生 / GPU 内存、DOM 节点四层，DevTools 三件套与 performance.memory 线上采集，Node 的 process.memoryUsage，RN 两本账，五种泄漏与四步定位法。再加 104 节 Webpack 构建流程：基本概念七个词、六步流程、Compiler 与 Compilation、Tapable 钩子主线、Loader 执行顺序、常见追问。后端四节（22–25）按理解层讲，不冒充落地经验；Next / Nuxt 没在生产落地过就明说；RN 与引擎两节没做过原生层、没读过源码，只讲原理、瓶颈位置与取舍。<br>所有涉及你项目的说法都按已确认口径：MCP 只讲设计、LCP 不报未核实数字、Company SSR 只说参与且 SSG 接管是设计方案、RN 不冒充落地经历、RN 无传统 SSR 且 H5 SSR 只说参与未写 render.tsx、AIDOD 不报无证据的定位时长与误判率数字且指纹是精确匹配不是向量检索、国际化只是多市场背景且货币包是平台团队的（你是使用者）。</footer>
 </main>
 </div>
 </div>
